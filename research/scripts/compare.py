@@ -83,11 +83,11 @@ def grid():
         canvas = Image.new("RGB", (pad * 2 + W * 2 + gap, pad * 2 + th * 2 + gap), BG)
         for i, t in enumerate(tiles):
             canvas.paste(t, (pad + (i % 2) * (W + gap), pad + (i // 2) * (th + gap)))
-    canvas.save("examples/grid.jpg", quality=84, optimize=True)
+    canvas.save("examples/showcase.jpg", quality=84, optimize=True)
 
 
 if __name__ == "__main__":
     for e in EXAMPLES:
         compare(*e)
     grid()
-    print("wrote examples/compare/*.jpg and examples/grid.jpg")
+    print("wrote examples/compare/*.jpg and examples/showcase.jpg")

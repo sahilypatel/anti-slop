@@ -6,7 +6,7 @@ Every AI-generated landing page looks the same: cream background, serif headline
 
 `ANTI-SLOP.md` is a design operating manual for Claude, Cursor, Codex, or any coding agent. It doesn't hand the model a style to copy. It makes the model **design from the subject**, **make one thing beautiful**, and **refuse the defaults** that make AI pages look AI.
 
-![Landing pages built by agents following ANTI-SLOP.md](examples/grid.jpg)
+![Landing pages built by agents following ANTI-SLOP.md](examples/showcase.jpg)
 
 *One-line prompts. Each page was built by an agent using only `ANTI-SLOP.md` as design guidance, then revised by the same agent after a blind stranger test and an independent design-director critique. No hand edits.*
 

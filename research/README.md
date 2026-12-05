@@ -41,7 +41,7 @@ python3 analyze_sections.py ../out --sheets                # section stats + sec
 node shot.mjs path/to/index.html out/prefix
 ```
 
-`compare.py` rebuilds the before/after images in `examples/compare/` and `examples/grid.jpg` from the examples' screenshots (run from the repo root).
+`compare.py` rebuilds the before/after images in `examples/compare/` and `examples/showcase.jpg` from the examples' screenshots (run from the repo root).
 
 ## Known limits
 
