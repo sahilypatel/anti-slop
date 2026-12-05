@@ -6,9 +6,9 @@ Every AI-generated landing page looks the same: cream background, serif headline
 
 `ANTI-SLOP.md` is a design operating manual for Claude, Cursor, Codex, or any coding agent. It doesn't hand the model a style to copy. It makes the model **design from the subject**, **make one thing beautiful**, and **refuse the defaults** that make AI pages look AI.
 
-![Five landing pages built by agents following ANTI-SLOP.md](examples/grid.jpg)
+![Landing pages built by agents following ANTI-SLOP.md](examples/grid.jpg)
 
-*Five one-line prompts. Each page was built by an agent using only `ANTI-SLOP.md` as design guidance, then revised by the same agent after a blind stranger test and an independent design-director critique. No hand edits.*
+*One-line prompts. Each page was built by an agent using only `ANTI-SLOP.md` as design guidance, then revised by the same agent after a blind stranger test and an independent design-director critique. No hand edits.*
 
 ---
 
@@ -17,10 +17,9 @@ Every AI-generated landing page looks the same: cream background, serif headline
 Same one-line brief, same model. The only difference is the file.
 
 ![AI sales SaaS, without vs. with ANTI-SLOP.md](examples/compare/saas.jpg)
-![Dental clinic, without vs. with ANTI-SLOP.md](examples/compare/dental.jpg)
 ![Brick, without vs. with ANTI-SLOP.md](examples/compare/brick.jpg)
+![Dental clinic, without vs. with ANTI-SLOP.md](examples/compare/dental.jpg)
 ![Luxury lighter, without vs. with ANTI-SLOP.md](examples/compare/lighter.jpg)
-![Gradient pack, without vs. with ANTI-SLOP.md](examples/compare/gradient-pack.jpg)
 
 Without the file, a strong model still makes pages that look polished. It also makes the **same** page every time, and it fabricates trust:
 
@@ -69,7 +68,7 @@ Some things the data says that AI tools get wrong:
 
 And the finding that ties it together: **the more design-celebrated a site is, the more restrained it is.**
 
-**It's a process, not a mood board.** The agent must interrogate the brief, mine the subject's native material (its artifacts, materials, typography, structures, language), pick one signature move and carry it through the whole page, choose the one moment someone would screenshot, draw an identity, and write a Design Plan listing **the defaults it rejected**. Only then does it build, screenshot, run a **five-second stranger test**, put its page **side by side with real reference sites**, and critique against a 67-point **Slop Index**.
+**It's a process, not a mood board.** The agent must interrogate the brief, mine the subject's native material (its artifacts, materials, typography, structures, language), pick one signature move and carry it through the whole page, choose the one moment someone would screenshot, draw an identity, and write a Design Plan listing **the defaults it rejected**. Only then does it build, screenshot, run a **five-second stranger test**, put its page **side by side with real reference sites**, and critique against a 68-point **Slop Index**.
 
 **Clarity comes first.** Distinctive is worthless if visitors can't tell what it is. The first screen must name the category in plain words, in large type; creative headlines are allowed only when the line under them explains; jargon stays below the fold.
 
@@ -130,7 +129,7 @@ node tools/side-by-side.mjs path/to/index.html https://linear.app https://www.le
 | **Through-line and identity** | The idea must shape at least three sections, not just the hero. A drawn wordmark, one owned graphic device, and one image rule. |
 | **Make it desirable** | The moment of desire, sense vs. information by category, the screenshot test. |
 | **Type, color, layout, shape, imagery, motion, copy** | Concrete rules with numbers, a craft bar for 3D and generated images, a banned-phrase list, and "never fabricate proof." |
-| **The Slop Index** | 67 tells, including second-order ones. The hero must score 0. |
+| **The Slop Index** | 68 tells, including second-order ones. The hero must score 0. |
 | **Critique protocol** | 14 tests: the five-second stranger test, swap, screenshot, thumbnail, squint, default, native material, skeleton, read aloud, real content, 390 px, accessibility, side by side with real references, accessory. |
 | **Output contract** | The Design Plan and Critique blocks the agent must produce. |
 

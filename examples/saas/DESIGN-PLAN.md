@@ -201,3 +201,26 @@ Human must supply:   A real company, product name and price; real call audio and
   is clean.
 - **Still weak:** the page is about 1,000 words (above the 640 median). The 13:15 line's three threads share one
   underline run, which gets busy. The phone section's left column is sparse at 1440.
+
+---
+
+## Declutter pass (desktop hero panel)
+
+- **One moment, not the whole system.** At rest, only three quotes are threaded to three fields: Fleetmark →
+  Competition, "Maureen Ochoa, our CFO" → Economic buyer, "about 180 set aside" → Amount. Each comes from its own
+  sentence on its own line, and the record order matches the call order, so the threads never cross or bundle.
+  Amount is the single focal point: full-yellow quote, dark 1.5 px thread, lit receipt, active row. The other two
+  are secondary: pale yellow, grey hairline thread, muted receipt.
+- **Everything else is quiet.** The other quotes have no highlight, and the other fields are filled but their
+  receipts stay hidden until hover. The waveform ticks and time scale are gone. The chrome is reduced to
+  "Halvorsen Freight / Discovery call 2" and the duration. The record header is just "Salesforce opportunity" and
+  the deal name.
+- **Air.** Transcript type is 19 px, with 12 px line padding and 14 px field rows. The panel has a fixed 620 px body,
+  and the field list fades out at the bottom (a CSS mask, not a background), so about 6–7 fields read above the fold.
+- **Still discoverable.** Hovering any field draws its thread and lights its quote. Clicking scrolls the transcript to
+  the sentence and brings a lower field into the clear zone. Leaving the list returns to the Amount moment. Replay
+  still plays the full call, lighting each field as it's said.
+- **Unchanged:** mobile (each sentence followed by its field), headline, support line, CTA, and the highlight +
+  receipt system.
+- **slop-check:** 0 tells. Earlier, the large highlighter strokes registered as gradients; with fewer lit marks, the
+  flag no longer triggers.

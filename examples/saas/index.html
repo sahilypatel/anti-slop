@@ -27,6 +27,7 @@
   --dusk-ink: oklch(0.93 0.006 258);
   --dusk-pencil: oklch(0.74 0.012 258);
   --marker: oklch(0.92 0.17 103);    /* highlighter: only under spoken words */
+  --marker-soft: oklch(0.96 0.085 103);
 
   --sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
   --serif: "Newsreader", ui-serif, Georgia, serif;
@@ -120,7 +121,6 @@ mark.said{color:inherit;background:linear-gradient(var(--marker),var(--marker)) 
 .wave{position:relative}
 .wave svg{width:100%;height:30px;display:block}
 .wave .ph{position:absolute;top:-3px;height:36px;width:1.5px;background:var(--carbon);left:0}
-.wave-scale{display:flex;justify-content:space-between;font-size:10.5px;color:var(--pencil);margin-top:3px}
 .transcript{position:relative;height:540px;overflow-y:auto;padding:4px 0 24px;scroll-behavior:smooth;scrollbar-width:thin}
 .line{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:8px 104px 8px 20px;transition:color 300ms}
 .line time{font-size:var(--t-12);color:var(--pencil);padding-top:4px}
@@ -152,6 +152,31 @@ mark.said{color:inherit;background:linear-gradient(var(--marker),var(--marker)) 
 .rec-foot b{color:var(--carbon);font-weight:500}
 .mini-btn{height:32px;padding:0 12px;border-radius:var(--r);border:1px solid var(--rule-2);background:var(--bond);font-size:var(--t-13);font-weight:500;cursor:pointer}
 .mini-btn:hover{border-color:var(--carbon)}
+
+/* desktop rest state: one moment lit, the rest quiet until asked */
+@media (min-width: 901px){
+  .app-body{height:620px}
+  .call{min-height:0}
+  .transcript{height:auto;flex:1;min-height:0;padding:10px 0 40px}
+  .line{padding:12px 112px 12px 24px;gap:14px}
+  .line p{font-size:1.1875rem;line-height:1.5}
+  .player{padding:14px 24px}
+  .rec-head{padding:18px 26px 16px}
+  .record{overflow:hidden}
+  .fields{overflow:hidden;padding:8px 0;-webkit-mask-image:linear-gradient(to bottom,#000 58%,transparent 96%);mask-image:linear-gradient(to bottom,#000 58%,transparent 96%)}
+  .field{padding:14px 18px 14px 26px;grid-template-columns:132px minmax(0,1fr) auto}
+  .field .v{font-size:var(--t-15)}
+  .field:not(.feat):not(.active):not(:hover) .rcpt{opacity:0}
+  .field.feat:not(.active) .rcpt{color:var(--pencil);border-color:var(--rule)}
+  .app mark.said{background-image:linear-gradient(var(--marker-soft),var(--marker-soft))}
+  .app mark.said:not(.feat):not(.lit){background-size:0% 74%}
+  .app mark.said.lit{background-image:linear-gradient(var(--marker),var(--marker))}
+  .app.is-live mark.said:not(.lit){background-size:0% 74%}
+  .thread path{stroke:var(--graphite);opacity:1}
+  .thread circle{fill:var(--graphite)}
+  .thread path.on{stroke:var(--carbon);stroke-width:1.5}
+  .thread circle.on{fill:var(--carbon)}
+}
 
 /* intro + replay states (JS only); the default is the finished draft */
 .intro mark.said{background-size:0% 74%}
@@ -395,15 +420,9 @@ footer{border-top:1px solid var(--rule);padding:28px 0 36px;font-size:var(--t-13
       <div class="app-bar">
         <div class="crumbs">
           <span class="glyph" aria-hidden="true"><svg><use href="#dm"/></svg></span>
-          <span class="c-hide">Calls</span><i class="c-hide">/</i>
-          <span class="c-hide">Halvorsen Freight</span><i class="c-hide">/</i>
-          <b>Discovery call 2</b>
+          <b>Halvorsen Freight</b><span class="c-hide">Discovery call 2</span>
         </div>
-        <div class="bar-meta">
-          <span class="m-hide">Priya Raman with Dale Kowalczyk</span>
-          <span class="m-hide">Thu, Dec 3</span>
-          <span>38:12</span>
-        </div>
+        <div class="bar-meta"><span>38:12</span></div>
       </div>
 
       <div class="app-body">
@@ -414,7 +433,7 @@ footer{border-top:1px solid var(--rule);padding:28px 0 36px;font-size:var(--t-13
             <button class="play" type="button"><svg><use href="#tri"/></svg><span>Replay</span></button>
             <div class="clock"><b class="now">14:52</b> / 38:12</div>
             <div class="wave"><svg preserveAspectRatio="none" aria-hidden="true"></svg><span class="ph"></span>
-              <div class="wave-scale" aria-hidden="true"><span>11:40</span><span>12:40</span><span>13:40</span><span>14:40</span><span>15:20</span></div></div>
+</div>
           </div>
 
           <div class="transcript" tabindex="0" aria-label="Transcript">
@@ -433,11 +452,11 @@ footer{border-top:1px solid var(--rule);padding:28px 0 36px;font-size:var(--t-13
 
         <aside class="record" aria-label="Salesforce opportunity draft">
           <div class="rec-head">
-            <div class="rec-kind"><span>Salesforce opportunity, draft</span><span>In the order it was said</span></div>
+            <div class="rec-kind"><span>Salesforce opportunity</span></div>
             <h3>Halvorsen Freight, 340-unit rollout</h3>
           </div>
           <ul class="fields">
-            <li class="field" data-f="pain"><span class="k">Pain</span><span class="v"><span class="new">Unbilled detention, ~40&nbsp;min per stop</span></span><button class="rcpt" type="button"><svg class="dm"><use href="#dm"/></svg>11:56</button></li>
+            <li class="field" data-f="pain"><span class="k">Pain</span><span class="v"><span class="new">40&nbsp;min unbilled per stop</span></span><button class="rcpt" type="button"><svg class="dm"><use href="#dm"/></svg>11:56</button></li>
             <li class="field" data-f="competition"><span class="k">Competition</span><span class="v"><span class="new">Fleetmark, incumbent until Feb</span></span><button class="rcpt" type="button"><svg class="dm"><use href="#dm"/></svg>12:38</button></li>
             <li class="field" data-f="eb"><span class="k">Economic buyer</span><span class="v"><span class="new">Maureen Ochoa, CFO</span></span><button class="rcpt" type="button"><svg class="dm"><use href="#dm"/></svg>13:15</button></li>
             <li class="field" data-f="process"><span class="k">Decision process</span><span class="v"><span class="new">Dale, then CFO; board above $150K</span></span><button class="rcpt" type="button"><svg class="dm"><use href="#dm"/></svg>13:15</button></li>
@@ -613,6 +632,9 @@ footer{border-top:1px solid var(--rule);padding:28px 0 36px;font-size:var(--t-13
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   const markFor = f => marks.find(m => m.dataset.f.split(' ').includes(f));
+  const FEAT = ['competition', 'eb', 'amount'];
+  const fieldList = app.querySelector('.record .fields');
+  FEAT.forEach(f => { markFor(f).classList.add('feat'); rows.find(r => r.dataset.f === f).classList.add('feat'); });
 
   // mobile: each field lands under the sentence that filled it
   rows.filter(r => !r.classList.contains('unsaid')).forEach(r => {
@@ -637,7 +659,6 @@ footer{border-top:1px solid var(--rule);padding:28px 0 36px;font-size:var(--t-13
     svg += `<rect x="${((i / N) * W).toFixed(1)}" y="${((H - h) / 2).toFixed(1)}" width="${(W / N * 0.55).toFixed(2)}" height="${h.toFixed(1)}" rx="1" fill="${buyer ? 'var(--carbon)' : 'var(--graphite)'}"/>`;
   }
   const triggers = marks.map(m => { const l = m.closest('.line'); return +l.dataset.t + 3 + [...l.querySelectorAll('mark.said')].indexOf(m) * 3; });
-  for (const t of [...new Set(triggers)]) svg += `<rect x="${(((t - S) / (E - S)) * W).toFixed(1)}" y="0" width="3" height="4" fill="var(--marker)"/>`;
   svgWave.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svgWave.innerHTML = svg;
   const bars = [...svgWave.querySelectorAll('rect')].slice(0, N);
@@ -664,7 +685,8 @@ footer{border-top:1px solid var(--rule);padding:28px 0 36px;font-size:var(--t-13
     const B = body.getBoundingClientRect(), T = tx.getBoundingClientRect();
     const xd = T.right - B.left - 92;
     for (const q of pairs) {
-      if (scrolling || !q.mark || (live && !q.row.classList.contains('set'))) { hide(q); continue; }
+      const shown = q.f === active || (!live && FEAT.includes(q.f));
+      if (scrolling || !q.mark || !shown) { hide(q); continue; }
       const rr = q.mark.getClientRects(); const mr = rr[rr.length - 1];
       if (!mr || mr.top < T.top + 2 || mr.bottom > T.bottom - 2) { hide(q); continue; }
       const fr = q.row.getBoundingClientRect();
@@ -673,13 +695,15 @@ footer{border-top:1px solid var(--rule);padding:28px 0 36px;font-size:var(--t-13
       q.p.setAttribute('d', `M${x1} ${yb} H${xd} C${xd + 62} ${yb}, ${x2 - 50} ${y2}, ${x2} ${y2}`);
       q.a.setAttribute('cx', x1); q.a.setAttribute('cy', yb);
       q.b.setAttribute('cx', x2); q.b.setAttribute('cy', y2);
-      q.p.classList.toggle('on', q.f === active);
+      [q.p, q.a, q.b].forEach(el => el.classList.toggle('on', q.f === active));
       q.p.style.display = q.a.style.display = q.b.style.display = '';
     }
   };
   const setActive = f => {
     active = f;
     rows.forEach(r => r.classList.toggle('active', r.dataset.f === f));
+    const m = markFor(f);
+    if (!live) marks.forEach(x => x.classList.toggle('lit', x === m));
     draw();
   };
   const scrollToLine = l => tx.scrollTo({ top: Math.max(0, l.offsetTop - tx.clientHeight * 0.3), behavior: reduce ? 'auto' : 'smooth' });
@@ -690,6 +714,8 @@ footer{border-top:1px solid var(--rule);padding:28px 0 36px;font-size:var(--t-13
     setTime(+l.dataset.t);
     const T = tx.getBoundingClientRect(), mr = m.getBoundingClientRect();
     if (mr.top < T.top + 8 || mr.bottom > T.bottom - 8) scrollToLine(l);
+    const row = rows.find(r => r.dataset.f === f), F = fieldList.getBoundingClientRect(), rr = row.getBoundingClientRect();
+    if (rr.bottom > F.top + F.height * 0.55) fieldList.scrollTo({ top: fieldList.scrollTop + rr.top - F.top - F.height * 0.3, behavior: reduce ? 'auto' : 'smooth' });
     setActive(f);
   };
 
@@ -703,7 +729,7 @@ footer{border-top:1px solid var(--rule);padding:28px 0 36px;font-size:var(--t-13
     live = false; cancelAnimationFrame(raf);
     app.classList.remove('is-live');
     lines.forEach(l => l.classList.add('heard'));
-    marks.forEach(m => m.classList.add('on'));
+    marks.forEach(m => { m.classList.add('on'); m.classList.remove('lit'); });
     rows.forEach(r => setField(r.dataset.f, true));
     playBtn.querySelector('span').textContent = 'Replay';
   };
@@ -719,26 +745,28 @@ footer{border-top:1px solid var(--rule);padding:28px 0 36px;font-size:var(--t-13
     }
     marks.forEach((m, i) => {
       if (!m.classList.contains('on') && t >= triggers[i]) {
-        m.classList.add('on');
+        m.classList.add('on', 'lit');
         const fs = m.dataset.f.split(' ');
         setTimeout(() => { fs.forEach(f => setField(f, true)); setActive(fs[0]); }, 420);
       }
     });
     if (t >= 900) setField('champion', true);
     if (t < E) raf = requestAnimationFrame(tick);
-    else { finish(); tx.scrollTo({ top: 0, behavior: 'smooth' }); lines.forEach(x => x.classList.remove('current')); setActive('amount'); }
+    else { finish(); rest(true); lines.forEach(x => x.classList.remove('current')); setActive('amount'); }
   };
   const play = () => {
     app.classList.add('is-live'); live = true;
     lines.forEach(l => l.classList.remove('heard', 'current'));
-    marks.forEach(m => m.classList.remove('on'));
+    marks.forEach(m => m.classList.remove('on', 'lit'));
     rows.forEach(r => { setField(r.dataset.f, false); r.classList.remove('active'); });
     draw(); tx.scrollTo({ top: 0 });
     t0 = performance.now();
     playBtn.querySelector('span').textContent = 'Skip';
     raf = requestAnimationFrame(tick);
   };
-  playBtn.addEventListener('click', () => { if (live) { finish(); setActive('amount'); } else if (reduce) { finish(); } else play(); });
+  fieldList.addEventListener('mouseleave', () => { if (!live) { fieldList.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); setActive('amount'); } });
+  fieldList.addEventListener('scroll', () => { scrolling = true; draw(); clearTimeout(settle); settle = setTimeout(() => { scrolling = false; draw(); }, 140); }, { passive: true });
+  playBtn.addEventListener('click', () => { if (live) { finish(); rest(false); setActive('amount'); } else if (reduce) { finish(); } else play(); });
   rows.forEach(r => {
     if (r.classList.contains('unsaid')) return;
     r.addEventListener('click', () => { if (live) finish(); select(r.dataset.f); });
@@ -748,12 +776,15 @@ footer{border-top:1px solid var(--rule);padding:28px 0 36px;font-size:var(--t-13
   tx.addEventListener('scroll', () => { scrolling = true; draw(); clearTimeout(settle); settle = setTimeout(() => { scrolling = false; draw(); }, 140); }, { passive: true });
   addEventListener('resize', draw);
 
-  // first frame: the finished draft. Intro: highlights sweep, threads draw in.
-  finish(); setTime(887 + 5); setActive('amount');
+  // first frame: the finished draft, opened on the stretch where the three lit fields were said
+  const REST = lines.find(l => l.dataset.t === '754');
+  function rest(smooth) { const desk = getComputedStyle(thread).display !== 'none'; tx.scrollTo({ top: desk ? REST.offsetTop - 10 : 0, behavior: smooth && !reduce ? 'smooth' : 'auto' }); }
+  finish(); rest(false); setTime(887 + 5); setActive('amount');
   if (!introDone) {
     app.classList.add('intro');
     const go = () => {
       draw();
+      rest(false); scrolling = false; draw();
       const shown = pairs.filter(q => q.p.style.display !== 'none');
       shown.forEach((q, i) => {
         const len = q.p.getTotalLength();

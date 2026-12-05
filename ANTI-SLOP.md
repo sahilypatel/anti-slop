@@ -118,7 +118,7 @@ Removing slop isn't enough. A page that is specific, honest, and restrained can 
 - **Calibrate sense vs. information to the category:**
   - *Luxury, fashion, beauty, food, hospitality, home:* ~70% sensory, 30% information. Lead with image and material. Specs go below the fold, quietly.
   - *Consumer hardware, mobility:* the object, lit beautifully, first. Engineering second.
-  - *Software, fintech, dev tools:* the product UI *is* the beauty; make it gorgeous, crisp, and legible.
+  - *Software, fintech, dev tools:* the product UI *is* the beauty; make it gorgeous, crisp, and legible. **Light one thing.** A product hero can be dense, but only one moment is highlighted (one record changing, one thread, one result); everything else is quiet, cropped, or revealed on interaction. If every row is highlighted, nothing is.
   - *Health, education, civic:* human warmth and clarity; real faces and plain words.
 - **Beauty comes from craft, not decoration:** light, material, scale contrast, generous space, one perfect crop, type set with care. Not glows, gradients, or effects.
 - **The screenshot test:** what on this page would a stranger screenshot and send to a friend? If the answer is "nothing," the page isn't done.
@@ -363,6 +363,7 @@ Score **+1 per tell**. The hero must score **0**. The page must score **≤ 3**,
 - [ ] Fake 3D made of CSS gradients on boxes
 - [ ] Stock clichés (pointing at screens, handshakes, smiling teams)
 - [ ] A fake dashboard with random charts and "+24%" badges
+- [ ] A product hero where everything is highlighted, annotated, or connected at once
 - [ ] Emoji icons or icon-in-circle grids
 - [ ] Abstract gradient wallpaper as the hero visual
 - [ ] Generated images with AI tells (plastic skin, CGI sheen, text in the image, bad hands)

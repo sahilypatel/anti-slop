@@ -60,13 +60,17 @@ def compare(name, brief, before_n, after_n):
     return canvas
 
 
+GRID = ["saas", "brick", "dental", "lighter"]
+
+
 def grid():
     W, pad, gap = 1200, 40, 24
-    names = [n for n, *_ in EXAMPLES]
-    if len(names) == 5:
-        # First example featured full width, the other four in a row beneath it.
+    names = GRID
+    if len(names) in (4, 5):
+        # First example featured full width, the rest in a row beneath it.
         full = W * 2 + gap
-        small = (full - gap * 3) // 4
+        n = len(names) - 1
+        small = (full - gap * (n - 1)) // n
         top = hero(f"examples/{names[0]}/shot-desktop.jpg", full)
         row = [hero(f"examples/{n}/shot-desktop.jpg", small) for n in names[1:]]
         canvas = Image.new("RGB", (pad * 2 + full, pad * 2 + top.height + gap + row[0].height), BG)
