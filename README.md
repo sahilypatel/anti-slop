@@ -16,10 +16,10 @@ Every AI-generated landing page looks the same: cream background, serif headline
 
 Same one-line brief, same model. The only difference is the file.
 
-![AI sales SaaS, without vs. with ANTI-SLOP.md](examples/compare/saas.jpg)
-![Brick, without vs. with ANTI-SLOP.md](examples/compare/brick.jpg)
-![Dental clinic, without vs. with ANTI-SLOP.md](examples/compare/dental.jpg)
-![Luxury lighter, without vs. with ANTI-SLOP.md](examples/compare/lighter.jpg)
+![AI sales SaaS, without vs. with ANTI-SLOP.md](examples/before-after/saas.jpg)
+![Brick, without vs. with ANTI-SLOP.md](examples/before-after/brick.jpg)
+![Dental clinic, without vs. with ANTI-SLOP.md](examples/before-after/dental.jpg)
+![Luxury lighter, without vs. with ANTI-SLOP.md](examples/before-after/lighter.jpg)
 
 Without the file, a strong model still makes pages that look polished. It also makes the **same** page every time, and it fabricates trust:
 

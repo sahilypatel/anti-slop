@@ -56,7 +56,7 @@ def compare(name, brief, before_n, after_n):
         tw = d.textlength(tag, font=font(24))
         d.text((x + W - tw, y + 4), tag, font=font(24), fill=col)
         canvas.paste(im, (x, y + 52))
-    canvas.save(f"examples/compare/{name}.jpg", quality=84, optimize=True)
+    canvas.save(f"examples/before-after/{name}.jpg", quality=84, optimize=True)
     return canvas
 
 
@@ -90,4 +90,4 @@ if __name__ == "__main__":
     for e in EXAMPLES:
         compare(*e)
     grid()
-    print("wrote examples/compare/*.jpg and examples/showcase.jpg")
+    print("wrote examples/before-after/*.jpg and examples/showcase.jpg")
