@@ -1,0 +1,106 @@
+N sites 45
+
+== HERO HEADLINE ==
+hero size px                           n= 45 {10: 32, 25: 36, 50: 42, 75: 50.909, 90: 70}
+hero size vw                           n= 45 {10: 8.21, 25: 9.23, 50: 10.77, 75: 13.05, 90: 17.95}
+hero letter-spacing em                 n= 45 {10: -0.04, 25: -0.03, 50: -0.01, 75: 0, 90: 0}
+hero line-height                       n= 45 {10: 0.93, 25: 1, 50: 1.05, 75: 1.1, 90: 1.25}
+hero words                             n= 45 {10: 3, 25: 4, 50: 5, 75: 7, 90: 10}
+hero weight [('400', 20), ('500', 8), ('600', 5), ('700', 4), ('300', 3), ('800', 2), ('510', 1), ('480', 1)]
+hero transform [('none', 43), ('uppercase', 2)]
+hero align [('center', 22), ('start', 22), ('left', 1)]
+hero italic [('normal', 44), ('italic', 1)]
+hero ls (size>=48)                     n= 18 {10: -0.05, 25: -0.04, 50: -0.025, 75: -0.01, 90: 0}
+hero lh (size>=48)                     n= 18 {10: 0.89, 25: 0.94, 50: 1, 75: 1.1, 90: 1.25}
+share of heroes with negative tracking (>=48px): 0.89
+share of heroes with lh <= 1.1 (>=48px): 0.83
+
+== TYPOGRAPHY SYSTEM ==
+font families used                     n= 45 {10: 2, 25: 2, 50: 2, 75: 3, 90: 5}
+distinct font sizes                    n= 45 {10: 6, 25: 8, 50: 9, 75: 12, 90: 15}
+uppercase share of text                n= 45 {10: 0, 25: 0, 50: 0.003, 75: 0.03, 90: 0.18}
+top families (primary/secondary): [('Inter', 4), ('GeistSans', 2), ('Inter Variable', 2), ('SuisseIntl', 2), ('-apple-system', 2), ('Geist Mono', 1), ('Berkeley Mono', 1), ('anthropicSans', 1), ('anthropicSerif', 1), ('Manrope', 1), ('Inter Website', 1), ('Commit Mono Website', 1), ('GeistMono', 1), ('sohne-var', 1), ('SourceCodePro', 1), ('melange', 1), ('quadrant', 1), ('arcadia', 1), ('arcadiaDisplay', 1), ('Wise Sans', 1), ('Lausanne', 1), ('Phonic', 1), ('Martina Plantijn', 1), ('SF Pro Text', 1), ('SF Pro Display', 1), ('NType82-Regular', 1), ('Geist Variable', 1), ('MonzoSansText', 1), ('MonzoSansDisplay', 1), ('Adventure', 1), ('Liga', 1), ('Margo Pro Regular', 1), ('Margo Pro Bold', 1), ('AkkuratLL', 1), ('Editorial New', 1), ('GT-Walsheim', 1), ('Simplon BP', 1), ('GT Alpina Typewriter', 1), ('ITC Garamond Condensed', 1), ('Maven Pro', 1), ('FT Base', 1), ('Financier Display', 1), ('WebHaffer', 1), ('WebRecklessNeue', 1), ('ttHoves', 1), ('neueMontreal', 1), ('neueMontrealMono', 1), ('COLLINS Graphik Web', 1), ('COLLINS Portrait Text Web', 1), ('Plain', 1), ('Inter-Regular', 1), ('Louize-Regular-205TF', 1), ('Die Grotesk', 1), ('system-ui', 1), ('ui-sans-serif', 1), ('GT Walsheim Medium', 1), ('figmaSans', 1), ('figmaMono', 1), ('beausite', 1), ('geistMono', 1)]
+sites using a mono face anywhere: 17 / 45
+primary family is a free/default face: 9 / 45
+hero family is a free/default face: 5 / 45
+hero uses serif-ish family: 9 / 45
+body-text weight mass: [('400', 32.4), ('500', 3.3), ('300', 1.9), ('700', 1.7), ('600', 1.5), ('450', 1.4), ('485', 0.6), ('420', 0.6)]
+
+== BODY TEXT ==
+body font-size px                      n= 43 {10: 14, 25: 15, 50: 16, 75: 16.033, 90: 19}
+body line-height                       n= 43 {10: 1.2, 25: 1.25, 50: 1.4, 75: 1.5, 90: 1.5}
+body chars/line (est)                  n= 43 {10: 29, 25: 35, 50: 39, 75: 43, 90: 46}
+body paragraph width px                n= 43 {10: 262, 25: 300.5, 50: 334, 75: 350, 90: 358}
+
+== COLOR ==
+dominant bg: [('near-white tinted', 16), ('pure white', 11), ('near-black tinted', 9), ('mid/colored', 6), ('pure black', 3)]
+dark-dominant sites: 12 / 45
+dominant text color: [('grey/colored', 15), ('near-black', 13), ('pure black', 9), ('pure white', 5), ('near-white', 3)]
+saturated colors among top bg/text     n= 45 {10: 0, 25: 0, 50: 1, 75: 1, 90: 2}
+
+== SURFACES ==
+elements with gradient bg              n= 45 {10: 0, 25: 0, 50: 2, 75: 7, 90: 18}
+elements with box-shadow               n= 45 {10: 0, 25: 0, 50: 3, 75: 10, 90: 28}
+elements with backdrop blur            n= 45 {10: 0, 25: 0, 50: 1, 75: 4, 90: 7}
+elements with borders                  n= 45 {10: 1, 25: 8, 50: 23, 75: 44, 90: 79}
+CTA radius buckets: [('pill(>30)', 26), ('1-4', 15), ('0', 13), ('9-16', 12), ('5-8', 11)]
+
+== CONTENT ==
+page height px                         n= 45 {10: 4424, 25: 6905, 50: 9953, 75: 14799, 90: 18453}
+words on page                          n= 45 {10: 263, 25: 436, 50: 683, 75: 1240, 90: 1935}
+emoji count                            n= 45 {10: 0, 25: 0, 50: 0, 75: 0, 90: 0}
+sites with any emoji: 4 / 45
+videos                                 n= 45 {10: 0, 25: 0, 50: 0, 75: 2, 90: 9}
+canvas (webgl/2d)                      n= 45 {10: 0, 25: 0, 50: 0, 75: 1, 90: 3}
+imgs                                   n= 45 {10: 8, 25: 21, 50: 43, 75: 73, 90: 124}
+hero CTA texts: [('get started', 4), ('request a demo', 3), ('skip to main content', 3), ('sign up', 2), ('get started for free', 2), ('start testing', 2), ('add a bike', 2), ('shop accessories', 2), ('deploy now', 1), ('talk to sales', 1), ('try claude', 1), ('main menu', 1), ('start your project', 1), ('setup prompt', 1), ('introducing raycast mcp', 1), ('request an invite', 1), ('get the app', 1), ('new crunched 2026 is here', 1), ('download for ios', 1), ('get the desktop app', 1), ('open account', 1), ('launch demo', 1), ('sign up in minutes', 1), ('get app', 1), ('continue', 1), ('learn more', 1), ('shop iphone', 1), ('discover', 1), ('open a free monzo account', 1), ('have a question?', 1), ('design yours', 1), ('see all offers', 1), ('explore more', 1), ('shop now', 1), ('skip to footer', 1), ('accessibility statement', 1), ('read more →', 1), ('shop', 1), ('watch the film', 1), ('pause animations', 1), ('i understand', 1), ('skip past hero', 1), ('gift function', 1), ('direct air capture', 1), ('climeworks solutions', 1), ('ok', 1), ('menu', 1), ('get your personalized plan', 1), ('buy tickets', 1), ('download on the app store', 1), ('try notion', 1), ('get notion free', 1), ('get obsidian for macos', 1), ('start building', 1), ('talk to an engineer', 1), ('dedicated inference', 1), ('explore', 1), ('new cal.com launches v7', 1), ('sign up with google', 1), ('sign up with microsoft', 1)]
+bordered/filled CTAs in first viewport n= 45 {10: 0, 25: 1, 50: 1, 75: 3, 90: 4}
+
+== HERO HEADLINES (sample) ==
+
+# mobile
+   vercel-com: Agentic Infrastructure [GeistSans 48px w400 ls-0.06 lh1.17]
+   linear-app: The product development system for teams and agents The product development system for teams and agents [Inter Variable 38px w510 ls-0.022 lh1.1]
+   anthropic-com:  Claude Fable 5.2 and Mythos 5.2 [anthropicSerif 35px w500 ls0 lh1.12]
+   supabase-com: Build in a weekend Scale to millions [Manrope 34px w500 ls0 lh1.11]
+   resend-com: Email for developers [domaine 64px w400 ls-0.01 lh1]
+   raycast-com: Your shortcut to everything. [Inter 36px w600 ls-0.02 lh1]
+   stripe-com: Financial infrastructure to grow your revenue. [sohne-var 34px w300 ls-0.01 lh1.03]
+   granola-ai: The AI notepad for back-to-back meetings [quadrant 48px w400 ls-0.02 lh0.93]
+   mercury-com: Radically different banking [arcadiaDisplay 28px w480 ls0 lh1.1]
+   wise-com: Send and spend money worldwide [Wise Sans 50px w800 ls0 lh0.89]
+   ramp-com: Time is money. Save both. [Lausanne 40px w400 ls0 lh1.05]
+   robinhood-com: Trade all in one place [Martina Plantijn 60px w400 ls-0.008 lh1.05]
+   apple-com: Apple [SF Pro Text 34px w600 ls-0.011 lh1.47]
+   nothing-tech: Studio-level precision for our most advanced headphone ever. [NType82-Regular 32px w400 ls0 lh1]
+   monzo-com: Spend your money on life, not your life on money [MonzoSansDisplay 40px w800 ls0 lh1.2]
+   rivian-com: R1S [Liga 72px w500 ls-0.028 lh1]
+   oatly-com: the Original Oat Drink Company [Margo Pro Regular 28px w700 ls0 lh1.3]
+   ouraring-com: Understand your body. Own your health. [Editorial New 56px w400 ls-0.036 lh1.1]
+   waymo-com: Hail. Exhale. Hail. Exhale. [GT-Walsheim 80px w400 ls-0.04 lh1.05]
+   graza-co: Get The Trio [ITC Garamond Condensed 72px w400 ls-0.03 lh0.9]
+   retro-bio: We're adding 10 years to healthy human lifespan [Maven Pro 40px w600 ls-0.04 lh1.06]
+   functionhealth-com: Check your health. [Financier Display 57px w300 ls-0.01 lh0.94]
+   climeworks-com: We remove CO₂ from the air for good [WebRecklessNeue 44px w400 ls-0.001 lh1.1]
+   levels-com: See how food affects your health. [ttHoves 56px w500 ls-0.05 lh1.5]
+   a24films-com: Club Kid [neueMontreal 108px w485 ls-0.037 lh0.86]
+   wearecollins-com: Rewrite your worth. [COLLINS Portrait Text Web 36px w400 ls-0.02 lh1]
+   pentagram-com: The Secret Life of Things [Plain 36px w400 ls-0.01 lh1.05]
+   mymind-com: Remember everything. Organize nothing. [Louize-Regular-205TF 50px w400 ls-0.048 lh0.96]
+   notion-com: A shared brain for your team and agents. [Die Grotesk 40px w600 ls0 lh1]
+   obsidian-md: Sharpen your thinking. [ui-sans-serif 50px w600 ls-0.025 lh1.1]
+   framer-com: Framer is the pro website builder with a world-class design agent [GT Walsheim Medium 36px w500 ls-0.04 lh1]
+   figma-com: Build with the full-stack creative canvas [figmaSans 44px w400 ls-0.01 lh1.1]
+   baseten-co: The open frontier is built on Baseten [beausite 56px w400 ls-0.02 lh1]
+   oxide-computer: On-prem that feels like the public cloud [SuisseIntl 36px w400 ls-0.013 lh1]
+   muuto-com: a season for gathering [EuclidFlex 70px w500 ls-0.04 lh1]
+   hay-com: HOSTING FOR THE HOLIDAYS [ITCNewBaskervilleRoman 20px w400 ls0.055 lh1.4]
+   cal-com: Where people Intro call 30m 1:00 PM 1:00 PM Booked 12:30 AM 12:30 PM find CAL the time to meet [calSans 42px w700 ls-0.01 lh1.08]
+   berryreader-com: Meet Berry, a calmer screen for reading. [Literata 36px w300 ls-0.035 lh1.04]
+   gov-uk: The best place to find government services and information [GDS Transport 40px w700 ls0 lh1.07]
+   sohohouse-com: Membership unlocks the world of Soho House [Cardo 48px w400 ls0 lh1.25]
+   duolingo-com: The most fun way to learn languages, chess, and more! [duolingo-sans 32px w700 ls0 lh1.2]
+   stripe-press: Nomad Letters Nomad Letters [Cardinal Fruit 44px w500 ls-0.036 lh1.12]
+   cowboy-com: Cowboy Cruiser Riding reinvented [SuisseIntl 44px w400 ls0 lh0.9]
+   harvey-ai: Build a Frontier Legal Organization [HarveySerifFont 48px w400 ls-0.012 lh1.05]
+   brilliant-org: Your personal tutor for math and coding [CoFo Robert 36px w500 ls-0.01 lh1.1]

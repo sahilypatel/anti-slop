@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tison — Pocket lighters, made in Paris since 1931</title>
+<meta name="description" content="Hand-built pocket lighters from the Tison atelier on rue de Charonne. Every lid tuned by ear to ring at 1,240 Hz.">
+<script>
+  (() => {
+    const root = document.documentElement;
+    root.classList.add('js');
+    /* lock the hero to the initial viewport height; only re-measure when the width changes (mobile URL bars resize height constantly) */
+    let w = 0;
+    const set = () => { if (innerWidth !== w) { w = innerWidth; root.style.setProperty('--vh', innerHeight + 'px'); } };
+    set(); addEventListener('resize', set);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #0c0a08;
+    --ink: #15120f;
+    --char: #1d1915;
+    --bone: #ebe6de;
+    --paper: #f3efe8;
+    --stone: #cdc7bf;
+    --mute-d: rgba(235, 230, 222, .58);
+    --mute-l: rgba(21, 18, 15, .6);
+    --line-d: rgba(235, 230, 222, .14);
+    --line-l: rgba(21, 18, 15, .14);
+    --ember: #e8833a;
+    --oxblood: #6b1712;
+    --serif: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+    --sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --mono: "Geist Mono", ui-monospace, "SFMono-Regular", monospace;
+    --pad: clamp(20px, 5.5vw, 80px);
+    --ease: cubic-bezier(.2, .7, .1, 1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--night);
+    color: var(--bone);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.55;
+    font-weight: 350;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+  ::selection { background: var(--ember); color: var(--night); }
+
+  /* film grain over everything */
+  body { position: relative; }
+  body::after {
+    content: "";
+    position: absolute; inset: 0;
+    pointer-events: none; z-index: 100;
+    opacity: .06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .kicker {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--mute-d);
+  }
+  .light .kicker { color: var(--mute-l); }
+  .serif { font-family: var(--serif); font-weight: 400; }
+  em { font-style: italic; }
+
+  /* ───────── Nav ───────── */
+  .nav {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 20;
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    padding: 28px var(--pad);
+    font-size: 13px; letter-spacing: .01em;
+  }
+  .nav ul { display: flex; gap: 34px; list-style: none; margin: 0; padding: 0; }
+  .nav ul a, .nav .right a { color: var(--mute-d); transition: color .3s; }
+  .nav ul a:hover, .nav .right a:hover { color: var(--bone); }
+  .wordmark {
+    font-family: var(--serif); font-size: 21px; font-weight: 500;
+    letter-spacing: .42em; margin-right: -.42em; line-height: 1;
+  }
+  .nav .right { display: flex; justify-content: flex-end; gap: 30px; }
+  .nav .menu { display: none; }
+
+  /* ───────── Hero ───────── */
+  .hero {
+    position: relative;
+    min-height: max(var(--vh, 100svh), 720px);
+    display: flex; align-items: flex-end;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero-media { position: absolute; inset: 0; z-index: -1; }
+  .hero-media img {
+    width: 100%; height: 100%; object-fit: cover; object-position: 66% 50%;
+    transform: scale(1.04);
+    transition: opacity 1.8s ease, transform 2.8s var(--ease);
+  }
+  .js .hero-media img { opacity: 0; transform: scale(1.1); }
+  .js.ready .hero-media img { opacity: 1; transform: scale(1.04); }
+  .hero-media::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, rgba(12,10,8,.75) 0%, rgba(12,10,8,.2) 45%, rgba(12,10,8,0) 60%),
+      linear-gradient(0deg, var(--night) 0%, rgba(12,10,8,0) 30%);
+  }
+  .hero-inner {
+    width: 100%;
+    padding: 0 var(--pad) clamp(40px, 7vh, 72px);
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 40px;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(64px, 10.4vw, 164px);
+    line-height: .86;
+    letter-spacing: -.035em;
+    margin: 22px 0 34px -.04em;
+  }
+  .hero h1 em { display: block; padding-left: .9em; }
+  .hero p.lede {
+    max-width: 30em;
+    font-size: 17px; line-height: 1.6;
+    color: rgba(235, 230, 222, .78);
+    margin: 0 0 38px;
+  }
+  .actions { display: flex; align-items: center; gap: 34px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 14px;
+    background: var(--bone); color: var(--ink);
+    padding: 17px 26px 17px 28px;
+    font-size: 14px; font-weight: 450; letter-spacing: .01em;
+    transition: background .35s, gap .35s var(--ease);
+  }
+  .btn:hover { background: #fff; gap: 20px; }
+  .btn svg { width: 16px; height: 10px; }
+  .listen {
+    display: inline-flex; align-items: center; gap: 14px;
+    font-size: 14px; color: var(--bone); text-align: left;
+  }
+  .listen .disc {
+    width: 46px; height: 46px; border-radius: 50%;
+    border: 1px solid rgba(235,230,222,.35);
+    display: grid; place-items: center;
+    position: relative;
+    transition: border-color .3s, background .3s;
+  }
+  .listen:hover .disc { border-color: var(--bone); }
+  .listen .disc::after {
+    content: ""; position: absolute; inset: -1px; border-radius: 50%;
+    border: 1px solid var(--ember); opacity: 0;
+  }
+  .listen.ringing .disc::after { animation: ring 1.6s var(--ease); }
+  @keyframes ring { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(2.1); } }
+  .listen small { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute-d); margin-top: 2px; }
+
+  .caption {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .06em; line-height: 1.7;
+    color: var(--mute-d); text-align: right;
+    border-top: 1px solid var(--line-d); padding-top: 14px; min-width: 260px;
+  }
+  .caption b { color: var(--bone); font-weight: 400; }
+
+  /* ───────── The note ───────── */
+  .note {
+    position: relative;
+    padding: clamp(96px, 13vw, 170px) var(--pad) clamp(72px, 8vw, 112px);
+    background: var(--night);
+  }
+  .note-grid {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px;
+    align-items: end;
+  }
+  .hz {
+    grid-column: 1 / span 7;
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(110px, 19vw, 300px);
+    line-height: .8; letter-spacing: -.05em;
+    margin: 26px 0 0 -.05em;
+    font-feature-settings: "lnum";
+  }
+  .hz sup {
+    font-family: var(--mono); font-size: 13px; letter-spacing: .14em;
+    vertical-align: top; position: relative; top: 1.4em; margin-left: .8em;
+    color: var(--ember);
+  }
+  .note-copy { grid-column: 8 / span 5; padding-bottom: 6px; }
+  .note-copy h2 {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(30px, 2.8vw, 42px); line-height: 1.08; letter-spacing: -.015em;
+    margin: 0 0 22px;
+  }
+  .note-copy p { color: var(--mute-d); margin: 0 0 16px; max-width: 34em; }
+
+  .scope {
+    margin-top: clamp(56px, 7vw, 96px);
+    border-top: 1px solid var(--line-d);
+    border-bottom: 1px solid var(--line-d);
+    display: grid; grid-template-columns: 220px 1fr; align-items: stretch;
+  }
+  .play {
+    display: flex; align-items: center; gap: 16px;
+    padding: 28px 28px 28px 0;
+    border-right: 1px solid var(--line-d);
+    text-align: left;
+  }
+  .play .disc {
+    flex: none; width: 54px; height: 54px; border-radius: 50%;
+    background: var(--bone); color: var(--ink);
+    display: grid; place-items: center;
+    transition: transform .4s var(--ease), background .3s;
+  }
+  .play:hover .disc { transform: scale(1.06); }
+  .play.playing .disc { background: var(--ember); }
+  .play span { font-size: 15px; line-height: 1.3; }
+  .play small { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute-d); margin-top: 4px; }
+  .wave { position: relative; padding: 22px 0 18px 28px; }
+  .wave canvas { width: 100%; height: 120px; display: block; }
+  .wave .ticks {
+    display: flex; justify-content: space-between;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; color: rgba(235,230,222,.38);
+    margin-top: 10px;
+  }
+
+  .facts {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    margin-top: 0;
+  }
+  .facts div { padding: 28px 28px 0 0; }
+  .facts div + div { padding-left: 28px; border-left: 1px solid var(--line-d); }
+  .facts b {
+    display: block; font-family: var(--serif); font-weight: 400;
+    font-size: clamp(34px, 3.4vw, 52px); line-height: 1; letter-spacing: -.02em; margin-bottom: 10px;
+  }
+  .facts span { color: var(--mute-d); font-size: 14px; }
+
+  /* ───────── Collection ───────── */
+  .light { background: var(--paper); color: var(--ink); }
+  .collection { padding: clamp(96px, 11vw, 160px) var(--pad); }
+  .sec-head {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px;
+    align-items: end; margin-bottom: clamp(48px, 5vw, 72px);
+  }
+  .sec-head h2 {
+    grid-column: 1 / span 7;
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(46px, 6.2vw, 96px); line-height: .94; letter-spacing: -.035em;
+    margin: 20px 0 0 -.03em;
+  }
+  .sec-head p { grid-column: 9 / span 4; margin: 0; color: var(--mute-l); max-width: 30em; }
+
+  .pieces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .piece { display: flex; flex-direction: column; }
+  .piece figure { margin: 0; overflow: hidden; background: var(--stone); aspect-ratio: 4 / 5; position: relative; }
+  .piece figure img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); transition: transform 1.4s var(--ease); }
+  .piece:hover figure img { transform: scale(1.17); }
+  .piece figure .tag {
+    position: absolute; left: 16px; top: 16px;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase;
+    color: rgba(21,18,15,.62);
+  }
+  .piece-body { padding-top: 22px; display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: baseline; }
+  .piece h3 { font-family: var(--serif); font-weight: 400; font-size: 30px; letter-spacing: -.015em; margin: 0; line-height: 1.1; }
+  .piece .price { font-family: var(--mono); font-size: 14px; font-feature-settings: "tnum"; }
+  .piece .finish { grid-column: 1 / -1; color: var(--mute-l); font-size: 14.5px; }
+  .piece .specs {
+    grid-column: 1 / -1; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line-l);
+    display: flex; justify-content: space-between; gap: 12px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute-l);
+  }
+  .piece .aside { grid-column: 1 / -1; font-family: var(--serif); font-style: italic; font-size: 17px; margin-top: 14px; color: var(--ink); }
+
+  /* ───────── Atelier ───────── */
+  .atelier {
+    padding: 0 var(--pad) clamp(96px, 11vw, 160px);
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px;
+  }
+  .atelier figure { grid-column: 1 / span 7; margin: 0; position: relative; }
+  .atelier figure img { width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; object-position: 50% 30%; }
+  .atelier figcaption { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--mute-l); margin-top: 12px; }
+  .atelier-copy { grid-column: 9 / span 4; display: flex; flex-direction: column; justify-content: space-between; }
+  .atelier-copy h2 {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(36px, 3.6vw, 54px); line-height: 1.02; letter-spacing: -.03em;
+    margin: 20px 0 22px;
+  }
+  .atelier-copy > div > p { color: var(--mute-l); margin: 0; }
+  .steps { list-style: none; margin: 40px 0 0; padding: 0; counter-reset: s; }
+  .steps li {
+    display: grid; grid-template-columns: 34px 1fr auto; gap: 4px 12px; align-items: baseline;
+    padding: 16px 0; border-top: 1px solid var(--line-l);
+  }
+  .steps li::before { counter-increment: s; content: "0" counter(s); font-family: var(--mono); font-size: 11px; color: var(--mute-l); }
+  .steps b { font-weight: 500; font-size: 15px; }
+  .steps i { font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--mute-l); font-feature-settings: "tnum"; }
+  .steps p { grid-column: 2 / -1; margin: 0; font-size: 14px; color: var(--mute-l); line-height: 1.5; }
+  .steps li.total { border-top-color: var(--ink); }
+  .steps li.total::before { content: ""; }
+  .steps li.total i { color: var(--ink); }
+
+  /* ───────── Service ───────── */
+  .service {
+    background: var(--ink);
+    padding: clamp(96px, 12vw, 170px) var(--pad) clamp(80px, 9vw, 120px);
+  }
+  .service blockquote {
+    margin: 0; max-width: 17em;
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(36px, 4.6vw, 70px); line-height: 1.04; letter-spacing: -.03em;
+  }
+  .service blockquote em { color: var(--ember); }
+  .service .sig { margin-top: 28px; display: flex; gap: 14px; align-items: center; }
+  .service .sig::before { content: ""; width: 36px; height: 1px; background: var(--mute-d); }
+  .promises {
+    margin-top: clamp(72px, 9vw, 120px);
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--line-d);
+  }
+  .promises div { padding: 28px 32px 0 0; }
+  .promises div + div { padding-left: 32px; border-left: 1px solid var(--line-d); }
+  .promises h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; margin: 0 0 10px; letter-spacing: -.01em; }
+  .promises p { margin: 0; color: var(--mute-d); font-size: 15px; max-width: 26em; }
+
+  /* ───────── Footer ───────── */
+  footer { background: var(--night); padding: clamp(72px, 8vw, 110px) var(--pad) 36px; }
+  .foot-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 56px; }
+  .letters { grid-column: 1 / span 5; }
+  .letters h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 2.6vw, 38px); line-height: 1.1; letter-spacing: -.02em; margin: 18px 0 26px; }
+  .letters form { display: flex; border-bottom: 1px solid rgba(235,230,222,.4); max-width: 440px; }
+  .letters input {
+    flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--bone);
+    font: inherit; font-size: 15px; padding: 14px 0;
+  }
+  .letters input::placeholder { color: rgba(235,230,222,.4); }
+  .letters button { font-size: 14px; padding: 0 0 0 16px; color: var(--bone); }
+  .boutiques { grid-column: 7 / span 6; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .boutiques h4 { font-family: var(--serif); font-weight: 400; font-size: 22px; margin: 18px 0 10px; }
+  .boutiques p { margin: 0; font-size: 14px; color: var(--mute-d); line-height: 1.6; }
+  .legal {
+    grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    padding-top: 26px; border-top: 1px solid var(--line-d);
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: rgba(235,230,222,.42);
+  }
+
+  /* reveal */
+  .js .rv { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+  .js .rv.in { opacity: 1; transform: none; }
+  .js .hero .rv { transition-duration: 1.3s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .rv { opacity: 1; transform: none; }
+  }
+
+  /* ───────── Tablet ───────── */
+  @media (max-width: 1080px) {
+    .nav ul li:nth-child(n+3) { display: none; }
+    .note-copy { grid-column: 1 / -1; margin-top: 48px; }
+    .hz { grid-column: 1 / -1; }
+    .sec-head p { grid-column: 1 / -1; margin-top: 24px; }
+    .sec-head h2 { grid-column: 1 / -1; }
+    .atelier figure, .atelier-copy { grid-column: 1 / -1; }
+    .atelier-copy { margin-top: 48px; }
+    .letters, .boutiques { grid-column: 1 / -1; }
+  }
+
+  /* ───────── Mobile ───────── */
+  @media (max-width: 720px) {
+    body { font-size: 15.5px; }
+    .nav { grid-template-columns: 1fr auto; padding: 22px var(--pad); }
+    .nav ul, .nav .right { display: none; }
+    .wordmark { font-size: 18px; justify-self: start; }
+    .nav .menu { display: block; font-size: 13px; color: var(--bone); }
+
+    .hero { min-height: 0; display: flex; flex-direction: column; align-items: stretch; }
+    .hero-media { position: relative; inset: auto; height: calc(var(--vh, 100svh) * .62); min-height: 470px; }
+    .hero-media img, .js.ready .hero-media img { object-position: 69% 40%; transform: none; }
+    .js .hero-media img { transform: scale(1.06); }
+    .hero-media::after { background: linear-gradient(180deg, rgba(12,10,8,.7) 0%, rgba(12,10,8,0) 22%, rgba(12,10,8,0) 66%, var(--night) 97%); }
+    .hero-inner { display: block; padding-bottom: 8px; margin-top: -74px; position: relative; z-index: 1; }
+    .hero h1 { font-size: 20.5vw; margin: 16px 0 26px; }
+    .hero h1 em { padding-left: .55em; }
+    .hero p.lede { font-size: 16px; margin-bottom: 30px; }
+    .actions { flex-direction: column; align-items: stretch; gap: 22px; }
+    .btn { justify-content: space-between; padding: 19px 22px; }
+    .caption { display: none; }
+
+    .note { padding-top: 64px; }
+    .hz { font-size: 33vw; }
+    .note-copy { margin-top: 36px; }
+    .scope { grid-template-columns: 1fr; }
+    .play { border-right: 0; border-bottom: 1px solid var(--line-d); padding: 22px 0; }
+    .wave { padding: 20px 0 16px; }
+    .wave canvas { height: 96px; }
+    .facts { grid-template-columns: 1fr; }
+    .facts div, .facts div + div { padding: 22px 0; border-left: 0; border-bottom: 1px solid var(--line-d); display: flex; align-items: baseline; gap: 18px; }
+    .facts b { margin: 0; min-width: 3.1em; font-size: 38px; }
+
+    .pieces {
+      grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 80%; gap: 16px;
+      overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+      margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad); scroll-padding: 0 var(--pad);
+    }
+    .pieces::-webkit-scrollbar { display: none; }
+    .piece { scroll-snap-align: start; }
+    .piece h3 { font-size: 26px; }
+    .piece .specs { font-size: 10px; }
+    .sec-head h2 { font-size: 15vw; }
+
+    .atelier figure { margin: 0 calc(var(--pad) * -1); }
+    .atelier figcaption { padding: 0 var(--pad); }
+
+    .promises { grid-template-columns: 1fr; }
+    .promises div, .promises div + div { padding: 26px 0; border-left: 0; border-bottom: 1px solid var(--line-d); }
+    .boutiques { grid-template-columns: 1fr; gap: 0; }
+    .boutiques > div {
+      display: grid; grid-template-columns: 1fr 1.25fr; column-gap: 16px;
+      padding: 20px 0; border-top: 1px solid var(--line-d);
+    }
+    .boutiques h4 { grid-column: 1; margin: 8px 0 0; }
+    .boutiques p { grid-column: 2; grid-row: 1 / span 2; }
+    .legal { flex-direction: column; gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <ul>
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#atelier">Atelier</a></li>
+    <li><a href="#note">The note</a></li>
+    <li><a href="#service">Service</a></li>
+  </ul>
+  <a class="wordmark" href="#" aria-label="Tison, home">TISON</a>
+  <div class="right">
+    <a href="#boutiques">Boutiques</a>
+    <a href="#">Bag (0)</a>
+  </div>
+  <button class="menu" aria-label="Open menu">Menu</button>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-media">
+      <img src="img/hero.jpg" alt="A palladium Tison lighter with its lid open and a small flame burning, on dark stone." fetchpriority="high">
+    </div>
+    <div class="hero-inner">
+      <div>
+        <div class="kicker rv">Maison Tison &nbsp;·&nbsp; Paris &nbsp;·&nbsp; Since 1931</div>
+        <h1 class="rv">Fire, with <em>manners.</em></h1>
+        <p class="lede rv">Pocket lighters made by hand on rue de Charonne. Every lid is tuned by ear until it rings, and every lighter is ours to repair for as long as you keep it.</p>
+        <div class="actions rv">
+          <a class="btn" href="#collection">See the collection
+            <svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M0 5h15M11 1l4 4-4 4"/></svg>
+          </a>
+          <button class="listen" data-ping>
+            <span class="disc"><svg width="11" height="12" viewBox="0 0 11 12"><path d="M0 0l11 6-11 6z" fill="currentColor"/></svg></span>
+            <span>Hear it open<small>Sound on</small></span>
+          </button>
+        </div>
+      </div>
+      <div class="caption rv">
+        Pictured &nbsp;<b>Ligne 31</b><br>
+        Palladium, pointe de diamant<br>
+        Butane, single flame &nbsp;·&nbsp; <b>€1,450</b>
+      </div>
+    </div>
+  </section>
+
+  <!-- The note -->
+  <section class="note" id="note">
+    <div class="note-grid">
+      <div class="hz rv" aria-label="1,240 hertz"><div class="kicker" style="letter-spacing:.14em;font-size:11px;margin:0 0 26px .4em;line-height:1.55">I &nbsp;—&nbsp; The note</div>1,240<sup>Hz</sup></div>
+      <div class="note-copy rv">
+        <h2>Open a Tison and it <em>answers.</em></h2>
+        <p>The sound comes from a brass reed, four-tenths of a millimetre thick, set inside the hinge. Our tuner files it a few strokes at a time and listens, until the lid rings at 1,240 hertz — just shy of a D-sharp, six octaves up.</p>
+        <p>About one lid in five never finds the note. Those are melted down and poured again.</p>
+      </div>
+    </div>
+
+    <div class="scope rv">
+      <button class="play" data-ping data-scope>
+        <span class="disc"><svg width="13" height="14" viewBox="0 0 11 12"><path d="M0 0l11 6-11 6z" fill="currentColor"/></svg></span>
+        <span>Play the note<small>2.4 seconds</small></span>
+      </button>
+      <div class="wave">
+        <canvas id="wave" aria-hidden="true"></canvas>
+        <div class="ticks"><span>0.0 s &nbsp;Strike</span><span>0.6</span><span>1.2</span><span>1.8</span><span>Decay &nbsp;2.4 s</span></div>
+      </div>
+    </div>
+
+    <div class="facts rv">
+      <div><b>0.4 mm</b><span>Brass reed, filed by hand</span></div>
+      <div><b>1 in 5</b><span>Lids rejected at tuning</span></div>
+      <div><b>10,000</b><span>Openings tested before it leaves</span></div>
+    </div>
+  </section>
+
+  <!-- Collection -->
+  <section class="light collection" id="collection">
+    <div class="sec-head">
+      <h2 class="rv"><span class="kicker" style="display:block;margin-bottom:22px">II &nbsp;—&nbsp; The collection</span>Three bodies. <em>Finished slowly.</em></h2>
+      <p class="rv">Each model is made in a single size, small enough for a waistcoat pocket and heavy enough to notice. Finishes are applied in the atelier, never outsourced.</p>
+    </div>
+
+    <div class="pieces">
+      <article class="piece rv">
+        <figure><img src="img/finish-palladium.jpg" alt="Ligne 31 lighter in palladium with diamond-point engraving." loading="lazy"><span class="tag">Since 1931</span></figure>
+        <div class="piece-body">
+          <h3>Ligne 31</h3><span class="price">€1,450</span>
+          <span class="finish">Palladium over brass, pointe de diamant guilloché</span>
+          <span class="aside">Engraved on a rose engine from 1924.</span>
+          <div class="specs"><span>Butane</span><span>Single flame</span><span>118 g</span></div>
+        </div>
+      </article>
+      <article class="piece rv">
+        <figure><img src="img/finish-lacquer.jpg" alt="Cordon lighter in oxblood Chinese lacquer with gold edges." loading="lazy"><span class="tag">Limited to 300 a year</span></figure>
+        <div class="piece-body">
+          <h3>Cordon</h3><span class="price">€2,300</span>
+          <span class="finish">Natural Chinese lacquer, oxblood, 23k gold trim</span>
+          <span class="aside">Seven coats, eleven weeks.</span>
+          <div class="specs"><span>Butane</span><span>Soft flame</span><span>104 g</span></div>
+        </div>
+      </article>
+      <article class="piece rv">
+        <figure><img src="img/finish-brass.jpg" alt="Fumée lighter in hand-brushed solid brass." loading="lazy"><span class="tag">Petrol</span></figure>
+        <div class="piece-body">
+          <h3>Fumée</h3><span class="price">€690</span>
+          <span class="finish">Solid brass, hand-brushed, left unlacquered</span>
+          <span class="aside">It will darken in your hand. It should.</span>
+          <div class="specs"><span>Petrol</span><span>Flint wheel</span><span>92 g</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Atelier -->
+  <section class="light atelier" id="atelier">
+    <figure class="rv">
+      <img src="img/atelier.jpg" alt="A craftsman tuning the hinge of a lighter lid at a wooden workbench." loading="lazy">
+      <figcaption>Henri Vasseur, tuner since 1987. Rue de Charonne, 11e.</figcaption>
+    </figure>
+    <div class="atelier-copy">
+      <div class="rv">
+        <span class="kicker">III &nbsp;—&nbsp; The atelier</span>
+        <h2>Sixty-one hours, on one small object.</h2>
+        <p>Fourteen people work in the atelier. A Ligne 31 passes through nine of them before it is boxed, and each signs the paper slip folded inside.</p>
+      </div>
+      <ol class="steps rv">
+        <li><b>Body</b><i>6 h</i><p>Brass sheet cut, folded and silver-soldered at the seams.</p></li>
+        <li><b>Engraving</b><i>14 h</i><p>Cut one line at a time on a hand-cranked rose engine.</p></li>
+        <li><b>Finish</b><i>32 h</i><p>Palladium plated at three microns, or lacquer laid in seven coats.</p></li>
+        <li><b>Tuning</b><i>9 h</i><p>Hinge reed filed by ear, then opened ten thousand times.</p></li>
+        <li class="total"><b>Total</b><i>61 h</i></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Service -->
+  <section class="service" id="service">
+    <span class="kicker">IV &nbsp;—&nbsp; For as long as you keep it</span>
+    <blockquote style="margin-top:28px">We have never turned away a repair. The oldest lighter on our bench this year was made in <em>1934.</em></blockquote>
+    <div class="sig kicker">Claire Tison, fourth generation</div>
+
+    <div class="promises">
+      <div class="rv"><h3>Lifetime service</h3><p>Bring any Tison to a boutique, or post it to the atelier. Cleaning, seals and adjustment are free, always.</p></div>
+      <div class="rv"><h3>Engraving</h3><p>Up to four initials in our house script, cut by hand on the lid or base. Ready in ten days.</p></div>
+      <div class="rv"><h3>Gas, flints, wicks</h3><p>Sent each season in a plain box, if you would like them. Cancel with a single reply.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer id="boutiques">
+  <div class="foot-grid">
+    <div class="letters">
+      <span class="kicker">Letters from the atelier</span>
+      <h3>Four a year. News of new finishes, and the occasional repair story.</h3>
+      <form onsubmit="event.preventDefault(); this.querySelector('button').textContent = 'Thank you';">
+        <input type="email" placeholder="Your email address" aria-label="Email address" required>
+        <button type="submit">Subscribe →</button>
+      </form>
+    </div>
+    <div class="boutiques">
+      <div><span class="kicker">Atelier</span><h4>Paris</h4><p>41 rue de Charonne<br>75011<br>Tue–Sat, 10–19</p></div>
+      <div><span class="kicker">Boutique</span><h4>London</h4><p>18 Jermyn Street<br>SW1Y 6HP<br>Mon–Sat, 10–18</p></div>
+      <div><span class="kicker">Boutique</span><h4>Tokyo</h4><p>Ginza 6-chome 4-1<br>Chūō-ku<br>Daily, 11–20</p></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Maison Tison SAS</span>
+      <span>Sold to adults only. Keep away from children.</span>
+      <span>Shipping · Returns · Privacy</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const heroImg = document.querySelector('.hero-media img');
+  const ready = () => requestAnimationFrame(() => document.documentElement.classList.add('ready'));
+  heroImg.complete ? ready() : (heroImg.addEventListener('load', ready), heroImg.addEventListener('error', ready));
+
+  /* reveal on scroll */
+  const pending = new Set(document.querySelectorAll('.rv'));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) show(e.target); });
+  });
+  function show(el) { el.classList.add('in'); io.unobserve(el); pending.delete(el); }
+  pending.forEach((el) => {
+    if (el.closest('.hero')) el.style.transitionDelay = (0.2 + [...el.parentNode.children].indexOf(el) * 0.12) + 's';
+    io.observe(el);
+  });
+  /* anything already scrolled past is shown immediately, so fast scrolling never leaves gaps */
+  addEventListener('scroll', () => {
+    pending.forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) show(el); });
+  }, { passive: true });
+
+  document.querySelectorAll('a[href^="#"]:not([href="#"])').forEach((a) => a.addEventListener('click', (e) => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (!t) return;
+    e.preventDefault();
+    t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }));
+
+  /* the ping: a struck reed — fundamental plus inharmonic partials and a metallic click */
+  const DUR = 2.4;
+  let ctx;
+  function ping() {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === 'suspended') ctx.resume();
+    const t = ctx.currentTime + 0.01;
+    const out = ctx.createGain(); out.gain.value = 0.32; out.connect(ctx.destination);
+    [[1240, 1, DUR], [1240 * 2.756, .32, DUR * .45], [1240 * 5.404, .12, DUR * .22], [1243.5, .5, DUR * .9]].forEach(([f, a, d]) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(a, t + 0.003);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      o.connect(g); g.connect(out); o.start(t); o.stop(t + d + 0.05);
+    });
+    const len = Math.floor(ctx.sampleRate * 0.02), buf = ctx.createBuffer(1, len, ctx.sampleRate), ch = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+    const n = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), ng = ctx.createGain();
+    n.buffer = buf; hp.type = 'highpass'; hp.frequency.value = 3500; ng.gain.value = 0.5;
+    n.connect(hp); hp.connect(ng); ng.connect(out); n.start(t);
+  }
+
+  /* waveform */
+  const cv = document.getElementById('wave');
+  const g = cv.getContext('2d');
+  const BARS_MIN_GAP = 5;
+  let progress = 0;
+  function amp(x) {
+    const env = Math.exp(-x * 2.6) * (x < 0.012 ? x / 0.012 : 1);
+    const beat = 0.78 + 0.22 * Math.cos(x * 2 * Math.PI * 3.5);
+    const shimmer = 0.9 + 0.1 * Math.sin(x * 157) * Math.sin(x * 61);
+    return Math.max(0.012, env * beat * shimmer);
+  }
+  function draw() {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = cv.clientWidth, h = cv.clientHeight;
+    if (cv.width !== w * dpr || cv.height !== h * dpr) { cv.width = w * dpr; cv.height = h * dpr; }
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, w, h);
+    const n = Math.floor(w / BARS_MIN_GAP);
+    const step = w / n, mid = h / 2;
+    for (let i = 0; i < n; i++) {
+      const x = i / (n - 1);
+      const a = amp(x) * (mid - 2);
+      const lit = x <= progress && progress > 0;
+      g.fillStyle = lit ? '#e8833a' : 'rgba(235,230,222,0.34)';
+      g.fillRect(i * step, mid - a, Math.max(1, step * 0.34), a * 2);
+    }
+    g.fillStyle = 'rgba(235,230,222,0.14)';
+    g.fillRect(0, mid, w, 1);
+  }
+  draw();
+  window.addEventListener('resize', draw);
+
+  const playBtn = document.querySelector('[data-scope]');
+  function runScope() {
+    const start = performance.now();
+    playBtn.classList.add('playing');
+    (function frame(now) {
+      progress = Math.min(1, (now - start) / (DUR * 1000));
+      draw();
+      if (progress < 1) requestAnimationFrame(frame);
+      else setTimeout(() => { progress = 0; draw(); playBtn.classList.remove('playing'); }, 600);
+    })(start);
+  }
+
+  document.querySelectorAll('[data-ping]').forEach((b) => b.addEventListener('click', () => {
+    ping();
+    if (b.hasAttribute('data-scope')) runScope();
+    if (b.classList.contains('listen')) {
+      b.classList.remove('ringing'); void b.offsetWidth; b.classList.add('ringing');
+    }
+  }));
+})();
+</script>
+</body>
+</html>

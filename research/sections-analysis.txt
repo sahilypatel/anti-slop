@@ -1,0 +1,28 @@
+pages 520
+pages with sections 432
+sections/page median 9 p25 6 p75 12
+
+share of pages containing each section type:
+  media          79%   median height 700px
+  card-grid      69%   median height 751px
+  split/mixed    56%   median height 541px
+  hero          100%   median height 820px
+  footer         75%   median height 526px
+  text-led       28%   median height 807px
+  cta            28%   median height 439px
+  testimonial    20%   median height 660px
+  faq            16%   median height 827px
+  logos          17%   median height 295px
+  stats          12%   median height 832px
+  pricing         5%   median height 1024px
+
+card-grid share of body sections: median 0.2 p75 0.33 | pages where >=50% body sections are card grids: 13%
+longest run of same section type: median 2 p75 3 | pages with run>=3: 34%
+background change rate between adjacent sections: median 0.17 p75 0.4
+light<->dark switches per page: median 1 p75 2 | pages with 0 switches: 49%
+
+pages per industry: {'devtools': 39, 'dir_saas': 30, 'ai': 28, 'productivity': 26, 'food_bev': 21, 'fintech': 20, 'enterprise_b2b': 20, 'fashion': 19, 'entertainment_culture': 19, 'dir_awwwards': 19, 'dir_siteinspire': 18, 'hardware': 16, 'editorial_media': 16, 'studios_agencies': 16, 'dir_minimal_hover_httpster': 16, 'education': 15, 'health_wellness': 14, 'biotech_science': 13, 'automotive_mobility': 12, 'beauty': 12, 'hospitality_travel': 12, 'climate_energy': 12, 'public_civic_nonprofit': 12, 'aerospace_defense_industrial': 11, 'home_furniture': 11, 'crypto_web3': 11, 'consumer_apps': 11, 'dir_darkmode_fwa': 9, 'architecture_realestate': 9, 'retail_dtc': 8, 'robotics': 7, 'music_audio': 7, 'personal_sites': 6, 'type_foundries_design': 5}
+
+by group:
+  software 127 {'card-grid': '86%', 'cta': '30%', 'faq': '22%', 'footer': '75%', 'hero': '100%', 'logos': '24%', 'media': '91%', 'pricing': '11%', 'split/mixed': '71%', 'stats': '18%', 'testimonial': '31%', 'text-led': '33%'}
+  everything else 270 {'card-grid': '70%', 'cta': '30%', 'faq': '14%', 'footer': '76%', 'hero': '100%', 'logos': '16%', 'media': '84%', 'pricing': '3%', 'split/mixed': '54%', 'stats': '11%', 'testimonial': '17%', 'text-led': '29%'}

@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midpoint: 48 gradients mixed in OKLCH</title>
+<meta name="description" content="48 gradients mixed in OKLCH, so the halfway colour is as vivid as the ends. CSS, Figma, SVG and 16-bit P3 files.">
+<meta property="og:title" content="Midpoint: no grey in the middle">
+<meta property="og:description" content="48 gradients mixed in OKLCH. CSS, Figma, SVG and 16-bit P3 files.">
+<meta property="og:image" content="in-use-print.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%23f5dc4a'/%3E%3Cstop offset='.5' stop-color='%2340b09e'/%3E%3Cstop offset='1' stop-color='%23345aa6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' fill='url(%23g)'/%3E%3Crect x='12' y='12' width='8' height='8' transform='rotate(45 16 16)' fill='%23161616'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root {
+  /* ISO 3664 viewing booth: colour is judged against a neutral surround, so neutrals carry zero chroma */
+  --booth: #e9e9e9;
+  --proof: #f6f6f6;
+  --carbon: #161616;
+  --graphite: #595959;
+  --hairline: #cfcfcf;
+  --sel: #40b09e;
+  --sel-ink: #161616;
+
+  --font: "Familjen Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --step--1: 0.8125rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --step-3: clamp(2rem, 1.3rem + 2.6vw, 3.5rem);
+  --hero: clamp(2.75rem, 1.4rem + 5.2vw, 6rem);
+  --price: clamp(5rem, 2.5rem + 10vw, 11rem);
+
+  --margin: clamp(20px, 4vw, 56px);
+  --gutter: 24px;
+  --max: 1328px;
+  --section: clamp(88px, 8vw + 24px, 152px);
+
+  --r: 4px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--booth); color: var(--carbon); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; scroll-behavior: smooth; }
+body { margin: 0; font: 400 var(--step-0)/1.5 var(--font); font-kerning: normal; overflow-x: hidden; }
+h1, h2, h3 { font-weight: 450; text-wrap: balance; margin: 0; }
+p { margin: 0; max-width: 62ch; text-wrap: pretty; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+img, canvas { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--sel); color: var(--sel-ink); }
+:focus-visible { outline: 2px solid var(--carbon); outline-offset: 3px; }
+code, .mono { font-family: var(--mono); font-size: 0.82em; }
+.num { font-variant-numeric: tabular-nums; }
+.wrap { width: min(100% - 2 * var(--margin), var(--max)); margin-inline: auto; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--carbon); color: var(--proof); padding: 10px 14px; z-index: 10; }
+.skip:focus { left: 8px; }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 24px; border: 0; border-radius: var(--r);
+  background: var(--carbon); color: var(--proof); font-size: 1.0625rem; font-weight: 500;
+  text-decoration: none; cursor: pointer; transition: background-color 160ms var(--ease-out);
+}
+.btn:hover { background: #343434; }
+.btn:active { background: #000; }
+.btn .price { font-variant-numeric: tabular-nums; opacity: .72; font-weight: 400; }
+
+/* ---------- nav ---------- */
+.nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.mark { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 1.1875rem; letter-spacing: -0.01em; text-decoration: none; }
+.mark svg { width: 30px; height: 10px; }
+.nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: 0.9375rem; }
+.nav ul a { text-decoration: none; color: var(--graphite); transition: color 160ms; }
+.nav ul a:hover { color: var(--carbon); }
+.nav .nav-buy { color: var(--carbon); text-decoration: underline; }
+
+/* ---------- hero ---------- */
+.hero-copy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 360px); gap: 20px 56px; align-items: end; padding-block: clamp(28px, 4vw, 56px) clamp(24px, 2.6vw, 40px); }
+.hero h1 { font-size: var(--hero); line-height: 0.94; letter-spacing: -0.04em; font-weight: 440; margin-left: -0.05em; }
+.hero-side p { color: var(--carbon); font-size: var(--step-0); margin-bottom: 20px; max-width: 34ch; }
+.specimen { margin: 0; position: relative; }
+.specimen > .wrap { width: calc(100% - 2 * var(--margin)); }
+#spec { width: 100%; height: clamp(300px, calc(100svh - 430px), 600px); background: #8fb59b; touch-action: pan-y; }
+
+.rail { position: relative; height: 34px; margin-top: 0; }
+.rail-track { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--carbon); }
+.stop { position: absolute; top: 4px; width: 14px; height: 20px; transform: translateX(-50%); pointer-events: none; }
+.stop::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--carbon); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.stop i { position: absolute; left: 0; right: 0; top: 6px; bottom: 0; border: 1px solid var(--carbon); background: var(--c); }
+.stop, .dia { transition: opacity 400ms var(--ease-out); }
+.rail.is-srgb .stop:not(:first-of-type):not(.last), .rail.is-srgb .dia { opacity: 0.2; }
+.stop b { position: absolute; top: 7px; left: 20px; font: 400 0.6875rem/1 var(--mono); color: var(--graphite); white-space: nowrap; }
+.stop.last b { left: auto; right: 20px; }
+.dia { position: absolute; top: -9px; width: 44px; height: 44px; margin-left: -22px; border: 0; padding: 0; background: none; cursor: ew-resize; touch-action: none; }
+.dia::before { content: ""; position: absolute; left: 50%; top: 9px; width: 11px; height: 11px; transform: translate(-50%, -50%) rotate(45deg); background: var(--booth); border: 1.5px solid var(--carbon); transition: background-color 160ms; }
+.dia:hover::before, .dia[aria-grabbed="true"]::before { background: var(--carbon); }
+.dia:focus-visible { outline: none; }
+.dia:focus-visible::before { background: var(--carbon); outline: 2px solid var(--carbon); outline-offset: 3px; }
+.hint { font-size: var(--step--1); color: var(--graphite); white-space: nowrap; }
+
+.spec-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 12px 28px; align-items: center; padding-block: 6px 28px; font-size: 0.9375rem; }
+.spec-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-width: 0; }
+.hint[hidden] { display: none; }
+.spec-name b { font-weight: 450; font-size: var(--step-1); letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.spec-name .n { color: var(--graphite); font-variant-numeric: tabular-nums; }
+.readout { display: flex; gap: 20px; color: var(--graphite); margin: 0; }
+.readout div { display: flex; gap: 8px; align-items: baseline; }
+.readout dt { margin: 0; }
+.readout dd { margin: 0; color: var(--carbon); font-family: var(--mono); font-size: 0.8125rem; font-variant-numeric: tabular-nums; min-width: 5ch; }
+.seg { display: inline-flex; border: 1px solid var(--carbon); border-radius: var(--r); padding: 2px; gap: 2px; }
+.seg span { align-self: center; padding: 0 8px 0 6px; color: var(--graphite); font-size: var(--step--1); }
+.seg button { min-height: 34px; padding: 0 12px; border: 0; border-radius: 2px; background: transparent; cursor: pointer; font-size: 0.875rem; font-weight: 500; transition: background-color 160ms, color 160ms; }
+.seg button[aria-pressed="true"] { background: var(--carbon); color: var(--proof); }
+.seg button:not([aria-pressed="true"]):hover { background: var(--hairline); }
+.steppers { display: flex; gap: 6px; }
+.icon-btn { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--hairline); border-radius: var(--r); background: transparent; cursor: pointer; transition: border-color 160ms; }
+.icon-btn:hover { border-color: var(--carbon); }
+.icon-btn svg { width: 16px; height: 16px; }
+.reset { border: 0; background: none; padding: 0; color: var(--graphite); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; font-size: var(--step--1); }
+.reset[hidden] { display: none; }
+
+/* ---------- section scaffolding ---------- */
+section { padding-block: var(--section) 0; }
+.h2 { font-size: var(--step-3); line-height: 1.02; letter-spacing: -0.03em; }
+.lede { color: var(--carbon); }
+.muted { color: var(--graphite); }
+figcaption, .cap { font-size: 0.875rem; color: var(--graphite); line-height: 1.4; }
+
+/* ---------- in use ---------- */
+.use { row-gap: 0; }
+.use-print { grid-column: 1 / 7; grid-row: 1 / 3; margin: 0; }
+.use-head { grid-column: 8 / 13; grid-row: 1; align-self: start; padding-top: 8px; }
+.use-head p { margin-top: 20px; }
+.use-phone { grid-column: 8 / 12; grid-row: 2; align-self: end; margin: 56px 0 0; }
+.use-boxes { grid-column: 3 / 13; margin: clamp(48px, 6vw, 96px) 0 0; }
+.use img { width: 100%; height: auto; background: #d9d6d2; }
+.use-boxes img { aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 62%; }
+.use figcaption { margin-top: 12px; }
+
+/* ---------- index (fan deck) ---------- */
+.idx-head { max-width: 900px; }
+.idx-head p { margin-top: 20px; }
+.fam { margin-top: 56px; }
+.fam-head { display: grid; grid-template-columns: 48px 416px minmax(0, 1fr); align-items: baseline; padding-bottom: 12px; border-bottom: 1px solid var(--carbon); }
+.fam-head h3 { grid-column: 2; font-size: var(--step-1); letter-spacing: -0.01em; }
+.fam-head p { grid-column: 3; color: var(--graphite); font-size: 0.9375rem; }
+.deck { list-style: none; margin: 0; padding: 0; }
+.deck li { position: relative; }
+.row {
+  width: 100%; display: grid; grid-template-columns: 48px 320px 96px minmax(0, 1fr); align-items: stretch;
+  border: 0; padding: 0; background: transparent; text-align: left; cursor: pointer; min-height: 36px;
+  transition: background-color 160ms;
+}
+.row > span { display: flex; align-items: center; border-bottom: 1px solid var(--hairline); font-size: 0.9375rem; }
+.row .n { color: var(--graphite); font-variant-numeric: tabular-nums; gap: 6px; }
+.row .nm { padding-right: 12px; }
+.row .strip { border-bottom: 0; }
+.row:hover { background: var(--proof); }
+.row:hover .nm { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.row:focus-visible { outline-offset: -2px; }
+.row[aria-current="true"] .n::before { content: ""; width: 7px; height: 7px; background: var(--carbon); transform: rotate(45deg); flex: none; }
+.copy { position: absolute; top: 0; height: 35px; left: 368px; width: 96px; text-align: left; padding: 0; border: 0; background: transparent; font-size: var(--step--1); color: var(--carbon); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.copy:hover { text-decoration-thickness: 2px; }
+
+/* ---------- grey middle ---------- */
+.why-head { max-width: 760px; }
+.why-head p { margin-top: 20px; }
+.why-fig { margin: 48px 0 0; }
+.why-strip { display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: center; column-gap: var(--gutter); }
+.why-strip + .why-strip { margin-top: 4px; }
+.why-strip canvas { width: 100%; height: clamp(64px, 8vw, 112px); }
+.why-strip b { font-weight: 500; }
+.why-strip small { display: block; color: var(--graphite); font-size: var(--step--1); }
+.why-chart { display: grid; grid-template-columns: 120px minmax(0, 1fr); column-gap: var(--gutter); margin-top: 16px; }
+.why-chart canvas { width: 100%; height: 170px; }
+.why-chart .cap { align-self: start; padding-top: 4px; }
+.why-notes { margin-top: 48px; row-gap: 24px; }
+.why-notes p:first-child { grid-column: 3 / 8; }
+.why-notes p:last-child { grid-column: 8 / 13; }
+
+/* ---------- files ---------- */
+.files-head { grid-column: 1 / 5; }
+.files-head p { margin-top: 20px; }
+.files-body { grid-column: 6 / 13; }
+.tree { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.tree th { text-align: left; font-weight: 400; font-family: var(--mono); font-size: 0.8125rem; white-space: nowrap; padding: 13px 24px 13px 0; vertical-align: top; }
+.tree td { padding: 12px 0; color: var(--graphite); vertical-align: top; }
+.tree tr { border-top: 1px solid var(--hairline); }
+.tree tr:last-child { border-bottom: 1px solid var(--hairline); }
+.tree .d { padding-left: 20px; }
+pre { margin: 32px 0 0; padding: 20px 22px; background: var(--carbon); color: #e4e4e4; border-radius: var(--r); overflow-x: auto; font: 400 0.8125rem/1.65 var(--mono); }
+pre .c { color: #9a9a9a; }
+
+/* ---------- buy ---------- */
+.buy-top { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px 64px; padding-bottom: clamp(48px, 5vw, 72px); }
+.buy-price { display: block; font-size: var(--price); line-height: 0.8; letter-spacing: -0.06em; font-weight: 420; font-variant-numeric: tabular-nums; margin-left: -0.06em; }
+.buy-top p { margin: 0 0 24px; max-width: 38ch; }
+.buy-lic { grid-column: 1 / 8; }
+.buy-terms { grid-column: 9 / 13; }
+.buy-terms .terms { margin-top: 0; grid-template-columns: 1fr; gap: 28px; }
+.lic { width: 100%; border-collapse: collapse; }
+.lic caption { text-align: left; font-size: var(--step-1); padding-bottom: 14px; letter-spacing: -0.01em; }
+.lic th, .lic td { text-align: left; vertical-align: top; padding: 16px 16px 16px 0; border-top: 1px solid var(--hairline); font-weight: 400; }
+.lic tr:last-child th, .lic tr:last-child td { border-bottom: 1px solid var(--hairline); }
+.lic th { font-weight: 500; white-space: nowrap; }
+.lic td.p { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lic td { color: var(--graphite); }
+.lic td.p { color: var(--carbon); }
+.terms { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 36px; font-size: 0.9375rem; }
+.terms h3 { font-size: 1rem; font-weight: 500; margin-bottom: 8px; }
+.terms ul { margin: 0; padding: 0; list-style: none; color: var(--graphite); }
+.terms li + li { margin-top: 4px; }
+
+/* ---------- footer ---------- */
+footer { margin-top: var(--section); padding-block: 40px 48px; border-top: 1px solid var(--carbon); font-size: 0.875rem; }
+footer .grid { row-gap: 24px; }
+.f1 { grid-column: 1 / 5; }
+.f2 { grid-column: 6 / 10; color: var(--graphite); }
+.f3 { grid-column: 10 / 13; }
+footer ul { list-style: none; margin: 0; padding: 0; }
+footer li + li { margin-top: 6px; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+  .row { grid-template-columns: 44px 290px 88px minmax(0, 1fr); }
+  .copy { left: 334px; width: 88px; }
+  .fam-head { grid-template-columns: 44px 378px minmax(0, 1fr); }
+  .spec-bar { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .readout { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 860px) {
+  .nav ul li:not(.keep) { display: none; }
+  .hero-copy { grid-template-columns: 1fr; gap: 16px; }
+  .hero-side p { max-width: 40ch; }
+  .use-print { grid-column: 1 / 13; grid-row: auto; }
+  .use-head { grid-column: 1 / 13; grid-row: auto; order: -1; margin-bottom: 32px; }
+  .use-phone { grid-column: 4 / 13; grid-row: auto; margin-top: 24px; }
+  .use-boxes { grid-column: 1 / 13; margin-top: 24px; }
+  .why-notes p:first-child, .why-notes p:last-child { grid-column: 1 / 13; }
+  .files-head, .files-body, .buy-lic, .buy-terms { grid-column: 1 / 13; }
+  .files-body, .buy-terms { margin-top: 40px; }
+  .buy-terms .terms { grid-template-columns: 1fr 1fr; }
+  .f1, .f2, .f3 { grid-column: 1 / 13; }
+}
+@media (max-width: 600px) {
+  :root { --step-0: 1rem; }
+  .nav { height: 60px; }
+  .hero-copy { padding-block: 20px 22px; }
+  .hero h1 { line-height: 0.96; letter-spacing: -0.035em; }
+  .btn { width: 100%; }
+  #spec { height: 230px; }
+  .spec-bar { grid-template-columns: minmax(0, 1fr) auto; gap: 14px 12px; padding-bottom: 20px; }
+  .spec-name { grid-column: 1 / -1; }
+  .spec-name b { font-size: 1.125rem; }
+  .seg button { min-height: 44px; }
+  .nav-buy { display: inline-block; padding-block: 12px; }
+  .row .n { min-width: 0; }
+  .row[aria-current="true"] .n::before { width: 6px; height: 6px; }
+  .icon-btn { width: 44px; height: 44px; }
+  .readout { gap: 16px; font-size: 0.875rem; flex-wrap: wrap; }
+  .stop b { display: none; }
+  .row { grid-template-columns: 40px minmax(0, 1fr) 0 36%; min-height: 44px; }
+  .row > span { font-size: 0.875rem; line-height: 1.25; padding-block: 6px; }
+  .row .slot { padding: 0; }
+  .row .strip { padding: 0; }
+  .copy { display: none; }
+  .fam-head { grid-template-columns: 40px minmax(0, 1fr); }
+  .fam-head p { grid-column: 2; margin-top: 2px; }
+  .why-strip, .why-chart { grid-template-columns: 1fr; row-gap: 8px; }
+  .why-chart canvas { height: 150px; }
+  .tree th { white-space: normal; word-break: break-all; padding-right: 12px; }
+  .tree .d { padding-left: 12px; }
+  .terms { grid-template-columns: 1fr; }
+  .lic th, .lic td { padding-right: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero">
+  <nav class="nav wrap" aria-label="Main">
+    <a class="mark" href="#" aria-label="Midpoint, home">
+      <svg viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h30" stroke="currentColor" stroke-width="1.5"/><path d="M15 1.2 18.8 5 15 8.8 11.2 5z" fill="currentColor"/></svg>
+      Midpoint
+    </a>
+    <ul>
+      <li><a href="#in-use">In use</a></li>
+      <li><a href="#gradients">Gradients</a></li>
+      <li><a href="#why">Why OKLCH</a></li>
+      <li><a href="#files">Files</a></li>
+      <li class="keep"><a class="nav-buy" href="#buy">Buy for $39</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero-copy wrap">
+    <h1>No grey in the middle.</h1>
+    <div class="hero-side">
+      <p>48 gradients mixed in OKLCH, so the halfway colour is as vivid as the ends. CSS, Figma, SVG and 16-bit P3 files.</p>
+      <a class="btn" href="#buy">Buy Midpoint <span class="price">$39</span></a>
+    </div>
+  </div>
+
+  <figure class="specimen" id="main" aria-labelledby="spec-name">
+    <canvas id="spec" role="img" aria-label="Live gradient specimen"></canvas>
+    <div class="wrap">
+      <div class="rail" id="rail">
+        <div class="rail-track"></div>
+      </div>
+      <figcaption class="spec-bar">
+        <span class="spec-name" id="spec-name"><span class="n num" id="spec-n">01</span><b id="spec-title">Cadmium yellow → Cobalt</b><span class="hint" id="hint">Drag a ◆ to move its midpoint</span><button type="button" class="reset" id="reset" hidden>Reset midpoints</button></span>
+        <dl class="readout" aria-live="polite">
+          <div><dt>Chroma at 50%</dt><dd id="ro-ok">0.000</dd></div>
+          <div><dt>ends mixed in sRGB</dt><dd id="ro-srgb">0.000</dd></div>
+        </dl>
+        <div class="seg" role="group" aria-label="Mix the gradient in">
+          <span>Mixed in</span>
+          <button type="button" id="mode-ok" aria-pressed="false">OKLCH</button>
+          <button type="button" id="mode-srgb" aria-pressed="true">sRGB</button>
+        </div>
+        <div class="steppers">
+          <button class="icon-btn" type="button" id="prev" aria-label="Previous gradient"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          <button class="icon-btn" type="button" id="next" aria-label="Next gradient"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        </div>
+      </figcaption>
+    </div>
+  </figure>
+</header>
+
+<main>
+  <section id="in-use" aria-labelledby="use-h">
+    <div class="wrap grid use">
+      <figure class="use-print">
+        <img src="in-use-print.jpg" width="864" height="1152" alt="A large matte print of gradient 18, amber at the top through rose to deep blue, taped to a plaster wall with a patch of late sun across its left side." decoding="async">
+        <figcaption>18 Tungsten → Blue hour, printed 70 × 100&nbsp;cm on matte paper. Generated mockup.</figcaption>
+      </figure>
+      <div class="use-head">
+        <h2 class="h2" id="use-h">Made to leave the screen</h2>
+        <p>Every PNG is 16-bit and dithered, so a giclée printer, an OLED phone and a 5K monitor all get a smooth ramp instead of steps.</p>
+      </div>
+      <figure class="use-phone">
+        <img src="in-use-phone.jpg" width="864" height="1152" alt="A phone lying on a wooden desk in a beam of sunlight, its screen filled with gradient 01, yellow through green to blue." decoding="async">
+        <figcaption>01 Cadmium yellow → Cobalt at 1320 × 2868&nbsp;px. Generated mockup.</figcaption>
+      </figure>
+      <figure class="use-boxes">
+        <img src="in-use-boxes.jpg" width="1152" height="864" alt="Three matte card boxes stacked on a concrete sill, each printed with gradient 29, yellow through orange to magenta, lit by hard afternoon sun." loading="lazy" decoding="async">
+        <figcaption>29 Process magenta → Process yellow, wrapped around uncoated card. Generated mockup.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="gradients" aria-labelledby="idx-h">
+    <div class="wrap">
+      <div class="idx-head">
+        <h2 class="h2" id="idx-h">All 48, named for where the colour was found</h2>
+        <p class="lede">Pigments from a paintbox, inks from a Riso drum, street lights and weather. Select any strip to load it into the specimen at the top. Six are free to copy now.</p>
+      </div>
+      <div id="deck"></div>
+    </div>
+  </section>
+
+  <section id="why" aria-labelledby="why-h">
+    <div class="wrap">
+      <div class="why-head">
+        <h2 class="h2" id="why-h">Why gradients go grey</h2>
+        <p>Most tools mix colour in sRGB, a 1996 colour space modelled on CRT monitors. Mix pure yellow and pure blue there and the halfway point is <code>rgb(128 128 128)</code>. Grey.</p>
+      </div>
+      <figure class="why-fig">
+        <div class="why-strip"><div><b>sRGB</b><small>the usual mix</small></div><canvas id="why-srgb" role="img" aria-label="Gradient 01's end colours mixed in sRGB: yellow fades through a dull grey-green to blue"></canvas></div>
+        <div class="why-strip"><div><b>OKLCH</b><small>Midpoint 01</small></div><canvas id="why-ok" role="img" aria-label="Gradient 01 as it ships: yellow through green and teal to blue, vivid all the way"></canvas></div>
+        <div class="why-chart">
+          <figcaption class="cap">The same two end colours, mixed both ways. Chroma along each strip, computed in your browser.</figcaption>
+          <canvas id="why-chart" role="img" aria-label="Chart: the sRGB mix loses most of its chroma at the midpoint; the OKLCH mix stays above 0.1 the whole way"></canvas>
+        </div>
+      </figure>
+      <div class="grid why-notes">
+        <p>OKLCH describes a colour as lightness, chroma and hue, close to how you would say it out loud. Mix in OKLCH and the hue turns while the chroma holds, so yellow reaches blue by way of green.</p>
+        <p>Browsers do this natively now with <code>linear-gradient(in oklch, …)</code>. Figma still mixes in sRGB, so every gradient also ships as 16 baked stops that trace the same path, pulled back smoothly wherever it leaves the screen’s gamut.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="files" aria-labelledby="files-h">
+    <div class="wrap grid">
+      <div class="files-head">
+        <h2 class="h2" id="files-h">What’s in the zip</h2>
+        <p>One download, every gradient in every format. Open the folder you need and ignore the rest.</p>
+      </div>
+      <div class="files-body">
+        <table class="tree">
+          <caption class="cap" style="caption-side: bottom; text-align: left; padding-top: 12px;">File sizes and counts are for the concept; final numbers ship with v1.0.</caption>
+          <tr><th scope="row">midpoint-v1/</th><td></td></tr>
+          <tr><th scope="row" class="d">css/midpoint.css</th><td>48 custom properties, <code>in oklch</code> with a baked fallback</td></tr>
+          <tr><th scope="row" class="d">svg/</th><td>48 files with editable stops</td></tr>
+          <tr><th scope="row" class="d">png-p3-16bit/</th><td>48 × 8192 × 8192&nbsp;px, Display P3, dithered</td></tr>
+          <tr><th scope="row" class="d">png-srgb/desktop/</th><td>48 × 5120 × 2880&nbsp;px</td></tr>
+          <tr><th scope="row" class="d">png-srgb/phone/</th><td>48 × 1320 × 2868&nbsp;px</td></tr>
+          <tr><th scope="row" class="d">photoshop/midpoint.grd</th><td>All 48 as one gradient library</td></tr>
+          <tr><th scope="row" class="d">figma/Midpoint.fig</th><td>48 paint styles, 16 stops each</td></tr>
+          <tr><th scope="row" class="d">LICENSE.txt</th><td>The terms below, in full</td></tr>
+        </table>
+<pre><code><span class="c">/* midpoint.css, gradient 13 */</span>
+--mp-13: linear-gradient(in oklch, oklch(79% 0.15 66), oklch(36% 0.03 250));
+
+<span class="c">/* gradients with three or more stops are written out as 16 eased stops */</span>
+.poster { background: var(--mp-13); }</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="buy" class="buy" aria-labelledby="buy-h">
+    <div class="wrap">
+      <div class="buy-top">
+        <h2 id="buy-h"><span class="sr">Buy Midpoint for </span><span class="buy-price" aria-hidden="true">$39</span><span class="sr">$39</span></h2>
+        <div>
+          <p>Paid once. All 48 gradients in every format, free updates through v1.x, and use in client work, products, prints and motion.</p>
+          <a class="btn" href="#checkout">Buy Midpoint <span class="price">$39</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap grid">
+      <div class="buy-lic">
+        <table class="lic">
+          <caption>Licenses</caption>
+          <tr><th scope="row">Personal</th><td>One designer, unlimited projects</td><td class="p">$39</td></tr>
+          <tr><th scope="row">Studio</th><td>Up to 10 people, one shared Figma library. <a href="#checkout-studio">Buy the studio license</a></td><td class="p">$129</td></tr>
+        </table>
+        <p class="cap" style="margin-top:16px">Prices and terms are concept placeholders.</p>
+      </div>
+      <div class="buy-terms">
+        <div class="terms">
+          <div>
+            <h3>You can</h3>
+            <ul><li>Use them in client work</li><li>Ship them in apps and websites</li><li>Print them on things you sell</li><li>Animate them in film and motion</li></ul>
+          </div>
+          <div>
+            <h3>You can’t</h3>
+            <ul><li>Resell them as a gradient pack</li><li>Bundle them in a wallpaper app</li><li>List them on a template marketplace</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap grid">
+    <div class="f1">
+      <a class="mark" href="#" aria-label="Midpoint, back to top"><svg viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5h30" stroke="currentColor" stroke-width="1.5"/><path d="M15 1.2 18.8 5 15 8.8 11.2 5z" fill="currentColor"/></svg>Midpoint</a>
+      <p class="muted" style="margin-top:12px">Made by Low Sun Studio. [Legal entity and address to be supplied]</p>
+    </div>
+    <p class="f2">Concept page. The product, studio, prices and file details are illustrative and the photographs are AI-generated mockups. The colour maths on this page is real and runs in your browser.</p>
+    <ul class="f3">
+      <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+      <li><a href="#buy">License terms</a></li>
+      <li><a href="#refunds">Refunds</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(() => {
+/* ---------------- data ---------------- */
+const G = (n, name, fam, ...stops) => ({ n, name, fam, stops: stops.map((s, i, a) => (s.length === 4 ? s : [...s, i / (a.length - 1)])), mids: Array(stops.length - 1).fill(0.5) });
+const GRADIENTS = [
+  G(1, 'Cadmium yellow → Cobalt', 'Pigment', [0.92, 0.17, 100], [0.83, 0.145, 155, 0.38], [0.66, 0.11, 222, 0.7], [0.48, 0.16, 262]),
+  G(2, 'Naples yellow → Vermilion → Madder', 'Pigment', [0.9, 0.09, 85], [0.66, 0.2, 38], [0.42, 0.15, 12]),
+  G(3, 'Ultramarine → Cerulean', 'Pigment', [0.42, 0.19, 266], [0.78, 0.11, 228]),
+  G(4, 'Viridian → Lemon', 'Pigment', [0.53, 0.1, 170], [0.93, 0.16, 106]),
+  G(5, 'Indian yellow → Burnt sienna', 'Pigment', [0.82, 0.15, 78], [0.46, 0.12, 40]),
+  G(6, 'Prussian blue → Turquoise', 'Pigment', [0.3, 0.08, 252], [0.8, 0.12, 192]),
+  G(7, 'Quinacridone → Cadmium orange', 'Pigment', [0.54, 0.21, 356], [0.77, 0.16, 58]),
+  G(8, 'Cobalt violet → Cerulean', 'Pigment', [0.56, 0.14, 322], [0.8, 0.09, 226]),
+  G(9, 'Raw umber → Yellow ochre', 'Pigment', [0.38, 0.04, 62], [0.79, 0.13, 82]),
+  G(10, 'Malachite → Azurite', 'Pigment', [0.64, 0.135, 160], [0.57, 0.095, 212, 0.5], [0.47, 0.13, 250, 0.8], [0.44, 0.15, 260]),
+  G(11, 'Lamp black → Indigo', 'Pigment', [0.2, 0.01, 260], [0.4, 0.12, 272]),
+  G(12, 'Titanium white → Cadmium red', 'Pigment', [0.97, 0.012, 90], [0.6, 0.21, 29]),
+  G(13, 'Sodium lamp → Wet slate', 'Street light', [0.79, 0.15, 66], [0.36, 0.03, 250]),
+  G(14, 'Mercury vapour → Night', 'Street light', [0.84, 0.08, 160], [0.21, 0.04, 266]),
+  G(15, 'Neon pink → Cyan sign', 'Street light', [0.66, 0.23, 356], [0.8, 0.12, 206]),
+  G(16, 'Taillight → Asphalt', 'Street light', [0.56, 0.21, 26], [0.25, 0.02, 30]),
+  G(17, 'Bus shelter LED → Dusk', 'Street light', [0.93, 0.03, 240], [0.45, 0.14, 276]),
+  G(18, 'Tungsten → Blue hour', 'Street light', [0.86, 0.1, 72], [0.62, 0.14, 8], [0.4, 0.12, 262]),
+  G(19, 'Arc welder → Steel', 'Street light', [0.91, 0.07, 220], [0.4, 0.02, 240]),
+  G(20, 'Exit sign → Corridor', 'Street light', [0.72, 0.19, 146], [0.3, 0.03, 150]),
+  G(21, 'Fluorescent tube → Lino', 'Street light', [0.96, 0.03, 130], [0.62, 0.08, 100]),
+  G(22, 'Darkroom red → Black', 'Street light', [0.47, 0.18, 28], [0.16, 0.03, 20]),
+  G(23, 'Cinema screen → Velvet', 'Street light', [0.92, 0.02, 250], [0.33, 0.13, 16]),
+  G(24, 'Sodium lamp → Cobalt night', 'Street light', [0.8, 0.15, 68], [0.3, 0.1, 264]),
+  G(25, 'Fluorescent Pink → Sunflower', 'Riso ink', [0.7, 0.2, 2], [0.755, 0.16, 42, 0.5], [0.85, 0.155, 90]),
+  G(26, 'Federal Blue → Fluorescent Orange', 'Riso ink', [0.36, 0.14, 266], [0.73, 0.18, 46]),
+  G(27, 'Teal → Yellow', 'Riso ink', [0.6, 0.1, 200], [0.93, 0.17, 102]),
+  G(28, 'Aqua → Mint', 'Riso ink', [0.76, 0.11, 222], [0.89, 0.09, 166]),
+  G(29, 'Process magenta → Process yellow', 'Riso ink', [0.62, 0.23, 354], [0.72, 0.18, 46, 0.45], [0.83, 0.15, 86, 0.72], [0.945, 0.18, 109]),
+  G(30, 'Bright Red → Burgundy', 'Riso ink', [0.61, 0.21, 26], [0.33, 0.11, 6]),
+  G(31, 'Medium Blue → Aqua', 'Riso ink', [0.49, 0.15, 256], [0.81, 0.1, 216]),
+  G(32, 'Kraft → Sepia', 'Riso ink', [0.81, 0.06, 76], [0.36, 0.05, 50]),
+  G(33, 'Newsprint → Process black', 'Riso ink', [0.94, 0.012, 95], [0.22, 0.01, 260]),
+  G(34, 'Sunflower → Orange → Bright Red', 'Riso ink', [0.9, 0.15, 92], [0.76, 0.16, 58], [0.61, 0.2, 28]),
+  G(35, 'Mint → Federal Blue', 'Riso ink', [0.89, 0.08, 170], [0.36, 0.14, 266]),
+  G(36, 'Green → Yellow', 'Riso ink', [0.66, 0.16, 150], [0.94, 0.17, 102]),
+  G(37, 'Overcast → Rain', 'Weather', [0.89, 0.01, 240], [0.56, 0.03, 236]),
+  G(38, 'Haze → Low sun', 'Weather', [0.94, 0.04, 92], [0.82, 0.14, 74]),
+  G(39, 'Storm front → Hail light', 'Weather', [0.33, 0.05, 262], [0.91, 0.04, 202]),
+  G(40, 'Sea fret → Lichen', 'Weather', [0.86, 0.03, 212], [0.73, 0.08, 130]),
+  G(41, 'First light → Frost', 'Weather', [0.81, 0.08, 32], [0.94, 0.03, 232]),
+  G(42, 'Heat shimmer → Tarmac', 'Weather', [0.89, 0.1, 86], [0.41, 0.02, 60]),
+  G(43, 'Monsoon green → Laterite', 'Weather', [0.56, 0.1, 152], [0.56, 0.14, 42]),
+  G(44, 'Snow glare → Blue shadow', 'Weather', [0.97, 0.01, 240], [0.7, 0.09, 252]),
+  G(45, 'Dust storm → Ochre sun', 'Weather', [0.63, 0.08, 56], [0.86, 0.14, 86]),
+  G(46, 'Low sun → Long shadow', 'Weather', [0.85, 0.12, 70], [0.33, 0.06, 282]),
+  G(47, 'Sea glass → Deep water', 'Weather', [0.86, 0.07, 176], [0.31, 0.07, 236]),
+  G(48, 'Midnight → Streetlit cloud', 'Weather', [0.19, 0.03, 266], [0.46, 0.07, 40]),
+];
+const FAMILIES = {
+  'Pigment': 'Cadmium, cobalt, viridian: the paintbox, mixed without mud.',
+  'Street light': 'Sodium, mercury vapour, tungsten and neon against the night.',
+  'Riso ink': 'Named after the Riso drum colours they were matched to.',
+  'Weather': 'Low-chroma skies and grounds for when colour should whisper.',
+};
+const FREE = new Set([1, 7, 13, 26, 37, 44]);
+
+/* ---------------- colour maths ---------------- */
+const RAD = Math.PI / 180;
+const oklchToLin = (L, C, h) => {
+  const a = C * Math.cos(h * RAD), b = C * Math.sin(h * RAD);
+  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (L - 0.0894841775 * a - 1.2914855480 * b) ** 3;
+  return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s];
+};
+const linToP3 = ([r, g, b]) => [0.8224621 * r + 0.177538 * g, 0.0331941 * r + 0.9668058 * g, 0.0170827 * r + 0.0723974 * g + 0.9105199 * b];
+const linToOklab = ([r, g, b]) => {
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s, 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s];
+};
+const enc = (x) => { x = x < 0 ? 0 : x > 1 ? 1 : x; return x <= 0.0031308 ? 12.92 * x : 1.055 * Math.pow(x, 1 / 2.4) - 0.055; };
+const dec = (x) => (x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4));
+const inGamut = (v) => v[0] >= -5e-4 && v[0] <= 1.0005 && v[1] >= -5e-4 && v[1] <= 1.0005 && v[2] >= -5e-4 && v[2] <= 1.0005;
+const cmax = (L, h, p3) => { let lo = 0, hi = 0.4; for (let i = 0; i < 20; i++) { const mid = (lo + hi) / 2, v = oklchToLin(L, mid, h); inGamut(p3 ? linToP3(v) : v) ? (lo = mid) : (hi = mid); } return lo; };
+const hueLerp = (a, b, t) => { const d = ((b - a + 540) % 360) - 180; return (a + d * t + 360) % 360; };
+const seg = (g, t) => {
+  const s = g.stops; let i = 0;
+  while (i < s.length - 2 && t > s[i + 1][3]) i++;
+  let u = Math.min(1, Math.max(0, (t - s[i][3]) / (s[i + 1][3] - s[i][3] || 1)));
+  const m = g.mids[i];
+  if (Math.abs(m - 0.5) > 1e-4) u = Math.pow(u, Math.log(0.5) / Math.log(m));
+  return [i, u];
+};
+// eased stops: L, C and unwrapped hue run through a monotone cubic (Fritsch–Butland), so multi-stop paths have no kinks at the stops
+const splineOf = (g) => {
+  if (g._sp) return g._sp;
+  const s = g.stops, n = s.length, x = s.map((p) => p[3]);
+  const hue = [s[0][2]]; for (let i = 1; i < n; i++) hue.push(hue[i - 1] + (((s[i][2] - s[i - 1][2] + 540) % 360) - 180));
+  const ch = [s.map((p) => p[0]), s.map((p) => p[1]), hue].map((y) => {
+    const d = [], m = [];
+    for (let i = 0; i < n - 1; i++) d.push((y[i + 1] - y[i]) / (x[i + 1] - x[i]));
+    m[0] = d[0]; m[n - 1] = d[n - 2];
+    for (let i = 1; i < n - 1; i++) { const h0 = x[i] - x[i - 1], h1 = x[i + 1] - x[i]; m[i] = d[i - 1] * d[i] <= 0 ? 0 : (3 * (h0 + h1)) / ((2 * h1 + h0) / d[i - 1] + (h1 + 2 * h0) / d[i]); }
+    return { y, m };
+  });
+  return (g._sp = { x, ch });
+};
+const pathAt = (g, t) => {
+  const [i, u] = seg(g, t), sp = splineOf(g), h = sp.x[i + 1] - sp.x[i];
+  const u2 = u * u, u3 = u2 * u, h00 = 2 * u3 - 3 * u2 + 1, h10 = u3 - 2 * u2 + u, h01 = -2 * u3 + 3 * u2, h11 = u3 - u2;
+  const v = sp.ch.map(({ y, m }) => h00 * y[i] + h10 * h * m[i] + h01 * y[i + 1] + h11 * h * m[i + 1]);
+  return [v[0], Math.max(0, v[1]), ((v[2] % 360) + 360) % 360];
+};
+// sRGB-style mix of the two end colours, lerped component-wise in gamma sRGB (what you get dropping them into most tools)
+const stopSRGB = (st) => oklchToLin(st[0], st[1], st[2]).map(enc);
+const endsOf = (g) => g._ends || (g._ends = { stops: [g.stops[0], [...g.stops[g.stops.length - 1].slice(0, 3), 1]], mids: [0.5] });
+const srgbAt = (g, t) => { const e = endsOf(g), a = stopSRGB(e.stops[0]), b = stopSRGB(e.stops[1]); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; };
+// gamut fit: a smooth local chroma envelope (erode, then blur twice) so out-of-gamut stretches dip without kinks
+const KN = 256;
+const kCache = new Map();
+const kCurve = (g, p3) => {
+  const key = g.n + '|' + g.mids.join(',') + '|' + p3;
+  if (kCache.has(key)) return kCache.get(key);
+  const raw = new Float32Array(KN + 1);
+  for (let i = 0; i <= KN; i++) { const [L, C, h] = pathAt(g, i / KN); raw[i] = C > 1e-3 ? Math.min(1, (cmax(L, h, p3) * 0.99) / C) : 1; }
+  const w = Math.round(KN * 0.06), ero = new Float32Array(KN + 1);
+  for (let i = 0; i <= KN; i++) { let m = 1; for (let j = Math.max(0, i - 2 * w); j <= Math.min(KN, i + 2 * w); j++) m = Math.min(m, raw[j]); ero[i] = m; }
+  const blur = (src) => { const o = new Float32Array(KN + 1); for (let i = 0; i <= KN; i++) { let s = 0; for (let j = i - w; j <= i + w; j++) s += src[Math.min(KN, Math.max(0, j))]; o[i] = s / (2 * w + 1); } return o; };
+  const k = blur(blur(ero));
+  if (kCache.size > 200) kCache.clear();
+  kCache.set(key, k);
+  return k;
+};
+const kAt = (k, t) => { const x = t * KN, i = Math.floor(x), f = x - i; return i >= KN ? k[KN] : k[i] * (1 - f) + k[i + 1] * f; };
+const okFitted = (g, t, k) => { const [L, C, h] = pathAt(g, t); return [L, C * kAt(k, t), h]; };
+const chromaOfSRGB = (rgb) => { const [, a, b] = linToOklab(rgb.map(dec)); return Math.hypot(a, b); };
+const toHex = (rgb) => '#' + rgb.map((x) => Math.round(Math.min(1, Math.max(0, x)) * 255).toString(16).padStart(2, '0')).join('');
+
+const P3 = (() => {
+  if (!matchMedia('(color-gamut: p3)').matches) return false;
+  try { const c = document.createElement('canvas').getContext('2d', { colorSpace: 'display-p3' }); return !!c && c.getContextAttributes().colorSpace === 'display-p3'; } catch (e) { return false; }
+})();
+const CS = P3 ? { colorSpace: 'display-p3' } : undefined;
+
+// encoded colour for the output canvas, blending sRGB-mix (mode 0) to OKLCH-mix (mode 1)
+const outColor = (g, t, k, mode) => {
+  const [L, C, h] = okFitted(g, t, k);
+  let lin = oklchToLin(L, C, h);
+  const ok = (P3 ? linToP3(lin) : lin).map(enc);
+  if (mode >= 1) return ok;
+  const s = srgbAt(g, t);
+  const sOut = P3 ? linToP3(s.map(dec)).map(enc) : s;
+  return [sOut[0] + (ok[0] - sOut[0]) * mode, sOut[1] + (ok[1] - sOut[1]) * mode, sOut[2] + (ok[2] - sOut[2]) * mode];
+};
+
+// triangular-PDF noise table for dithering (±1 LSB) so 8-bit screens don't band
+const NOISE = new Float32Array(1 << 16);
+for (let i = 0; i < NOISE.length; i++) NOISE[i] = Math.random() - Math.random();
+
+const ctxOf = (cv) => cv._ctx || (cv._ctx = cv.getContext('2d', CS || {}));
+const row = document.createElement('canvas'); row.height = 1;
+function paint(cv, g, mode, dither, x0 = 0, x1 = 1) {
+  const W = cv.width, H = cv.height; if (!W || !H) return;
+  const ctx = ctxOf(cv), k = kCurve(g, P3);
+  const cols = new Float32Array(W * 3);
+  const a = x0 * W, b = x1 * W;
+  for (let x = 0; x < W; x++) {
+    const t = Math.min(1, Math.max(0, (x + 0.5 - a) / (b - a)));
+    const c = outColor(g, t, k, mode);
+    cols[x * 3] = c[0] * 255; cols[x * 3 + 1] = c[1] * 255; cols[x * 3 + 2] = c[2] * 255;
+  }
+  if (!dither) {
+    row.width = W;
+    const rc = row._ctx || (row._ctx = row.getContext('2d', CS || {}));
+    const img = CS ? rc.createImageData(W, 1, CS) : rc.createImageData(W, 1);
+    for (let x = 0; x < W; x++) { img.data[x * 4] = cols[x * 3]; img.data[x * 4 + 1] = cols[x * 3 + 1]; img.data[x * 4 + 2] = cols[x * 3 + 2]; img.data[x * 4 + 3] = 255; }
+    rc.putImageData(img, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(row, 0, 0, W, 1, 0, 0, W, H);
+    return;
+  }
+  const img = CS ? ctx.createImageData(W, H, CS) : ctx.createImageData(W, H);
+  const d = img.data; let p = 0, ni = (Math.random() * 65536) | 0;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const c = x * 3;
+    d[p++] = cols[c] + NOISE[ni = (ni + 1) & 65535];
+    d[p++] = cols[c + 1] + NOISE[ni = (ni + 7) & 65535];
+    d[p++] = cols[c + 2] + NOISE[ni = (ni + 13) & 65535];
+    d[p++] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+}
+const fit = (cv, maxDpr = 2) => { const r = cv.getBoundingClientRect(), dpr = Math.min(maxDpr, window.devicePixelRatio || 1); const w = Math.round(r.width * dpr), h = Math.round(r.height * dpr); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; return true; } return false; };
+
+/* ---------------- hero specimen ---------------- */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const spec = document.getElementById('spec');
+const rail = document.getElementById('rail');
+const $ = (id) => document.getElementById(id);
+let idx = 0, hero = clone(GRADIENTS[0]), mode = 0, anim = 0, quickTimer = 0;
+function clone(g) { return { ...g, mids: g.mids.slice() }; }
+const railSpan = () => { const c = spec.getBoundingClientRect(), r = rail.getBoundingClientRect(); return [(r.left - c.left) / c.width, (r.right - c.left) / c.width]; };
+function draw(dither) { const [a, b] = railSpan(); paint(spec, hero, mode, dither, a, b); }
+function settle() { clearTimeout(quickTimer); quickTimer = setTimeout(() => draw(true), 90); }
+
+function animateMode(to, dur) {
+  cancelAnimationFrame(anim);
+  const from = mode, t0 = performance.now();
+  setPressed(to);
+  if (reduce || dur === 0) { mode = to; draw(true); return; }
+  const step = (now) => {
+    const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 4);
+    mode = from + (to - from) * e; draw(false);
+    if (p < 1) anim = requestAnimationFrame(step); else draw(true);
+  };
+  anim = requestAnimationFrame(step);
+}
+function setPressed(to) { rail.classList.toggle('is-srgb', to === 0); $('mode-ok').setAttribute('aria-pressed', String(to === 1)); $('mode-srgb').setAttribute('aria-pressed', String(to === 0)); }
+
+function readout() {
+  const k = kCurve(hero, false);
+  const [, C] = okFitted(hero, 0.5, k);
+  $('ro-ok').textContent = C.toFixed(3);
+  $('ro-srgb').textContent = chromaOfSRGB(srgbAt(hero, 0.5)).toFixed(3);
+  const [L, C2, h] = okFitted(hero, 0.5, k);
+  const mid = oklchToLin(L, C2, h).map(enc);
+  document.documentElement.style.setProperty('--sel', toHex(mid));
+  document.documentElement.style.setProperty('--sel-ink', L > 0.62 ? '#161616' : '#f6f6f6');
+  const pristine = hero.mids.every((m) => Math.abs(m - 0.5) < 1e-3);
+  $('reset').hidden = pristine; $('hint').hidden = !pristine;
+}
+
+function buildRail() {
+  rail.querySelectorAll('.stop, .dia').forEach((n) => n.remove());
+  hero.stops.forEach((s, i) => {
+    const el = document.createElement('span'); el.className = 'stop' + (i === hero.stops.length - 1 ? ' last' : '');
+    el.style.left = s[3] * 100 + '%';
+    el.style.setProperty('--c', toHex(stopSRGB(s)));
+    el.innerHTML = `<i></i><b>${fmt(s)}</b>`;
+    rail.appendChild(el);
+  });
+  hero.mids.forEach((m, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'dia'; b.dataset.i = i;
+    b.setAttribute('role', 'slider');
+    b.setAttribute('aria-label', `Midpoint between stop ${i + 1} and stop ${i + 2}`);
+    b.setAttribute('aria-valuemin', '8'); b.setAttribute('aria-valuemax', '92');
+    rail.appendChild(b);
+  });
+  placeDiamonds();
+}
+function placeDiamonds() {
+  rail.querySelectorAll('.dia').forEach((b) => {
+    const i = +b.dataset.i, a = hero.stops[i][3], c = hero.stops[i + 1][3], m = hero.mids[i];
+    b.style.left = (a + (c - a) * m) * 100 + '%';
+    b.setAttribute('aria-valuenow', Math.round(m * 100));
+    b.setAttribute('aria-valuetext', `${Math.round(m * 100)}% of the way between the stops`);
+  });
+}
+function setMid(i, m) { hero.mids[i] = Math.min(0.92, Math.max(0.08, m)); placeDiamonds(); readout(); draw(false); settle(); }
+
+rail.addEventListener('pointerdown', (e) => {
+  const b = e.target.closest('.dia'); if (!b) return;
+  e.preventDefault(); b.setPointerCapture(e.pointerId); b.setAttribute('aria-grabbed', 'true'); b.focus({ preventScroll: true });
+  const i = +b.dataset.i;
+  const move = (ev) => {
+    const r = rail.getBoundingClientRect(), f = (ev.clientX - r.left) / r.width;
+    const a = hero.stops[i][3], c = hero.stops[i + 1][3];
+    setMid(i, (f - a) / (c - a));
+  };
+  const up = () => { b.removeAttribute('aria-grabbed'); b.removeEventListener('pointermove', move); b.removeEventListener('pointerup', up); b.removeEventListener('pointercancel', up); };
+  b.addEventListener('pointermove', move); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up);
+});
+rail.addEventListener('keydown', (e) => {
+  const b = e.target.closest('.dia'); if (!b) return;
+  const i = +b.dataset.i, step = e.shiftKey ? 0.05 : 0.01;
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') setMid(i, hero.mids[i] - step);
+  else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') setMid(i, hero.mids[i] + step);
+  else if (e.key === 'Home') setMid(i, 0.5);
+  else return;
+  e.preventDefault();
+});
+$('reset').addEventListener('click', () => { hero.mids = hero.mids.map(() => 0.5); placeDiamonds(); readout(); draw(true); });
+$('mode-ok').addEventListener('click', () => animateMode(1, 700));
+$('mode-srgb').addEventListener('click', () => animateMode(0, 700));
+function load(i, scroll) {
+  idx = (i + GRADIENTS.length) % GRADIENTS.length;
+  hero = clone(GRADIENTS[idx]);
+  $('spec-n').textContent = String(hero.n).padStart(2, '0');
+  $('spec-title').textContent = hero.name;
+  spec.setAttribute('aria-label', `Live gradient specimen: ${hero.n} ${hero.name}`);
+  buildRail(); readout(); draw(true);
+  document.querySelectorAll('.row').forEach((r) => r.setAttribute('aria-current', String(+r.dataset.i === idx)));
+  if (scroll) document.querySelector('.hero').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+}
+$('prev').addEventListener('click', () => load(idx - 1));
+$('next').addEventListener('click', () => load(idx + 1));
+
+/* ---------------- index ---------------- */
+const fmt = (s) => `oklch(${Math.round(s[0] * 100)}% ${s[1].toFixed(2)} ${s[2]})`;
+const bakedCSS = (g, n = 16, p3 = P3) => {
+  const k = kCurve(g, p3), out = [];
+  for (let i = 0; i < n; i++) {
+    const t = i / (n - 1), [L, C, h] = okFitted(g, t, k), lin = oklchToLin(L, C, h);
+    const c = p3 ? `color(display-p3 ${linToP3(lin).map((x) => enc(x).toFixed(4)).join(' ')})` : toHex(lin.map(enc));
+    out.push(`${c} ${(t * 100).toFixed(1)}%`);
+  }
+  return `linear-gradient(90deg, ${out.join(', ')})`;
+};
+const deck = $('deck');
+Object.entries(FAMILIES).forEach(([fam, note]) => {
+  const wrap = document.createElement('div'); wrap.className = 'fam';
+  const list = GRADIENTS.filter((g) => g.fam === fam);
+  wrap.innerHTML = `<div class="fam-head"><h3>${fam}</h3><p>${note}</p></div>`;
+  const ul = document.createElement('ul'); ul.className = 'deck';
+  list.forEach((g) => {
+    const i = GRADIENTS.indexOf(g);
+    const li = document.createElement('li');
+    li.innerHTML = `<button class="row" type="button" data-i="${i}" aria-current="false" aria-label="Load ${g.n}, ${g.name}, into the specimen"><span class="n">${String(g.n).padStart(2, '0')}</span><span class="nm">${g.name}</span><span class="slot"></span><span class="strip" style="background:${bakedCSS(g)}"></span></button>` +
+      (FREE.has(g.n) ? `<button class="copy" type="button" data-i="${i}">Copy CSS</button>` : '');
+    ul.appendChild(li);
+  });
+  wrap.appendChild(ul); deck.appendChild(wrap);
+});
+deck.addEventListener('click', async (e) => {
+  const c = e.target.closest('.copy');
+  if (c) {
+    const g = GRADIENTS[+c.dataset.i];
+    const css = `/* Midpoint ${String(g.n).padStart(2, '0')} ${g.name} */\nbackground: ${bakedCSS(g, 16, false)};`;
+    try { await navigator.clipboard.writeText(css); c.textContent = 'Copied'; } catch (err) { c.textContent = 'Copy failed'; }
+    setTimeout(() => (c.textContent = 'Copy CSS'), 1600);
+    return;
+  }
+  const r = e.target.closest('.row'); if (r) load(+r.dataset.i, true);
+});
+/* ---------------- why figure ---------------- */
+const WHY_OK = GRADIENTS[0];
+const WHY_SRGB = { n: 0, stops: [WHY_OK.stops[0], [...WHY_OK.stops[WHY_OK.stops.length - 1].slice(0, 3), 1]], mids: [0.5] };
+const whyS = $('why-srgb'), whyO = $('why-ok'), chart = $('why-chart');
+function drawWhy() {
+  fit(whyS, 1.5); fit(whyO, 1.5); fit(chart, 2);
+  paint(whyS, WHY_SRGB, 0, true); paint(whyO, WHY_OK, 1, true);
+  const ctx = chart.getContext('2d'), W = chart.width, H = chart.height, dpr = W / chart.getBoundingClientRect().width;
+  ctx.clearRect(0, 0, W, H);
+  const pad = 22 * dpr, top = 22 * dpr, yMax = 0.2, y = (c) => top + (H - top - pad) * (1 - c / yMax);
+  ctx.font = `${12 * dpr}px "Familjen Grotesk", sans-serif`; ctx.fillStyle = '#595959';
+  ctx.strokeStyle = '#cfcfcf'; ctx.lineWidth = 1 * dpr;
+  [0, 0.1, 0.2].forEach((v) => { ctx.beginPath(); ctx.moveTo(0, y(v)); ctx.lineTo(W, y(v)); ctx.stroke(); });
+  ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+  ctx.fillText('chroma 0.20', W, y(0.2) - 3 * dpr); ctx.fillText('0.10', W, y(0.1) - 3 * dpr);
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'left'; ctx.fillText('0%', 0, H - 4 * dpr); ctx.textAlign = 'center'; ctx.fillText('50%', W / 2, H - 4 * dpr); ctx.textAlign = 'right'; ctx.fillText('100%', W, H - 4 * dpr);
+  ctx.strokeStyle = '#161616'; ctx.lineWidth = 1 * dpr; ctx.beginPath(); ctx.moveTo(W / 2, top); ctx.lineTo(W / 2, H - pad); ctx.setLineDash([2 * dpr, 3 * dpr]); ctx.stroke(); ctx.setLineDash([]);
+  const k = kCurve(WHY_OK, false), N = 240;
+  const line = (fn, width, dash) => { ctx.beginPath(); for (let i = 0; i <= N; i++) { const t = i / N, X = t * W, Y = y(fn(t)); i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); } ctx.lineWidth = width * dpr; ctx.setLineDash(dash.map((v) => v * dpr)); ctx.stroke(); ctx.setLineDash([]); };
+  ctx.strokeStyle = '#595959'; line((t) => chromaOfSRGB(srgbAt(WHY_SRGB, t)), 1.5, [5, 4]);
+  ctx.strokeStyle = '#161616'; line((t) => okFitted(WHY_OK, t, k)[1], 2.25, []);
+  const okMid = okFitted(WHY_OK, 0.5, k)[1], sMid = chromaOfSRGB(srgbAt(WHY_SRGB, 0.5));
+  ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+  ctx.fillStyle = '#161616'; ctx.fillText(`OKLCH ${okMid.toFixed(3)}`, W / 2 + 8 * dpr, y(okMid) - 6 * dpr);
+  ctx.fillStyle = '#595959'; ctx.textAlign = 'right'; ctx.textBaseline = 'top'; ctx.fillText(`sRGB ${sMid.toFixed(3)}`, W / 2 - 8 * dpr, y(sMid) + 4 * dpr);
+}
+
+/* ---------------- boot ---------------- */
+function layout() { fit(spec); draw(true); drawWhy(); }
+let rz = 0;
+new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(layout, 80); }).observe(document.body);
+buildRail(); readout();
+$('spec-n').textContent = '01';
+fit(spec); mode = 0; setPressed(0); draw(false);
+document.querySelectorAll('.row')[0].setAttribute('aria-current', 'true');
+const start = () => setTimeout(() => animateMode(1, 1500), reduce ? 0 : 450);
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => { drawWhy(); start(); });
+})();
+</script>
+</body>
+</html>

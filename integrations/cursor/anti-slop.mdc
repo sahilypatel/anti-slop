@@ -1,0 +1,17 @@
+---
+description: Anti-slop design rules. Apply to any UI, landing page, marketing site, component styling, or visual design work.
+globs: ["**/*.html", "**/*.css", "**/*.scss", "**/*.tsx", "**/*.jsx", "**/*.vue", "**/*.svelte", "**/*.astro"]
+alwaysApply: false
+---
+
+# Anti-slop design
+
+Before any UI or visual design work, read `ANTI-SLOP.md` at the repository root in full and follow it exactly. Open `ANTI-SLOP-REFERENCE.md` for the industry playbook, typefaces, and references relevant to the subject.
+
+1. Interrogate the brief, including what the visitor should feel, and mine the subject's native material (§2).
+2. Choose one signature move (§3) and one moment of desire (§4).
+3. Output the DESIGN PLAN (§17) before writing code, including at least three defaults you rejected.
+4. Build with real content and never fabricate proof (§11).
+5. Screenshot desktop (1440) and mobile (390), run the critique protocol (§16), and report the Slop Index (§15). The hero must score 0 and the page ≤ 3.
+
+The brief's explicit words override this file. Everything the brief leaves open is governed by it.

@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hulme &amp; Pyatt — handmade red brick from Tunstall</title>
+<meta name="description" content="Hand-thrown Etruria Marl bricks, sorted by where they sat in the kiln. Lay a sample panel in your bond, blend and mortar, then order it.">
+<meta property="og:title" content="The kiln decides the red. Hulme &amp; Pyatt, Tunstall">
+<meta property="og:image" content="kiln.jpg">
+<meta name="theme-color" content="#a52b21">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23a52b21'/%3E%3Crect x='3' y='10' width='26' height='12' fill='none' stroke='%23f2eade' stroke-width='2'/%3E%3Cpath d='M9 13h14l2 3-2 3H9l-2-3z' fill='%23f2eade'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="preload" as="image" href="kiln.jpg">
+<style>
+:root {
+  /* colour, named after where it was sampled */
+  --kiln-heart: #a52b21;      /* bricks from the middle of the setting: the field */
+  --kiln-heart-lit: #b3321f;  /* the same red where the door light falls */
+  --front: #ce6234;           /* front-of-kiln salmon red */
+  --fire-face: #4d1c1a;       /* overfired plum, against the fire bags */
+  --lime: #f2eade;            /* lime mortar: text on red, the order sheet */
+  --lime-dust: #ebd6c8;       /* secondary text on red, 5.0:1 */
+  --soot: #20120f;            /* ink on lime */
+  --soot-soft: #5a4740;       /* secondary ink on lime, 7.6:1 */
+  --rule-red: rgb(242 234 222 / 0.24);
+  --rule-lime: rgb(32 18 15 / 0.16);
+
+  /* type */
+  --font: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --step--1: clamp(0.84rem, 0.82rem + 0.1vw, 0.9rem);
+  --step-0: clamp(1rem, 0.96rem + 0.18vw, 1.1rem);
+  --step-1: clamp(1.15rem, 1.02rem + 0.5vw, 1.45rem);
+  --step-2: clamp(1.4rem, 1.15rem + 1vw, 2rem);
+  --step-3: clamp(2rem, 1.25rem + 2.9vw, 4rem);
+  --step-hero: clamp(2.6rem, 0.9rem + 6.4vw, 7.25rem);
+
+  /* space, 4px base */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 136px;
+  --section: clamp(72px, 6vw + 40px, 152px);
+  --gutter: clamp(16px, 1.8vw, 28px);
+  --margin: clamp(20px, 5.4vw, 80px);
+  --max: 1440px;
+
+  /* shape: brick arrises are sharp */
+  --radius: 0;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 160ms;
+  --t-med: 260ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--kiln-heart); color: var(--lime); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; scroll-behavior: smooth; }
+body { margin: 0; font: 400 var(--step-0)/1.5 var(--font); font-kerning: normal; font-stretch: 100%; }
+img { display: block; max-width: 100%; height: auto; }
+figure { margin: 0; }
+h1, h2, h3 { margin: 0; font-weight: 500; text-wrap: balance; }
+p { margin: 0; max-width: 62ch; text-wrap: pretty; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+a:hover { text-decoration-thickness: 2px; }
+::selection { background: var(--lime); color: var(--kiln-heart); }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; border-radius: 2px; }
+.sheet :focus-visible { outline-color: var(--kiln-heart); }
+.num { font-variant-numeric: tabular-nums; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--margin); }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+.display { font-stretch: 125%; font-weight: 500; }
+
+/* ------------------------------------------------------------- nav */
+.nav { position: absolute; inset: 0 0 auto 0; z-index: 3; }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+.mark { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-stretch: 125%; font-weight: 600; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; }
+.mark svg { width: 46px; height: 22px; flex: none; }
+.nav ul { display: flex; gap: clamp(20px, 2.6vw, 40px); list-style: none; margin: 0; padding: 0; font-size: 15px; }
+.nav ul a { text-decoration: none; padding: 12px 0; display: inline-block; }
+.nav ul a:hover { text-decoration: underline; }
+
+/* ------------------------------------------------------------ hero */
+.hero { position: relative; height: clamp(780px, 100svh, 1000px); overflow: hidden;
+  background: radial-gradient(120% 90% at 18% 8%, var(--kiln-heart-lit) 0%, var(--kiln-heart) 58%, #9a271e 100%); }
+.stage { position: absolute; inset: 0; z-index: 0; touch-action: pan-y; cursor: grab; }
+.stage.dragging { cursor: grabbing; }
+.stage canvas { display: block; width: 100%; height: 100%; }
+.stage .fallback { position: absolute; right: var(--margin); bottom: 18%; width: 46%; }
+.hero__copy { position: relative; z-index: 1; padding-top: clamp(116px, 15vh, 148px); pointer-events: none; }
+.hero__copy > * { pointer-events: auto; }
+.hero h1 { grid-column: 1 / -1; font-size: var(--step-hero); line-height: 0.92; letter-spacing: -0.035em; margin-left: -0.04em; }
+.order { grid-column: 1 / span 4; margin-top: clamp(32px, 5vh, 56px); }
+.order__sentence { font-size: var(--step-2); line-height: 1.32; letter-spacing: -0.01em; max-width: 21ch; }
+.order__how { margin-top: var(--s-5); color: var(--lime-dust); max-width: 36ch; }
+.pick { position: relative; font: inherit; color: inherit; background: none; border: 0; padding: 0 0.08em; margin: 0; cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; text-decoration-color: rgb(242 234 222 / 0.55);
+  transition: text-decoration-color var(--t-fast), background-color var(--t-fast); white-space: nowrap; }
+.pick::after { content: ""; display: inline-block; width: 0.42em; height: 0.42em; margin-left: 0.18em; vertical-align: 0.14em;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-0.12em); opacity: 0.8; }
+.pick::before { content: ""; position: absolute; inset: -9px -4px; }
+.pick:hover { text-decoration-color: var(--lime); }
+.pick[aria-expanded="true"] { background: rgb(242 234 222 / 0.12); text-decoration-color: var(--lime); }
+
+.btn { display: inline-flex; align-items: center; gap: 18px; min-height: 54px; padding: 0 22px; border: 0; border-radius: var(--radius);
+  background: var(--lime); color: var(--soot); font: 500 var(--step-0)/1 var(--font); text-decoration: none; cursor: pointer;
+  transition: background-color var(--t-fast), color var(--t-fast); }
+.btn .price { padding-left: 18px; border-left: 1px solid rgb(32 18 15 / 0.25); font-variant-numeric: tabular-nums; }
+.btn:hover { background: var(--fire-face); color: var(--lime); }
+.btn:hover .price { border-left-color: rgb(242 234 222 / 0.3); }
+.btn:active { transform: translateY(1px); }
+.order .btn { margin-top: var(--s-6); }
+
+.hint { position: absolute; z-index: 1; right: var(--margin); bottom: 28px; font-size: var(--step--1); color: var(--lime-dust); display: flex; gap: 10px; align-items: center; pointer-events: none; }
+.hint svg { width: 34px; height: 12px; }
+
+/* popover menu for the picks */
+.menu { position: absolute; z-index: 20; min-width: 220px; background: var(--lime); color: var(--soot); padding: 6px; display: none;
+  box-shadow: 0 1px 0 rgb(32 18 15 / 0.08), 0 12px 32px -12px rgb(32 18 15 / 0.45); }
+.menu.open { display: block; }
+.menu button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 44px; padding: 6px 12px; border: 0; background: none; color: inherit;
+  font: 400 16px/1.2 var(--font); text-align: left; cursor: pointer; transition: background-color var(--t-fast); }
+.menu button:hover, .menu button:focus-visible { background: rgb(165 43 33 / 0.1); outline: none; }
+.menu button[aria-checked="true"] { font-weight: 600; }
+.menu button[aria-checked="true"]::after { content: ""; margin-left: auto; width: 8px; height: 8px; background: var(--kiln-heart); }
+.menu svg { width: 54px; height: 22px; flex: none; }
+.menu .chip { width: 40px; height: 12px; flex: none; }
+
+/* ------------------------------------------------------------ kiln photograph */
+.kiln { position: relative; background: var(--fire-face); }
+.kiln img { width: 100%; height: clamp(520px, 56.25vw, 900px); object-fit: cover; object-position: 50% 60%; }
+.kiln__text { position: absolute; inset: 0; pointer-events: none; }
+.kiln__text .wrap { height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding-top: clamp(40px, 6vw, 88px); padding-bottom: clamp(24px, 3vw, 40px); }
+.kiln h2 { font-size: var(--step-3); line-height: 0.98; letter-spacing: -0.03em; max-width: 12ch; text-shadow: 0 1px 24px rgb(20 8 6 / 0.35); }
+.kiln figcaption { align-self: flex-end; max-width: 46ch; font-size: var(--step--1); color: var(--lime-dust); text-shadow: 0 1px 10px rgb(20 8 6 / 0.6); }
+
+/* ------------------------------------------------------------ the reds */
+.reds { padding: var(--section) 0; }
+.reds__head { grid-column: 1 / span 5; }
+.reds h2, .bonds h2, .making h2, .sheet h2 { font-size: var(--step-3); line-height: 1; letter-spacing: -0.03em; }
+.reds__intro { margin-top: var(--s-5); color: var(--lime-dust); max-width: 40ch; }
+.reds__list { list-style: none; padding: 0; margin: var(--s-8) 0 0; border-top: 1px solid var(--rule-red); }
+.reds__list li { display: grid; grid-template-columns: 76px 1fr auto; gap: var(--s-2) var(--s-5); align-items: baseline; padding: 18px 0 20px; border-bottom: 1px solid var(--rule-red); }
+.reds__list .chip { width: 76px; height: 23px; align-self: center; outline: 1px solid var(--rule-red); }
+.reds__list h3 { font-size: var(--step-1); font-weight: 500; letter-spacing: -0.01em; }
+.reds__list p { grid-column: 2 / -1; color: var(--lime-dust); font-size: var(--step--1); line-height: 1.45; max-width: 46ch; }
+.reds__list .per { font-size: var(--step--1); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.reds__photo { grid-column: 7 / -1; grid-row: 1; align-self: start; margin: 0; }
+.reds__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.reds__photo figcaption { margin-top: var(--s-3); font-size: var(--step--1); color: var(--lime-dust); }
+
+/* ------------------------------------------------------------ bonds */
+.bonds { padding: 0 0 var(--section); }
+.bonds__head { display: flex; justify-content: space-between; align-items: end; gap: var(--s-6); padding-top: var(--s-8); border-top: 1px solid var(--rule-red); }
+.bonds__head p { color: var(--lime-dust); max-width: 44ch; }
+.bonds__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-7) var(--gutter); margin-top: var(--s-8); }
+.bond svg { width: 100%; height: auto; display: block; }
+.bond h3 { margin-top: var(--s-5); font-size: var(--step-1); font-stretch: 125%; letter-spacing: -0.015em; }
+.bond p { margin-top: var(--s-2); font-size: var(--step--1); color: var(--lime-dust); line-height: 1.5; }
+.bond .count { color: var(--lime); font-variant-numeric: tabular-nums; }
+.lay { margin-top: var(--s-4); font: 500 var(--step--1)/1 var(--font); color: var(--lime); background: none; border: 1px solid var(--rule-red); padding: 0 14px; min-height: 44px; cursor: pointer; transition: background-color var(--t-fast), color var(--t-fast); }
+.lay:hover { background: var(--lime); color: var(--kiln-heart); }
+
+/* ------------------------------------------------------------ making */
+.making { padding: 0 0 var(--section); }
+.making .grid { align-items: start; }
+.making__photo { grid-column: 1 / span 5; margin: 0 0 0 calc(var(--margin) * -1); }
+.making__photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.making__text { grid-column: 7 / -1; padding-top: var(--s-7); }
+.making__intro { margin-top: var(--s-5); color: var(--lime-dust); max-width: 46ch; }
+.steps { list-style: none; padding: 0; margin: var(--s-7) 0 0; }
+.steps li { display: grid; grid-template-columns: 7.5rem 1fr; gap: var(--s-5); padding: 18px 0; border-top: 1px solid var(--rule-red); }
+.steps .when { font-size: var(--step--1); color: var(--lime-dust); font-variant-numeric: tabular-nums; padding-top: 4px; }
+.steps h3 { font-size: var(--step-1); font-weight: 500; }
+.steps p { margin-top: 4px; color: var(--lime-dust); font-size: var(--step--1); max-width: 48ch; }
+
+/* ------------------------------------------------------------ order sheet */
+.sheet { background: var(--lime); color: var(--soot); padding: var(--section) 0; }
+.sheet ::selection { background: var(--kiln-heart); color: var(--lime); }
+.sheet__left { grid-column: 1 / span 5; }
+.sheet__right { grid-column: 7 / -1; }
+.yours { margin-top: var(--s-6); padding: var(--s-5) 0; border-top: 1px solid var(--rule-lime); border-bottom: 1px solid var(--rule-lime); display: grid; grid-template-columns: 120px 1fr; gap: var(--s-5); align-items: center; }
+.yours svg { width: 120px; height: auto; }
+.yours p { font-size: var(--step-1); line-height: 1.3; }
+.yours a { font-size: var(--step--1); color: var(--soot-soft); display: inline-block; margin-top: 6px; }
+form { margin-top: var(--s-6); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4) var(--s-4); }
+label { display: grid; gap: 6px; font-size: var(--step--1); color: var(--soot-soft); }
+label.full { grid-column: 1 / -1; }
+input { font: 400 16px/1.2 var(--font); color: var(--soot); background: #fbf7f0; border: 1px solid rgb(32 18 15 / 0.32); border-radius: 0; min-height: 48px; padding: 0 12px; transition: border-color var(--t-fast); }
+input:hover { border-color: rgb(32 18 15 / 0.6); }
+input:focus-visible { outline: 2px solid var(--kiln-heart); outline-offset: 0; border-color: var(--kiln-heart); }
+form .btn { grid-column: 1 / -1; justify-self: start; margin-top: var(--s-3); background: var(--kiln-heart); color: var(--lime); }
+form .btn .price { border-left-color: rgb(242 234 222 / 0.35); }
+form .btn:hover { background: var(--fire-face); }
+.sent { grid-column: 1 / -1; font-size: var(--step--1); color: var(--soot-soft); min-height: 1.5em; }
+
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-size: var(--step--1); color: var(--soot-soft); padding-bottom: var(--s-4); }
+th, td { text-align: left; vertical-align: top; padding: 18px 16px 18px 0; border-top: 1px solid var(--rule-lime); }
+thead th { font-size: var(--step--1); font-weight: 500; color: var(--soot-soft); padding-top: 0; border-top: 0; padding-bottom: 10px; }
+tbody th { font-weight: 500; font-size: var(--step-1); width: 34%; }
+tbody th small { display: block; margin-top: 6px; font-size: var(--step--1); font-weight: 400; color: var(--soot-soft); line-height: 1.45; }
+td { font-size: var(--step--1); color: var(--soot-soft); }
+td.lead { white-space: nowrap; }
+td.price { text-align: right; padding-right: 0; color: var(--soot); font-size: var(--step-1); white-space: nowrap; }
+tr.this th { color: var(--kiln-heart); }
+.firing { margin-top: var(--s-7); padding-top: var(--s-5); border-top: 2px solid var(--soot); display: grid; grid-template-columns: auto 1fr; gap: var(--s-5); align-items: baseline; }
+.firing strong { font-stretch: 125%; font-weight: 500; font-size: var(--step-2); letter-spacing: -0.02em; white-space: nowrap; }
+.firing p { color: var(--soot-soft); font-size: var(--step--1); }
+
+/* ------------------------------------------------------------ footer */
+footer { background: var(--fire-face); color: var(--lime); padding: var(--s-9) 0 var(--s-7); font-size: var(--step--1); }
+footer .grid { row-gap: var(--s-6); }
+footer .f-mark { grid-column: 1 / span 4; }
+footer .f-col { grid-column: span 2; }
+footer .f-note { grid-column: 9 / -1; color: var(--lime-dust); }
+footer h2 { font-size: var(--step--1); font-weight: 500; margin-bottom: var(--s-3); color: var(--lime-dust); }
+footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+footer address { font-style: normal; line-height: 1.6; }
+footer .legal { grid-column: 1 / -1; padding-top: var(--s-5); border-top: 1px solid var(--rule-red); color: var(--lime-dust); display: flex; justify-content: space-between; gap: var(--s-5); flex-wrap: wrap; }
+
+/* ------------------------------------------------------------ responsive */
+@media (max-width: 1100px) {
+  .order { grid-column: 1 / span 5; }
+  .bonds__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  footer .f-note { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .nav ul li:not(:last-child) { display: none; }
+  .nav .wrap { height: 68px; }
+  .mark { font-size: 13px; }
+  .mark svg { width: 38px; }
+  .hero { height: auto; display: flex; flex-direction: column; }
+  .hero__copy { display: contents; }
+  .hero h1 { order: 1; padding: 100px var(--margin) 0; font-size: clamp(2.5rem, 11.4vw, 3.4rem); line-height: 0.94; }
+  .stage { order: 2; position: relative; inset: auto; height: 300px; margin-top: 4px; }
+  .order { order: 3; margin: 0; padding: 0 var(--margin) 56px; }
+  .order__sentence { font-size: 1.32rem; max-width: none; }
+  .order .btn { margin-top: var(--s-5); width: 100%; justify-content: space-between; }
+  .order__how { margin-top: var(--s-5); }
+  .hint { display: none; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .grid > * { grid-column: 1 / -1 !important; grid-row: auto !important; }
+  .kiln img { height: 460px; object-position: 42% 50%; }
+  .kiln h2 { max-width: 9ch; }
+  .kiln__text { position: static; }
+  .kiln__text .wrap { height: auto; padding-top: 0; }
+  .kiln h2 { position: absolute; top: 36px; left: var(--margin); }
+  .kiln figcaption { align-self: auto; padding: 18px 0 26px; text-shadow: none; }
+  .reds__photo { margin-top: var(--s-7); }
+  .reds__list li { grid-template-columns: 56px 1fr auto; }
+  .reds__list .chip { width: 56px; height: 17px; }
+  .bonds__head { display: block; }
+  .bonds__head p { margin-top: var(--s-4); }
+  .bonds__row { grid-template-columns: minmax(0, 1fr); gap: var(--s-8); }
+  .making__photo { margin: 0 calc(var(--margin) * -1); }
+  .making__photo img { aspect-ratio: 4 / 5; }
+  .making__text { padding-top: var(--s-7); }
+  .steps li { grid-template-columns: 5.6rem 1fr; gap: var(--s-4); }
+  form { grid-template-columns: 1fr; }
+  form .btn { width: 100%; justify-content: space-between; }
+  .sheet__right { margin-top: var(--s-8); }
+  tbody th { width: auto; }
+  thead th:nth-child(3), td.lead { display: none; }
+  .firing { grid-template-columns: 1fr; gap: var(--s-2); }
+  footer .f-col { grid-column: auto !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Hulme &amp; Pyatt, home">
+      <svg viewBox="0 0 46 22" aria-hidden="true"><rect x="1" y="1" width="44" height="20" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 6h24l4 5-4 5H11l-4-5z" fill="currentColor"/></svg>
+      <span>Hulme &amp; Pyatt</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#reds">The reds</a></li>
+        <li><a href="#bonds">Bonds</a></li>
+        <li><a href="#making">Making</a></li>
+        <li><a href="#order">Samples</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top" aria-labelledby="h1">
+  <div class="hero__copy wrap grid">
+    <h1 id="h1" class="display">The kiln<br> decides the red.</h1>
+    <div class="order">
+      <p class="order__sentence" id="sentence">Lay me a panel in
+        <button class="pick" type="button" data-key="bond" aria-haspopup="menu" aria-expanded="false">Flemish</button> bond,
+        <button class="pick" type="button" data-key="blend" aria-haspopup="menu" aria-expanded="false">kiln-run</button> reds, with
+        <button class="pick" type="button" data-key="mortar" aria-haspopup="menu" aria-expanded="false">lime</button> mortar.</p>
+      <a class="btn" href="#order">Order this sample panel <span class="price">£38</span></a>
+      <p class="order__how">We lay it at the works in Tunstall, photograph it in daylight, and post you six loose bricks from the same firing.</p>
+    </div>
+  </div>
+  <div class="stage" id="stage" role="img" aria-describedby="hint" aria-label="A brick sample panel, 12 courses high, laid in Flemish bond with kiln-run reds and lime mortar, standing on the floor in low side light.">
+    <canvas id="wall"></canvas>
+  </div>
+  <p class="hint" id="hint"><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M1 6h32M5 2 1 6l4 4M29 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Drag, or use the arrow keys, to turn it in the light</p>
+</section>
+
+<figure class="kiln" id="kiln" aria-labelledby="kilnH">
+  <img src="kiln.jpg" width="1280" height="720" alt="Inside a brick kiln after firing: an open lattice of stacked bricks, salmon-red by the arched door on the left, darkening to plum and black towards the back.">
+  <div class="kiln__text">
+    <div class="wrap">
+      <h2 id="kilnH" class="display">Door, heart, fire face.</h2>
+      <figcaption>Kiln 2 the morning after. Bricks by the wicket door see the least heat and come out salmon; the heart runs true red; the courses against the fire bags flash to plum. Concept image.</figcaption>
+    </div>
+  </div>
+</figure>
+
+<section class="reds" id="reds" aria-labelledby="redsH">
+  <div class="wrap grid">
+    <div class="reds__head">
+      <h2 id="redsH" class="display">Pick a red by where it sat.</h2>
+      <p class="reds__intro">Every brick here is the same Etruria Marl, thrown the same way. After each firing we draw the kiln by hand and sort by position, so a red you specify in March is the red that turns up in June.</p>
+      <ul class="reds__list">
+        <li><svg class="chip" viewBox="0 0 76 23" aria-hidden="true"><rect width="76" height="23" fill="#cf6d47"/></svg><h3>Front</h3><span class="per num">£1,180 / 1,000</span><p>Nearest the door. Salmon to orange-red, soft and even.</p></li>
+        <li><svg class="chip" viewBox="0 0 76 23" aria-hidden="true"><rect width="76" height="23" fill="#a33626"/></svg><h3>Heart</h3><span class="per num">£1,240 / 1,000</span><p>The middle of the setting. A full, true red, and the colour this page is painted in.</p></li>
+        <li><svg class="chip" viewBox="0 0 76 23" aria-hidden="true"><rect width="76" height="23" fill="#58221f"/></svg><h3>Fire face</h3><span class="per num">£1,390 / 1,000</span><p>Against the fire bags. Plum to near-black, with kiss marks where neighbours touched.</p></li>
+        <li><svg class="chip" viewBox="0 0 76 23" aria-hidden="true"><rect width="19" height="23" fill="#cf6d47"/><rect x="19" width="38" height="23" fill="#a33626"/><rect x="57" width="19" height="23" fill="#58221f"/></svg><h3>Kiln run</h3><span class="per num">£1,120 / 1,000</span><p>All three, as they came out. The mix on the older terraces of Burslem and Longton.</p></li>
+      </ul>
+    </div>
+    <figure class="reds__photo">
+      <img src="three.jpg" width="1152" height="864" loading="lazy" alt="Three handmade bricks standing on edge on a scarred workbench in low side light: salmon, true red, and plum with a pale diagonal kiss mark.">
+      <figcaption>Front, heart, fire face, from one setting. Concept image.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="bonds" id="bonds" aria-labelledby="bondsH">
+  <div class="wrap">
+    <div class="bonds__head">
+      <h2 id="bondsH" class="display">Four bonds, drawn to scale.</h2>
+      <p>215 × 102.5 × 65 mm bricks on 10 mm joints. Shaded faces are headers, the ends of bricks turned through the wall.</p>
+    </div>
+    <div class="bonds__row" id="bondRow"></div>
+  </div>
+</section>
+
+<section class="making" id="making" aria-labelledby="makingH">
+  <div class="wrap grid">
+    <figure class="making__photo">
+      <img src="throw.jpg" width="864" height="1152" loading="lazy" alt="A brickmaker's hands slamming a clot of red clay into a sanded wooden brick mould, sand bursting up from the bench.">
+    </figure>
+    <div class="making__text">
+      <h2 id="makingH" class="display">Thrown, dried, set, fired, drawn.</h2>
+      <p class="making__intro">Marl comes out of our pit on Furlong Lane each October and sits in heaps through the winter so the frost can open it. Then, from the day a brick is thrown:</p>
+      <ol class="steps">
+        <li><span class="when">Day 1</span><div><h3>Thrown</h3><p>A clot of pugged marl is thrown hard into a sanded mould. The folds on the face are from this throw; no two match.</p></div></li>
+        <li><span class="when">Days 2–21</span><div><h3>Dried</h3><p>Stacked in open-sided hacks under the shed roof and turned once.</p></div></li>
+        <li><span class="when">Day 22</span><div><h3>Set</h3><p>Built into the kiln by hand as an open lattice, 18,400 to a setting.</p></div></li>
+        <li><span class="when">Days 23–29</span><div><h3>Fired</h3><p>Four days climbing to 1,050&nbsp;°C on gas, three days cooling with the wicket bricked up.</p></div></li>
+        <li><span class="when">Day 30</span><div><h3>Drawn</h3><p>Unloaded by hand and sorted into front, heart and fire face by where each brick sat.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="order" aria-labelledby="orderH">
+  <div class="wrap grid">
+    <div class="sheet__left">
+      <h2 id="orderH" class="display">Your sample panel</h2>
+      <div class="yours">
+        <div id="yoursDrawing" aria-hidden="true"></div>
+        <div>
+          <p id="yoursText">Flemish bond, kiln-run reds, lime mortar.</p>
+          <a href="#top">Change it on the panel above</a>
+        </div>
+      </div>
+      <form id="orderForm" novalidate>
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Practice or company<input name="org" autocomplete="organization"></label>
+        <label>Project postcode<input name="postcode" autocomplete="postal-code" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <button class="btn" type="submit">Order this sample panel <span class="price">£38</span></button>
+        <p class="sent" id="sent" role="status"></p>
+      </form>
+    </div>
+    <div class="sheet__right">
+      <table>
+        <caption>Concept prices, including VAT. Delivery is England and Wales.</caption>
+        <thead><tr><th scope="col">What</th><th scope="col">You get</th><th scope="col">Ready</th><th scope="col" style="text-align:right">Price</th></tr></thead>
+        <tbody>
+          <tr class="this"><th scope="row">Sample panel<small>What the button orders</small></th><td>Your bond, blend and mortar, 1,340 × 900 mm, laid at the works and photographed in daylight. Six loose bricks posted.</td><td class="lead">8 working days</td><td class="price">£38</td></tr>
+          <tr><th scope="row">Loose samples</th><td>One front, one heart, one fire face, posted.</td><td class="lead">3 working days</td><td class="price">£12</td></tr>
+          <tr><th scope="row">Panel on a pallet</th><td>Your sample panel delivered to site for the planning officer or the client.</td><td class="lead">12 working days</td><td class="price">£165</td></tr>
+          <tr><th scope="row">Bricks<small>per 1,000, collected</small></th><td>Kiln run, or sorted front, heart or fire face.</td><td class="lead">From the next firing</td><td class="price">£1,120+</td></tr>
+        </tbody>
+      </table>
+      <div class="firing">
+        <strong class="num">12 Jan 2027</strong>
+        <p>Kiln 2 is lit on Tuesday 12 January. Panels ordered by Friday 8 January are laid with bricks from that firing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap grid">
+    <div class="f-mark">
+      <a class="mark" href="#top" aria-label="Hulme &amp; Pyatt, back to top">
+        <svg viewBox="0 0 46 22" aria-hidden="true"><rect x="1" y="1" width="44" height="20" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 6h24l4 5-4 5H11l-4-5z" fill="currentColor"/></svg>
+        <span>Hulme &amp; Pyatt</span>
+      </a>
+    </div>
+    <div class="f-col">
+      <h2>The works</h2>
+      <address>Furlong Lane<br>Tunstall, Stoke-on-Trent<br>ST6 [postcode to confirm]</address>
+    </div>
+    <div class="f-col">
+      <h2>Yard</h2>
+      <ul><li>Mon–Fri, 7:30–15:30</li><li><a href="tel:+440000000000">[Phone number]</a></li><li><a href="mailto:yard@example.com">yard@example.com</a></li></ul>
+    </div>
+    <p class="f-note">Hulme &amp; Pyatt is a design concept. Prices, firing dates, kiln capacity and output figures are concept data; photographs are generated reference images until the works is photographed.</p>
+    <div class="legal"><span>Hulme &amp; Pyatt Ltd, registered in England and Wales, company no. [to supply]</span><a href="#top">Back to the panel</a></div>
+  </div>
+</footer>
+
+<div class="menu" id="menu" role="menu" aria-label="Options"></div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+/* ---------------------------------------------------------------- the brick, in mm */
+const L = 215, D = 102.5, H = 65, J = 10;
+const COLS = 6, COURSES = 12;
+
+const OPTIONS = {
+  bond: [
+    { id: 'stretcher', label: 'stretcher', name: 'Stretcher' },
+    { id: 'english',   label: 'English',   name: 'English' },
+    { id: 'flemish',   label: 'Flemish',   name: 'Flemish' },
+    { id: 'stack',     label: 'stack',     name: 'Stack' },
+  ],
+  blend: [
+    { id: 'kilnrun', label: 'kiln-run',       mix: [0.26, 0.5, 0.24] },
+    { id: 'heart',   label: 'heart-of-kiln',  mix: [0.08, 0.86, 0.06] },
+    { id: 'front',   label: 'front-of-kiln',  mix: [0.8, 0.2, 0] },
+    { id: 'fire',    label: 'fire-face',      mix: [0, 0.28, 0.72] },
+  ],
+  mortar: [
+    { id: 'lime',  label: 'lime',      color: '#c9bea9' },
+    { id: 'ash',   label: 'black ash', color: '#37302e' },
+    { id: 'buff',  label: 'buff sand', color: '#b8956a' },
+  ],
+};
+const SWATCH = { front: '#cf6d47', heart: '#a33626', fire: '#58221f' };
+const state = { bond: 'flemish', blend: 'kilnrun', mortar: 'lime' };
+const find = (key, id) => OPTIONS[key].find(o => o.id === id);
+
+/* Each course is a run of stretchers (S) and headers (H), clipped at the panel ends,
+   so the closers fall where a bricklayer would cut them. */
+function layout(bond, cols = COLS, courses = COURSES) {
+  const W = cols * (L + J) - J;
+  const rows = [];
+  for (let c = 0; c < courses; c++) {
+    let seq = ['S'], x = 0;
+    const odd = c % 2 === 1;
+    if (bond === 'stretcher') x = odd ? -(L + J) / 2 : 0;
+    if (bond === 'english') { if (odd) { seq = ['H']; x = -(D + J) / 2; } }
+    if (bond === 'flemish') { seq = ['S', 'H']; x = odd ? (L - D) / 2 - (L + J) : 0; }
+    const units = [];
+    let i = 0;
+    while (x < W) {
+      const t = seq[i % seq.length];
+      const len = t === 'S' ? L : D;
+      const x0 = Math.max(0, x), x1 = Math.min(W, x + len);
+      if (x1 - x0 >= 20) units.push({ t, x0, x1 });
+      x += len + J; i++;
+    }
+    rows.push(units);
+  }
+  return { W, Ht: courses * (H + J), rows, thick: (bond === 'english' || bond === 'flemish') ? L : D };
+}
+
+/* ---------------------------------------------------------------- scale drawings */
+function bondSVG(bond, { cols = 6, courses = 8, stroke = 'currentColor', fill = 'currentColor', fillOpacity = 0.22, sw = 1 } = {}) {
+  const { W, rows } = layout(bond, cols, courses);
+  const Ht = courses * (H + J) - J;
+  let r = '';
+  rows.forEach((units, c) => {
+    const y = Ht - (c * (H + J) + H);
+    units.forEach(u => {
+      r += `<rect x="${u.x0.toFixed(2)}" y="${y}" width="${(u.x1 - u.x0).toFixed(2)}" height="${H}" fill="${u.t === 'H' ? fill : 'none'}" fill-opacity="${u.t === 'H' ? fillOpacity : 0}" stroke="${stroke}" stroke-width="${sw}" vector-effect="non-scaling-stroke"/>`;
+    });
+  });
+  return `<svg viewBox="-2 -2 ${W + 4} ${Ht + 4}" role="img" aria-label="${find('bond', bond).name} bond elevation">${r}</svg>`;
+}
+
+const BOND_NOTES = {
+  stretcher: ['Half a brick thick, every joint over the middle of the brick below. The outer skin of every cavity wall since the 1930s.', '59'],
+  english: ['A course of headers, then a course of stretchers. Railway viaducts, canal bridges, mills: anything carrying load.', '119'],
+  flemish: ['Header and stretcher in every course, each header centred on the stretcher below. Georgian fronts and the best Potteries terraces.', '119'],
+  stack: ['Every joint in a straight line. Not structural on its own; for infill panels, with steel in the bed joints.', '59'],
+};
+document.getElementById('bondRow').innerHTML = OPTIONS.bond.map(b => `
+  <article class="bond">
+    ${bondSVG(b.id, { cols: 4, courses: 7, fillOpacity: 0.3 })}
+    <h3>${b.name}</h3>
+    <p>${BOND_NOTES[b.id][0]} <span class="count">${BOND_NOTES[b.id][1]} bricks a square metre${b.id === 'english' || b.id === 'flemish' ? ', one brick thick' : ''}.</span></p>
+    <button class="lay" type="button" data-bond="${b.id}">Lay the panel in ${b.label} bond</button>
+  </article>`).join('');
+
+/* ---------------------------------------------------------------- picks and menu */
+const menu = document.getElementById('menu');
+let openBtn = null;
+function chipFor(opt, key) {
+  if (key === 'bond') return bondSVG(opt.id, { cols: 3, courses: 4, stroke: '#20120f', fill: '#a52b21', fillOpacity: 0.85, sw: 1 });
+  if (key === 'blend') {
+    const [a, b] = [opt.mix[0], opt.mix[0] + opt.mix[1]];
+    return `<svg class="chip" viewBox="0 0 40 12" aria-hidden="true"><rect width="${40 * a}" height="12" fill="${SWATCH.front}"/><rect x="${40 * a}" width="${40 * (b - a)}" height="12" fill="${SWATCH.heart}"/><rect x="${40 * b}" width="${40 * (1 - b)}" height="12" fill="${SWATCH.fire}"/></svg>`;
+  }
+  return `<svg class="chip" viewBox="0 0 40 12" aria-hidden="true"><rect width="40" height="12" fill="${opt.color}" stroke="rgb(32 18 15 / .3)"/></svg>`;
+}
+function openMenu(btn) {
+  const key = btn.dataset.key;
+  menu.innerHTML = OPTIONS[key].map(o => `<button type="button" role="menuitemradio" aria-checked="${state[key] === o.id}" data-key="${key}" data-id="${o.id}">${chipFor(o, key)}<span>${key === 'bond' ? o.name : o.label[0].toUpperCase() + o.label.slice(1)}</span></button>`).join('');
+  const r = btn.getBoundingClientRect();
+  menu.classList.add('open');
+  const mw = menu.offsetWidth;
+  const left = Math.min(Math.max(12, r.left + window.scrollX), window.scrollX + document.documentElement.clientWidth - mw - 12);
+  menu.style.left = left + 'px';
+  menu.style.top = (r.bottom + window.scrollY + 8) + 'px';
+  btn.setAttribute('aria-expanded', 'true');
+  openBtn = btn;
+  (menu.querySelector('[aria-checked="true"]') || menu.querySelector('button')).focus({ preventScroll: true });
+}
+function closeMenu(focusBack = true) {
+  if (!openBtn) return;
+  menu.classList.remove('open');
+  openBtn.setAttribute('aria-expanded', 'false');
+  if (focusBack) openBtn.focus({ preventScroll: true });
+  openBtn = null;
+}
+document.querySelectorAll('.pick').forEach(btn => btn.addEventListener('click', e => {
+  e.stopPropagation();
+  if (openBtn === btn) return closeMenu();
+  closeMenu(false); openMenu(btn);
+}));
+menu.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  e.stopPropagation();
+  setState(b.dataset.key, b.dataset.id);
+  closeMenu();
+});
+menu.addEventListener('keydown', e => {
+  const items = [...menu.querySelectorAll('button')];
+  const i = items.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+  if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+  if (e.key === 'Escape' || e.key === 'Tab') { e.preventDefault(); closeMenu(); }
+});
+document.addEventListener('click', e => { if (openBtn && !menu.contains(e.target)) closeMenu(false); });
+window.addEventListener('resize', () => closeMenu(false));
+
+document.getElementById('bondRow').addEventListener('click', e => {
+  const b = e.target.closest('[data-bond]'); if (!b) return;
+  setState('bond', b.dataset.bond);
+  document.getElementById('top').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+});
+
+function describe() {
+  const bond = find('bond', state.bond).name, blend = find('blend', state.blend).label, mortar = find('mortar', state.mortar).label;
+  return { bond, blend, mortar, text: `${bond} bond, ${blend} reds, ${mortar} mortar.` };
+}
+function syncText() {
+  const d = describe();
+  document.querySelector('.pick[data-key="bond"]').textContent = d.bond;
+  document.querySelector('.pick[data-key="blend"]').textContent = d.blend;
+  document.querySelector('.pick[data-key="mortar"]').textContent = d.mortar;
+  document.getElementById('yoursText').textContent = d.text;
+  document.getElementById('yoursDrawing').innerHTML = bondSVG(state.bond, { cols: 3, courses: 5, stroke: '#20120f', fill: '#a52b21', fillOpacity: 0.9 });
+  document.getElementById('stage').setAttribute('aria-label', `A brick sample panel, 12 courses high, laid in ${d.bond} bond with ${d.blend} reds and ${d.mortar} mortar, standing on the floor in low side light.`);
+}
+let onChange = () => {};
+function setState(key, id) {
+  if (state[key] === id) return;
+  state[key] = id;
+  syncText();
+  onChange(key);
+}
+syncText();
+
+document.getElementById('orderForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target;
+  const missing = [...f.querySelectorAll('[required]')].filter(i => !i.value.trim());
+  const out = document.getElementById('sent');
+  if (missing.length) { out.textContent = `Add your ${missing.map(m => m.closest('label').firstChild.textContent.trim().toLowerCase()).join(', ')} and we can book it in.`; missing[0].focus(); return; }
+  out.textContent = `This is a concept page, so nothing was sent. In production: ${describe().text} booked against the 12 January firing.`;
+});
+
+/* ---------------------------------------------------------------- 3D panel */
+const stage = document.getElementById('stage');
+const canvas = document.getElementById('wall');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+} catch (err) {
+  stage.insertAdjacentHTML('beforeend', `<div class="fallback">${bondSVG(state.bond, { cols: 6, courses: 12 })}</div>`);
+}
+
+if (renderer) {
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setClearColor(0x000000, 0);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(18, 1, 0.1, 60);
+
+  /* environment: the room this panel stands in is red, lit by one door */
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envScene = new THREE.Scene();
+  const room = new THREE.Mesh(new THREE.BoxGeometry(24, 12, 24), new THREE.MeshBasicMaterial({ color: new THREE.Color('#a52b21').multiplyScalar(0.85), side: THREE.BackSide }));
+  room.position.y = 5; envScene.add(room);
+  const door = new THREE.Mesh(new THREE.PlaneGeometry(5, 7), new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(9, 7.4, 5.6) }));
+  door.position.set(-11, 3.5, 4); door.lookAt(0, 1, 0); envScene.add(door);
+  const bounce = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), new THREE.MeshBasicMaterial({ color: new THREE.Color('#b3321f').multiplyScalar(1.1) }));
+  bounce.rotation.x = -Math.PI / 2; bounce.position.y = -0.9; envScene.add(bounce);
+  scene.environment = pmrem.fromScene(envScene, 0.035).texture;
+  scene.environmentIntensity = 0.6;
+
+  /* the one light: low morning sun through the shed door, raking across the face */
+  const key = new THREE.DirectionalLight(0xffe0c2, 4.4);
+  key.position.set(-3.9, 2.2, 0.95);
+  key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  Object.assign(key.shadow.camera, { left: -1.5, right: 1.5, top: 1.5, bottom: -1.5, near: 0.5, far: 12 });
+  key.shadow.bias = -0.0003;
+  key.shadow.normalBias = 0.012;
+  key.shadow.radius = 3;
+  scene.add(key);
+
+  /* floor: the page itself, so only the shadow is drawn */
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ color: 0x2a0705, opacity: 0.5 }));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+  /* ------------ procedural sand-faced surface: folds from the throw, pits, sand */
+  const TEX = 1024;
+  function makeSurface() {
+    const c = document.createElement('canvas'); c.width = c.height = TEX;
+    const g = c.getContext('2d');
+    g.fillStyle = '#808080'; g.fillRect(0, 0, TEX, TEX);
+    const rnd = mulberry(7);
+    const wrapDraw = fn => { for (const dx of [-TEX, 0, TEX]) for (const dy of [-TEX, 0, TEX]) { g.save(); g.translate(dx, dy); fn(); g.restore(); } };
+    // broad undulation of a hand-thrown face
+    for (let i = 0; i < 70; i++) {
+      const x = rnd() * TEX, y = rnd() * TEX, r = 40 + rnd() * 140, v = rnd() < 0.5 ? 0 : 255;
+      wrapDraw(() => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${v},${v},${v},0.10)`); gr.addColorStop(1, `rgba(${v},${v},${v},0)`); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); });
+    }
+    // creases: long folds where the clot rolled into the mould, blurred once as a layer
+    const cc = document.createElement('canvas'); cc.width = cc.height = TEX; const cg = cc.getContext('2d');
+    cg.lineCap = 'round';
+    for (let i = 0; i < 16; i++) {
+      const x = rnd() * TEX, y = rnd() * TEX, a = (rnd() - 0.5) * 0.9, len = 160 + rnd() * 360;
+      const pts = [[x, y]];
+      for (let k = 1; k <= 4; k++) pts.push([x + Math.cos(a) * len * k / 4 + (rnd() - 0.5) * 30, y + Math.sin(a) * len * k / 4 + (rnd() - 0.5) * 30]);
+      const w = 7 + rnd() * 12;
+      for (const dx of [-TEX, 0, TEX]) for (const dy of [-TEX, 0, TEX]) {
+        const line = (ox, oy) => { cg.beginPath(); cg.moveTo(pts[0][0] + dx + ox, pts[0][1] + dy + oy); for (let k = 1; k < pts.length; k++) cg.lineTo(pts[k][0] + dx + ox, pts[k][1] + dy + oy); cg.stroke(); };
+        cg.strokeStyle = 'rgba(0,0,0,0.42)'; cg.lineWidth = w; line(0, 0);
+        cg.strokeStyle = 'rgba(255,255,255,0.3)'; cg.lineWidth = w * 0.7; line(-3, -4);
+      }
+    }
+    g.filter = 'blur(5px)';
+    for (const dx of [-TEX, 0, TEX]) for (const dy of [-TEX, 0, TEX]) g.drawImage(cc, dx, dy);
+    g.filter = 'none';
+    // pits
+    for (let i = 0; i < 700; i++) {
+      const x = rnd() * TEX, y = rnd() * TEX, r = 0.8 + rnd() * rnd() * 3.5;
+      g.fillStyle = `rgba(0,0,0,${0.22 + rnd() * 0.3})`; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+    }
+    const img = g.getImageData(0, 0, TEX, TEX).data;
+    // tone: firing mottle and kiss marks, the dark bands where neighbours shielded the face
+    const tc = document.createElement('canvas'); tc.width = tc.height = TEX; const tg = tc.getContext('2d');
+    tg.fillStyle = '#fff'; tg.fillRect(0, 0, TEX, TEX);
+    const tWrap = fn => { for (const dx of [-TEX, 0, TEX]) for (const dy of [-TEX, 0, TEX]) { tg.save(); tg.translate(dx, dy); fn(); tg.restore(); } };
+    for (let i = 0; i < 90; i++) {
+      const x = rnd() * TEX, y = rnd() * TEX, r = 30 + rnd() * 160, dark = rnd() < 0.7;
+      tWrap(() => { const gr = tg.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, dark ? 'rgba(70,25,12,0.12)' : 'rgba(255,230,200,0.12)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); tg.fillStyle = gr; tg.fillRect(x - r, y - r, r * 2, r * 2); });
+    }
+    const bc = document.createElement('canvas'); bc.width = bc.height = TEX; const bg = bc.getContext('2d');
+    for (let i = 0; i < 4; i++) {
+      const x = rnd() * TEX, y = rnd() * TEX, a = -0.5 + rnd() * 1.6, w = 50 + rnd() * 60, o = 0.14 + rnd() * 0.12;
+      for (const dx of [-TEX, 0, TEX]) for (const dy of [-TEX, 0, TEX]) { bg.save(); bg.translate(x + dx, y + dy); bg.rotate(a); bg.fillStyle = `rgba(50,14,12,${o})`; bg.fillRect(-260, -w / 2, 520, w); bg.restore(); }
+    }
+    tg.filter = 'blur(10px)';
+    for (const dx of [-TEX, 0, TEX]) for (const dy of [-TEX, 0, TEX]) tg.drawImage(bc, dx, dy);
+    tg.filter = 'none';
+    const tone = tg.getImageData(0, 0, TEX, TEX).data;
+    const h = new Float32Array(TEX * TEX);
+    for (let i = 0; i < h.length; i++) h[i] = img[i * 4] / 255 + (rnd() - 0.5) * 0.09 + (rnd() < 0.03 ? 0.08 : 0);
+
+    // normal map
+    const nc = document.createElement('canvas'); nc.width = nc.height = TEX;
+    const ng = nc.getContext('2d'); const nd = ng.createImageData(TEX, TEX);
+    // albedo (speckle) and roughness
+    const ac = document.createElement('canvas'); ac.width = ac.height = TEX;
+    const ag = ac.getContext('2d'); const ad = ag.createImageData(TEX, TEX);
+    const rc = document.createElement('canvas'); rc.width = rc.height = TEX;
+    const rg = rc.getContext('2d'); const rd = rg.createImageData(TEX, TEX);
+    const S = 9;
+    for (let y = 0; y < TEX; y++) for (let x = 0; x < TEX; x++) {
+      const i = y * TEX + x;
+      const hx = h[y * TEX + ((x + 1) % TEX)] - h[y * TEX + ((x - 1 + TEX) % TEX)];
+      const hy = h[((y + 1) % TEX) * TEX + x] - h[((y - 1 + TEX) % TEX) * TEX + x];
+      let nx = -hx * S, ny = hy * S, nz = 1; const l = Math.hypot(nx, ny, nz); nx /= l; ny /= l; nz /= l;
+      nd.data[i * 4] = (nx * 0.5 + 0.5) * 255; nd.data[i * 4 + 1] = (ny * 0.5 + 0.5) * 255; nd.data[i * 4 + 2] = (nz * 0.5 + 0.5) * 255; nd.data[i * 4 + 3] = 255;
+      const speck = rnd(); const base = 0.86 + (h[i] - 0.5) * 0.35;
+      const a = Math.max(0, Math.min(1, speck < 0.025 ? base * 0.55 : speck > 0.985 ? base * 1.18 : base));
+      ad.data[i * 4] = a * tone[i * 4]; ad.data[i * 4 + 1] = a * tone[i * 4 + 1]; ad.data[i * 4 + 2] = a * tone[i * 4 + 2]; ad.data[i * 4 + 3] = 255;
+      const ro = 0.82 + (0.5 - h[i]) * 0.25 + (rnd() - 0.5) * 0.06;
+      rd.data[i * 4] = rd.data[i * 4 + 1] = rd.data[i * 4 + 2] = Math.max(0, Math.min(1, ro)) * 255; rd.data[i * 4 + 3] = 255;
+    }
+    ng.putImageData(nd, 0, 0); ag.putImageData(ad, 0, 0); rg.putImageData(rd, 0, 0);
+    const mk = (cv, srgb) => { const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; return t; };
+    return { normal: mk(nc), albedo: mk(ac, true), rough: mk(rc) };
+  }
+  function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+  const surf = makeSurface();
+  const brickMat = new THREE.MeshPhysicalMaterial({
+    color: 0xffffff, vertexColors: true, map: surf.albedo, normalMap: surf.normal, normalScale: new THREE.Vector2(1.25, 1.25),
+    roughnessMap: surf.rough, roughness: 1, metalness: 0, sheen: 0.35, sheenRoughness: 0.9, sheenColor: new THREE.Color('#e8b9a0'),
+  });
+  function makeGrain() {
+    const N = 256, c = document.createElement('canvas'); c.width = c.height = N;
+    const g = c.getContext('2d'), d = g.createImageData(N, N), rnd = mulberry(91), h = new Float32Array(N * N);
+    for (let i = 0; i < h.length; i++) h[i] = rnd() * 0.7 + (rnd() < 0.06 ? 0.6 : 0);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const i = y * N + x, hx = h[y * N + (x + 1) % N] - h[y * N + (x - 1 + N) % N], hy = h[((y + 1) % N) * N + x] - h[((y - 1 + N) % N) * N + x];
+      let nx = -hx * 1.6, ny = hy * 1.6, nz = 1; const l = Math.hypot(nx, ny, nz);
+      d.data[i * 4] = (nx / l * 0.5 + 0.5) * 255; d.data[i * 4 + 1] = (ny / l * 0.5 + 0.5) * 255; d.data[i * 4 + 2] = (nz / l * 0.5 + 0.5) * 255; d.data[i * 4 + 3] = 255;
+    }
+    g.putImageData(d, 0, 0);
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; return t;
+  }
+  const mortarTex = makeGrain(); mortarTex.repeat.set(14, 10);
+  const mortarMat = new THREE.MeshStandardMaterial({ color: find('mortar', state.mortar).color, roughness: 1, metalness: 0, normalMap: mortarTex, normalScale: new THREE.Vector2(0.6, 0.6) });
+
+  /* contact shadow where the panel meets the floor */
+  function contactTexture() {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 128; const g = c.getContext('2d');
+    g.filter = 'blur(14px)'; g.fillStyle = 'rgba(0,0,0,1)'; g.fillRect(40, 44, 176, 40);
+    const t = new THREE.CanvasTexture(c); return t;
+  }
+  const contact = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: contactTexture(), color: 0x2a0705, transparent: true, opacity: 0.55, depthWrite: false }));
+  contact.rotation.x = -Math.PI / 2; contact.position.y = 0.0015; contact.renderOrder = 1;
+
+  const panel = new THREE.Group(); scene.add(panel);
+  let bricks = [], mortar = null, layStart = 0, layDur = 0, courseStart = [];
+  const colorFor = (rnd, cls) => {
+    const sets = { front: ['#c4704f', '#cc7d5c', '#b86545', '#c87552'], heart: ['#9f3e2e', '#953729', '#a84634', '#9a3b2c'], fire: ['#5c2a27', '#4e2321', '#683028', '#562624'] };
+    const c = new THREE.Color(sets[cls][Math.floor(rnd() * 4)]);
+    const hsl = {}; c.getHSL(hsl); c.setHSL(hsl.h + (rnd() - 0.5) * 0.012, hsl.s * (0.92 + rnd() * 0.16), hsl.l * (0.94 + rnd() * 0.12));
+    return c;
+  };
+  const geoCache = new Map();
+
+  function build(animate) {
+    for (const b of bricks) { b.mesh.geometry.dispose(); panel.remove(b.mesh); }
+    if (mortar) { mortar.geometry.dispose(); panel.remove(mortar); }
+    panel.remove(contact);
+    bricks = [];
+    const lay = layout(state.bond);
+    const m = 0.001, W = lay.W * m, T = lay.thick * m, top = lay.Ht * m;
+    const mix = find('blend', state.blend).mix;
+    const rnd = mulberry(state.bond.length * 131 + state.blend.length * 17 + 3);
+    const pickCls = () => { const r = rnd(); return r < mix[0] ? 'front' : r < mix[0] + mix[1] ? 'heart' : 'fire'; };
+
+    const mg = new THREE.BoxGeometry(W - 0.006, top, T - 0.018); mg.translate(0, top / 2, -T / 2);
+    mortar = new THREE.Mesh(mg, mortarMat); mortar.receiveShadow = true; mortar.castShadow = true;
+    panel.add(mortar);
+    contact.scale.set(W * 1.45, T * 4.2 + 0.3, 1); contact.position.z = -T / 2; panel.add(contact);
+
+    const addBrick = (len, depth, cx, cy, cz, cls, course, order) => {
+      const geo = new RoundedBoxGeometry(len, H * m, depth, 2, 0.0045);
+      const pos = geo.attributes.position, nor = geo.attributes.normal, uv = geo.attributes.uv;
+      const ou = rnd() * 4, ov = rnd() * 4, SC = 1 / 0.42;
+      const col = colorFor(rnd, cls), flash = (rnd() - 0.5) * (cls === 'fire' ? 0.5 : 0.22), cols = new Float32Array(pos.count * 3);
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), ax = Math.abs(nor.getX(i)), ay = Math.abs(nor.getY(i)), az = Math.abs(nor.getZ(i));
+        if (az >= ax && az >= ay) uv.setXY(i, x * SC + ou, y * SC + ov); else if (ay >= ax) uv.setXY(i, x * SC + ou, z * SC + ov); else uv.setXY(i, z * SC + ou, y * SC + ov);
+        const k = 1 + flash * (x / len);
+        cols[i * 3] = col.r * k; cols[i * 3 + 1] = col.g * k; cols[i * 3 + 2] = col.b * k;
+      }
+      geo.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+      const mesh = new THREE.Mesh(geo, brickMat);
+      mesh.castShadow = true; mesh.receiveShadow = true;
+      mesh.position.set(cx, cy, cz + (rnd() - 0.5) * 0.0024);
+      mesh.rotation.set((rnd() - 0.5) * 0.008, (rnd() - 0.5) * 0.01, (rnd() - 0.5) * 0.006);
+      panel.add(mesh);
+      bricks.push({ mesh, y: mesh.position.y, course, order });
+    };
+
+    lay.rows.forEach((units, c) => {
+      const cy = (J + c * (H + J) + H / 2) * m - J * m;
+      units.forEach((u, k) => {
+        const len = (u.x1 - u.x0) * m, cx = ((u.x0 + u.x1) / 2) * m - W / 2;
+        const cls = pickCls();
+        if (u.t === 'H') addBrick(len, L * m, cx, cy + J * m, -L * m / 2, cls, c, k);
+        else {
+          addBrick(len, D * m, cx, cy + J * m, -D * m / 2, cls, c, k);
+          if (lay.thick === L) addBrick(len, D * m, cx, cy + J * m, -(D + J + D / 2) * m, pickCls(), c, k);
+        }
+      });
+    });
+    panel.position.set(W * 0.04, 0, T / 2);
+    courseStart = lay.rows.map((_, c) => c * (reduce || !animate ? 0 : 92));
+    layDur = reduce || !animate ? 0 : 300;
+    renderer.compile(scene, camera);
+    layStart = null;
+    needs = true;
+  }
+
+  /* drag to turn the panel in the light */
+  let yaw = 0.42, yawTarget = 0.42, dragX = null;
+  stage.addEventListener('pointerdown', e => { dragX = e.clientX; stage.classList.add('dragging'); stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener('pointermove', e => { if (dragX === null) return; yawTarget = Math.max(-0.7, Math.min(0.75, yawTarget + (e.clientX - dragX) * 0.006)); dragX = e.clientX; needs = true; });
+  const endDrag = () => { dragX = null; stage.classList.remove('dragging'); };
+  stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', endDrag);
+  stage.tabIndex = 0;
+  stage.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { yawTarget = Math.max(-0.7, yawTarget - 0.12); needs = true; }
+    if (e.key === 'ArrowRight') { yawTarget = Math.min(0.75, yawTarget + 0.12); needs = true; }
+  });
+
+  /* framing */
+  let mobile = false;
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false);
+    mobile = w < 761;
+    camera.aspect = w / h;
+    const az = -0.42, el = mobile ? 0.17 : 0.2;
+    const r = mobile ? 1.62 / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect) + 0.6 : 6.0;
+    camera.position.set(Math.sin(az) * r * Math.cos(el), 0.45 + Math.sin(el) * r, Math.cos(az) * r * Math.cos(el));
+    camera.lookAt(0, mobile ? 0.42 : 0.46, 0);
+    if (mobile) camera.clearViewOffset();
+    else camera.setViewOffset(w, h, -w * 0.205, -h * 0.125, w, h);
+    camera.updateProjectionMatrix();
+    needs = true;
+  }
+
+  let needs = true, visible = true;
+  new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(stage);
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  function tick(now) {
+    requestAnimationFrame(tick);
+    if (!visible) return;
+    let animating = false;
+    if (layStart === null) layStart = now;
+    const t = now - layStart;
+    let mortarTop = 0;
+    for (const b of bricks) {
+      const s = courseStart[b.course] + b.order * 22;
+      const p = layDur ? Math.min(1, Math.max(0, (t - s) / layDur)) : 1;
+      b.mesh.visible = layDur ? t >= s : true;
+      b.mesh.position.y = b.y + (1 - ease(p)) * 0.11;
+      if (p < 1) animating = true;
+      if (b.mesh.visible) mortarTop = Math.max(mortarTop, (p >= 1 ? (b.course + 1) * (H + J) : b.course * (H + J) + J) * 0.001);
+    }
+    if (mortar) mortar.scale.y = Math.max(0.0001, Math.min(1, mortarTop / (COURSES * (H + J) * 0.001)));
+    const dy = yawTarget - yaw;
+    if (Math.abs(dy) > 0.0005) { yaw += dy * (reduce ? 1 : 0.12); animating = true; }
+    panel.rotation.y = yaw;
+    if (animating || needs) { renderer.render(scene, camera); needs = animating; }
+  }
+
+  onChange = key => {
+    if (key === 'mortar') { mortarMat.color.set(find('mortar', state.mortar).color); needs = true; return; }
+    build(true);
+  };
+
+  window.addEventListener('resize', resize);
+  new ResizeObserver(resize).observe(stage);
+  resize();
+  build(true);
+  requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

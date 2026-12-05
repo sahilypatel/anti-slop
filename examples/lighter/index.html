@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pell No. 4 — a sterling silver lighter, Sheffield</title>
+<meta name="description" content="The Pell No. 4: a soft-flame flint lighter folded from sterling silver in Sheffield. Open it and it lights; shut it and the lid rings an A.">
+<meta property="og:title" content="Pell No. 4 — the lid closes on an A">
+<meta property="og:description" content="A soft-flame flint lighter in sterling silver, made to order in Sheffield.">
+<meta property="og:image" content="hero.jpg">
+<meta name="theme-color" content="#14110e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314110e'/%3E%3Cpath d='M16 6c2.6 3.4 4 6.2 4 8.6a4 4 0 0 1-8 0C12 12.2 13.4 9.4 16 6z' fill='%23eea64a'/%3E%3Crect x='11' y='20' width='10' height='7' fill='%23dfe2e6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="hero.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Colour, named after the room the No. 4 is used in */
+  --lampblack: oklch(0.15 0.008 60);
+  --soot:      oklch(0.19 0.009 60);
+  --sterling:  oklch(0.92 0.006 240);
+  --tarnish:   oklch(0.72 0.014 75);
+  --scratch:   oklch(0.30 0.010 60);
+  --flame:     oklch(0.80 0.14 72);
+  --flame-hot: oklch(0.86 0.12 80);
+
+  /* Type: Caslon and a Victorian grotesque, both cast in Sheffield by Stephenson Blake */
+  --caslon-display: "Libre Caslon Display", "Big Caslon", Georgia, serif;
+  --caslon-text: "Libre Caslon Text", Georgia, serif;
+  --grotesque: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+
+  --step--1: 0.875rem;
+  --step-0: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+  --step-1: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --step-2: clamp(1.75rem, 1.4rem + 1.3vw, 2.5rem);
+  --step-3: clamp(2.25rem, 1.6rem + 2.6vw, 4rem);
+  --step-hero: clamp(2.75rem, 1.4rem + 5vw, 6.25rem);
+
+  --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px;
+  --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 144px;
+  --section: clamp(88px, 7vw + 48px, 168px);
+  --gutter: 24px;
+  --margin: clamp(20px, 4.5vw, 64px);
+  --max: 1320px;
+
+  --radius: 0;
+  --hair: 1px solid var(--scratch);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 160ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--lampblack); color: var(--sterling); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; scroll-behavior: smooth; }
+body { margin: 0; font: 400 var(--step-0)/1.6 var(--caslon-text); font-kerning: normal; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { font-family: var(--caslon-display); font-weight: 400; margin: 0; text-wrap: balance; }
+p { margin: 0; max-width: 60ch; text-wrap: pretty; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+::selection { background: var(--flame); color: var(--lampblack); }
+:focus-visible { outline: 2px solid var(--flame); outline-offset: 4px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.wrap { max-width: calc(var(--max) + 2 * var(--margin)); margin: 0 auto; padding: 0 var(--margin); }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+.ui { font-family: var(--grotesque); font-size: var(--step--1); line-height: 1.45; letter-spacing: 0.005em; font-variation-settings: "opsz" 14; }
+.muted { color: var(--tarnish); }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+
+/* Actions */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6em;
+  min-height: 52px; padding: 0 26px; border: 0; border-radius: var(--radius);
+  background: var(--flame); color: var(--lampblack);
+  font: 500 1rem/1 var(--grotesque); font-variation-settings: "opsz" 16; letter-spacing: 0.005em;
+  text-decoration: none; cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease-out);
+}
+.btn:hover { background: var(--flame-hot); }
+.btn:active { background: var(--flame); transform: translateY(1px); }
+.btn:disabled { background: var(--scratch); color: var(--tarnish); cursor: not-allowed; }
+
+.listen {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0;
+  background: none; border: 0; color: var(--sterling); cursor: pointer;
+  font: 400 1rem/1 var(--grotesque); font-variation-settings: "opsz" 16;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em;
+  text-decoration-color: var(--tarnish);
+  transition: text-decoration-color var(--t-fast) var(--ease-out);
+}
+.listen:hover { text-decoration-color: var(--sterling); }
+.listen svg { width: 18px; height: 18px; flex: none; }
+.listen .ring { opacity: 0; transition: opacity 200ms var(--ease-out); }
+.listen.is-ringing .ring { opacity: 1; }
+.listen.is-ringing { text-decoration-color: var(--flame); }
+
+/* Nav */
+.nav { position: absolute; inset: 0 0 auto 0; z-index: 5; }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 88px; }
+.mark { font-family: var(--caslon-display); font-size: 2.125rem; line-height: 1; letter-spacing: -0.01em; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; padding-bottom: 4px; }
+.nav ul { display: flex; gap: 36px; list-style: none; margin: 0; padding: 0; align-items: center; }
+.nav a:not(.mark) { text-decoration: none; padding: 13px 0; display: inline-block; border-bottom: 1px solid transparent; transition: border-color var(--t-fast) var(--ease-out); }
+.nav a:not(.mark):hover { border-color: var(--tarnish); }
+.nav .order-link { border-color: var(--tarnish) !important; }
+
+/* Hero */
+.hero { position: relative; min-height: max(640px, 100svh); display: flex; align-items: flex-end; overflow: hidden; background: var(--lampblack); padding: 0; }
+.hero picture, .hero .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero picture { -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent); mask-image: linear-gradient(to bottom, #000 82%, transparent); }
+.hero .hero-img { object-fit: cover; object-position: 70% 50%; }
+.hero .copy { position: relative; z-index: 2; width: 100%; padding-bottom: clamp(56px, 9vh, 112px); }
+.hero h1 { font-size: var(--step-hero); line-height: 0.98; letter-spacing: -0.012em; max-width: 9ch; margin-left: -0.04em; }
+.hero p { margin-top: var(--s-5); max-width: 36ch; color: var(--sterling); font-size: var(--step-1); line-height: 1.5; }
+.hero .actions { margin-top: var(--s-6); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+.hero p.terms { margin-top: var(--s-4); font-size: var(--step--1); color: var(--tarnish); }
+
+/* The strike: the room is dark until the lid opens */
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero-img { animation: strike 1500ms linear both; }
+  .js .hero .copy > * { animation: rise 700ms var(--ease-out) both; }
+  .js .hero h1 { animation-delay: 900ms; }
+  .js .hero p { animation-delay: 990ms; }
+  .js .hero .actions { animation-delay: 1080ms; }
+  .js .hero .terms { animation-delay: 1140ms; }
+  .js .nav { animation: rise 700ms 1100ms var(--ease-out) both; }
+}
+@keyframes strike {
+  0%, 22% { filter: brightness(0.02); }
+  25% { filter: brightness(0.7); }
+  29% { filter: brightness(0.18); }
+  37% { filter: brightness(0.9); }
+  44% { filter: brightness(0.66); }
+  100% { filter: brightness(1); }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* Section rhythm */
+section { padding: var(--section) 0; }
+.h2 { font-size: var(--step-3); line-height: 1.04; letter-spacing: -0.01em; }
+.lede { margin-top: var(--s-5); }
+.lede + .lede { margin-top: var(--s-4); }
+
+/* 2. The note */
+.note .grid { align-items: end; }
+.note figure { grid-column: 1 / span 5; margin: 0; }
+.note figure img { aspect-ratio: 3 / 4; width: 100%; object-fit: cover; }
+.note .text { grid-column: 7 / span 5; padding-bottom: var(--s-4); }
+.note .players { margin-top: var(--s-7); display: flex; gap: 12px 36px; flex-wrap: wrap; border-top: var(--hair); padding-top: var(--s-5); }
+.note .fine { margin-top: var(--s-4); }
+
+/* 3. The flame */
+.flame { position: relative; padding: 0; }
+.flame img { width: 100%; height: min(56.25vw, 92svh); object-fit: cover; object-position: 75% 50%; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 84%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 84%, transparent); }
+.flame .over { position: absolute; inset: 0; display: flex; align-items: center; }
+.flame .over .wrap { width: 100%; }
+.flame .over .text { max-width: 30rem; }
+
+/* 4. The marks */
+.marks .intro { grid-column: 1 / span 6; }
+.strip { margin-top: var(--s-9); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); margin-right: calc(-1 * var(--margin)); padding-right: 0; }
+.punch svg { height: clamp(100px, 13vw, 190px); width: auto; max-width: 100%; display: block; overflow: visible; }
+.punch svg > path { fill: none; stroke: var(--tarnish); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.punch svg text { font-family: var(--caslon-display); fill: var(--sterling); }
+.punch .rose { fill: none; stroke: var(--sterling); stroke-width: 2.4; }
+.punch .rose circle { fill: var(--sterling); stroke: none; }
+.punch figcaption { margin-top: var(--s-5); padding-right: var(--s-6); }
+.punch figcaption strong { display: block; font-weight: 500; color: var(--sterling); margin-bottom: 4px; }
+.punch { margin: 0; }
+
+/* 5. Finishes */
+.finishes header { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
+.finishes header .h2 { grid-column: 1 / span 7; }
+.finishes header p { grid-column: 9 / span 4; }
+.finishes figure { margin: var(--s-8) 0 0; }
+.finishes figure img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.list { margin-top: var(--s-6); border-top: var(--hair); }
+.row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding: var(--s-5) 0; border-bottom: var(--hair); align-items: baseline; }
+.row h3 { grid-column: 1 / span 3; font-size: var(--step-2); line-height: 1.1; }
+.row .pos { grid-column: 4 / span 2; }
+.row p { grid-column: 6 / span 5; }
+.row .price { grid-column: 11 / span 2; text-align: right; font-family: var(--grotesque); font-size: var(--step-1); font-variation-settings: "opsz" 24; }
+
+/* 6. Workshop */
+.workshop { padding-bottom: 0; }
+.workshop .bleed { margin-left: calc(25% + var(--margin) / 2); }
+.workshop .bleed img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.workshop .bleed figcaption { margin-top: var(--s-3); padding-right: var(--margin); text-align: right; }
+.workshop .card { margin-top: var(--s-5); width: min(100%, 540px); }
+.workshop .bleed figure { margin: 0; }
+
+/* 7. Particulars */
+.particulars .head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-5); flex-wrap: wrap; border-bottom: var(--hair); padding-bottom: var(--s-5); }
+.particulars .head h2 { font-size: var(--step-2); line-height: 1.1; }
+.specs { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); }
+.specs div { padding: var(--s-5) var(--s-5) var(--s-5) 0; border-bottom: var(--hair); }
+.specs dt { color: var(--tarnish); margin-bottom: 6px; }
+.specs dd { margin: 0; font-family: var(--caslon-text); font-size: 1.0625rem; line-height: 1.5; max-width: 34ch; }
+
+/* 8. Order */
+.order { background: var(--soot); }
+.order .grid { row-gap: var(--s-8); }
+.order .text { grid-column: 1 / span 5; }
+.order form { grid-column: 7 / span 6; }
+fieldset { border: 0; margin: 0; padding: 0; }
+legend { padding: 0; margin-bottom: var(--s-3); }
+.choice { display: grid; grid-template-columns: 22px 1fr auto; gap: 16px; align-items: center; min-height: 64px; padding: 0 4px 0 0; border-bottom: var(--hair); cursor: pointer; }
+.choice:first-of-type { border-top: var(--hair); }
+.choice input { appearance: none; width: 18px; height: 18px; margin: 0; border: 1px solid var(--tarnish); border-radius: 50%; display: grid; place-items: center; cursor: pointer; }
+.choice input::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--flame); transform: scale(0); transition: transform var(--t-fast) var(--ease-out); }
+.choice input:checked { border-color: var(--flame); }
+.choice input:checked::after { transform: scale(1); }
+.choice .name { font-family: var(--caslon-display); font-size: 1.625rem; line-height: 1.1; }
+.choice .price { font-family: var(--grotesque); }
+.choice:hover .name { color: #fff; }
+.initials { margin-top: var(--s-6); display: grid; gap: var(--s-2); }
+.initials input { width: 8.5ch; min-height: 52px; padding: 0 14px; background: transparent; border: 1px solid var(--scratch); border-radius: 0; color: var(--sterling); font: 400 1.5rem/1 var(--caslon-display); letter-spacing: 0.18em; text-transform: uppercase; }
+.initials input:hover { border-color: var(--tarnish); }
+.initials input:focus-visible { outline-offset: 2px; border-color: var(--flame); }
+.submit { margin-top: var(--s-6); display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; }
+.order .status { min-height: 1.5em; margin-top: var(--s-4); }
+
+/* Footer */
+footer { padding: var(--s-8) 0 var(--s-7); border-top: var(--hair); }
+footer .grid { row-gap: var(--s-6); }
+footer .mark { grid-column: 1 / span 3; font-size: 2.75rem; }
+footer address { grid-column: 4 / span 3; font-style: normal; }
+footer nav { grid-column: 7 / span 2; }
+footer nav ul { list-style: none; margin: -12px 0 0; padding: 0; display: grid; }
+footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
+footer .concept { grid-column: 9 / span 4; }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1080px) {
+  .note figure { grid-column: 1 / span 6; }
+  .note .text { grid-column: 7 / span 6; }
+  .row h3 { grid-column: 1 / span 4; }
+  .row .pos { display: none; }
+  .row p { grid-column: 5 / span 6; }
+  .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 760px) {
+  :root { --gutter: 16px; }
+  .nav .wrap { height: 68px; }
+  .nav .links { display: none; }
+  .mark { font-size: 1.875rem; }
+
+  .hero { display: block; min-height: 0; background: var(--lampblack); }
+  .hero picture { position: relative; display: block; height: auto; }
+  .hero .hero-img { position: relative; height: auto; aspect-ratio: 5 / 6; object-position: 73% 30%; }
+  .hero picture { -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
+  .hero .copy { margin-top: -72px; padding-bottom: var(--s-8); }
+  .hero h1 { max-width: none; }
+  .hero p { font-size: 1.0625rem; margin-top: var(--s-4); }
+  .hero .actions { margin-top: var(--s-5); gap: 4px 24px; }
+  .hero .actions .btn { flex: 1 1 100%; }
+
+  .note .grid { row-gap: var(--s-7); }
+  .note figure { grid-column: 1 / -1; margin-right: calc(-1 * var(--margin)); }
+  .note .text { grid-column: 1 / -1; }
+
+  .flame { display: flex; flex-direction: column; }
+  .flame img { height: auto; aspect-ratio: 4 / 5; object-position: 82% 50%; }
+  .flame .over { position: relative; inset: auto; display: block; padding-top: var(--s-6); }
+
+  .marks .intro { grid-column: 1 / -1; }
+  .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-7); margin-right: 0; margin-top: var(--s-8); }
+  .punch figcaption { padding-right: 0; }
+
+  .finishes header { display: block; }
+  .finishes header p { margin-top: var(--s-4); }
+  .finishes figure { margin-left: calc(-1 * var(--margin)); margin-right: calc(-1 * var(--margin)); }
+  .finishes figure img { aspect-ratio: 4 / 3; }
+  .row { grid-template-columns: 1fr auto; row-gap: 6px; }
+  .row h3 { grid-column: 1; }
+  .row .price { grid-column: 2; grid-row: 1; }
+  .row p { grid-column: 1 / -1; }
+
+  .workshop .bleed { margin-left: 0; }
+  .workshop .bleed figcaption { padding: 0 var(--margin); text-align: left; }
+  .workshop .card { margin-top: var(--s-5); padding: var(--s-5) 0 0; }
+
+  .specs { grid-template-columns: 1fr; }
+
+  .order .text, .order form { grid-column: 1 / -1; }
+  .submit .btn { flex: 1 1 100%; }
+
+  footer .mark, footer address, footer nav, footer .concept { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Pell, home">pell</a>
+    <ul class="ui">
+      <li class="links"><a href="#note">The No. 4</a></li>
+      <li class="links"><a href="#finishes">Finishes</a></li>
+      <li class="links"><a href="#workshop">Workshop</a></li>
+      <li class="links"><a href="#particulars">Particulars</a></li>
+      <li><a class="order-link" href="#order">Order</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <picture>
+      <img class="hero-img" src="hero.jpg" width="1280" height="720" alt="The Pell No. 4, a slim sterling silver lighter, standing open on a walnut table in a dark room, its own small flame the only light." fetchpriority="high">
+    </picture>
+    <div class="copy">
+      <div class="wrap">
+        <h1 id="hero-title">The lid closes <br>on&nbsp;an&nbsp;A.</h1>
+        <p>Open it and the No.&nbsp;4 lights itself. Shut it and the sterling lid rings, tuned by hand in our Sheffield workshop.</p>
+        <div class="actions">
+          <a class="btn" href="#order">Order the No.&nbsp;4</a>
+          <button class="listen" type="button" data-sound="lid">
+            <svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 7h3l4-3v10l-4-3H2z"/><path class="ring" d="M12 6.5a3.5 3.5 0 0 1 0 5M14.2 4.4a6.5 6.5 0 0 1 0 9.2"/></svg>
+            Hear the lid close
+          </button>
+        </div>
+        <p class="terms ui muted">From <span class="num">£1,460</span>. Made to order in Sheffield in seven weeks.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="note" id="note" aria-labelledby="note-title">
+    <div class="wrap grid">
+      <figure>
+        <img src="note.jpg" width="768" height="1024" loading="lazy" alt="A thumb pressing the No. 4's lid shut; a thread of smoke rises from the brass burner.">
+      </figure>
+      <div class="text">
+        <h2 class="h2" id="note-title">Every lid is filed to&nbsp;pitch.</h2>
+        <p class="lede">A lighter lid makes a sound whether anyone plans it or not. We decided ours should make a note.</p>
+        <p class="lede">Once the hinge is pinned, Anna Pell shuts each lid beside a 440&nbsp;Hz tuning fork and files the inner lip until the two agree. It takes about forty minutes. Most people never notice. You will, every time you put it away.</p>
+        <div class="players">
+          <button class="listen" type="button" data-sound="lid">
+            <svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 7h3l4-3v10l-4-3H2z"/><path class="ring" d="M12 6.5a3.5 3.5 0 0 1 0 5M14.2 4.4a6.5 6.5 0 0 1 0 9.2"/></svg>
+            Play the lid
+          </button>
+          <button class="listen" type="button" data-sound="fork">
+            <svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 7h3l4-3v10l-4-3H2z"/><path class="ring" d="M12 6.5a3.5 3.5 0 0 1 0 5M14.2 4.4a6.5 6.5 0 0 1 0 9.2"/></svg>
+            Play the fork
+          </button>
+        </div>
+        <p class="fine ui muted">Both are synthesised in your browser at A4, 440&nbsp;Hz. The real lid is brighter and shorter.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="flame" aria-labelledby="flame-title">
+    <img src="flame.jpg" width="1280" height="720" loading="lazy" alt="Close-up of the No. 4's flame: a small blue base and a soft yellow body rising from the brass burner.">
+    <div class="over">
+      <div class="wrap">
+        <div class="text">
+          <h2 class="h2" id="flame-title">A soft flame, not a&nbsp;torch.</h2>
+          <p class="lede">Jet lighters roar. The No.&nbsp;4 burns quiet and yellow, like a match that doesn’t run out. Set its height once, with a coin in the screw under the base: 8&nbsp;mm for a cigarette, up to 30&nbsp;mm for a pipe or a candle wick.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="marks" aria-labelledby="marks-title">
+    <div class="wrap">
+      <div class="grid">
+        <div class="intro">
+          <h2 class="h2" id="marks-title">Four marks under the&nbsp;base.</h2>
+          <p class="lede">They aren’t ours to give. In the UK, silver can only be sold as sterling once an independent assay office has tested it and struck it. Ours goes across the city to Sheffield’s, which has used the rose since 1975.</p>
+        </div>
+      </div>
+      <div class="strip" role="list">
+        <figure class="punch" role="listitem">
+          <svg viewBox="0 0 196 160" aria-hidden="true">
+            <path d="M12 2h172l10 10v136l-10 10H12L2 148V12z"/>
+            <text x="98" y="114" text-anchor="middle" font-size="98" letter-spacing="1">AP</text>
+          </svg>
+          <figcaption class="ui muted"><strong>Sponsor’s mark</strong>Anna Pell’s initials, registered to the workshop. It says who made it.</figcaption>
+        </figure>
+        <figure class="punch" role="listitem">
+          <svg viewBox="0 0 236 160" aria-hidden="true">
+            <path d="M40 2h156c22 0 38 34 38 78s-16 78-38 78H40C18 158 2 124 2 80S18 2 40 2z"/>
+            <text x="118" y="114" text-anchor="middle" font-size="96">925</text>
+          </svg>
+          <figcaption class="ui muted"><strong>Fineness</strong>925 parts in a thousand are pure silver. That is what sterling means.</figcaption>
+        </figure>
+        <figure class="punch" role="listitem">
+          <svg viewBox="0 0 136 160" aria-hidden="true">
+            <path d="M2 2h132v78c0 44-32 66-66 78C34 146 2 124 2 80z"/>
+            <g transform="translate(68 72)" class="rose">
+              <path id="petal" d="M0 -9C-15 -15 -19 -34 0 -45C19 -34 15 -15 0 -9z"/>
+              <use href="#petal" transform="rotate(72)"/>
+              <use href="#petal" transform="rotate(144)"/>
+              <use href="#petal" transform="rotate(216)"/>
+              <use href="#petal" transform="rotate(288)"/>
+              <circle r="7"/>
+            </g>
+          </svg>
+          <figcaption class="ui muted"><strong>Assay office</strong>The rose of the Sheffield Assay Office, where it was tested.</figcaption>
+        </figure>
+        <figure class="punch" role="listitem">
+          <svg viewBox="0 0 116 160" aria-hidden="true">
+            <path d="M2 2h112v90c0 34-24 56-56 66C26 148 2 126 2 92z"/>
+            <text x="58" y="112" text-anchor="middle" font-size="96">B</text>
+          </svg>
+          <figcaption class="ui muted"><strong>Date letter</strong>A letter for the year it was struck, so it can be dated long after we’re gone.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="finishes" id="finishes" aria-labelledby="finishes-title">
+    <div class="wrap">
+      <header>
+        <h2 class="h2" id="finishes-title">Polished, turned or&nbsp;hammered.</h2>
+        <p class="ui muted">The same No.&nbsp;4 in three surfaces. Each is finished by the person who folded it.</p>
+      </header>
+      <figure>
+        <img src="finishes.jpg" width="1280" height="720" loading="lazy" alt="Three No. 4 lighters on walnut: a plain polished one, one engine-turned in a fine barleycorn lattice, and one covered in small hammer facets.">
+      </figure>
+      <div class="list">
+        <div class="row">
+          <h3>Plain</h3>
+          <span class="pos ui muted">Left</span>
+          <p>Polished with rouge. Shows fingerprints at first, then settles into a soft grey patina within the year.</p>
+          <span class="price num">£1,460</span>
+        </div>
+        <div class="row">
+          <h3>Barleycorn</h3>
+          <span class="pos ui muted">Middle</span>
+          <p>Engine-turned on a rose-engine lathe into a lattice of tiny cut facets. Hides scratches best.</p>
+          <span class="price num">£1,780</span>
+        </div>
+        <div class="row">
+          <h3>Planished</h3>
+          <span class="pos ui muted">Right</span>
+          <p>Struck all over with a planishing hammer, one blow at a time. No two are the same.</p>
+          <span class="price num">£1,640</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="workshop" id="workshop" aria-labelledby="workshop-title">
+    <div class="bleed">
+      <figure>
+        <img src="bench.jpg" width="1280" height="720" loading="lazy" alt="Illustrative image: a silversmith's hands filing a silver lid at a worn wooden bench, lit by a single candle.">
+        <figcaption class="ui muted">Filing a lid blank at the bench. Illustrative image, not a member of the workshop.</figcaption>
+      </figure>
+    </div>
+    <div class="wrap">
+      <div class="card">
+        <h2 class="h2" id="workshop-title">Four people on Arundel&nbsp;Street.</h2>
+        <p class="lede">Pell makes one lighter, in one room above a cutler’s. Sterling arrives from the refiner as 1.2&nbsp;mm sheet. About seven weeks later it leaves as a No.&nbsp;4, after cutting, folding, soldering, the fork and the assay office. We make around 310 a year.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="particulars" id="particulars" aria-labelledby="particulars-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="particulars-title">Particulars</h2>
+        <p class="ui muted">Concept data for a fictional brand.</p>
+      </div>
+      <dl class="specs ui">
+        <div><dt>Case</dt><dd>Sterling silver, 925, folded from 1.2&nbsp;mm sheet</dd></div>
+        <div><dt>Size and weight</dt><dd class="num">60 × 35 × 12&nbsp;mm, 98&nbsp;g</dd></div>
+        <div><dt>Ignition</dt><dd>Flint and steel wheel, struck as the lid opens</dd></div>
+        <div><dt>Fuel</dt><dd>Butane, filled through the base. About 300 lights a fill.</dd></div>
+        <div><dt>Flame</dt><dd>Soft, adjustable from 8 to 30&nbsp;mm</dd></div>
+        <div><dt>Flints</dt><dd>About 1,000 lights each. Six spares in the box.</dd></div>
+        <div><dt>Engraving</dt><dd>Up to three initials inside the lid, at no charge</dd></div>
+        <div><dt>Care</dt><dd>A dry cloth. Never a silver dip; it dulls the hallmark.</dd></div>
+        <div><dt>Service</dt><dd>Post it back for life. We re-flint, re-tune and re-polish.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="order" id="order" aria-labelledby="order-title">
+    <div class="wrap grid">
+      <div class="text">
+        <h2 class="h2" id="order-title">Order the No.&nbsp;4</h2>
+        <p class="lede">Choose a surface and up to three initials for inside the lid. We send one photograph from the bench before it goes to assay, and it reaches you about seven weeks after you order.</p>
+      </div>
+      <form id="order-form" novalidate>
+        <fieldset>
+          <legend class="ui muted">Surface</legend>
+          <label class="choice"><input type="radio" name="finish" value="Plain" data-price="1460" checked><span class="name">Plain</span><span class="price num">£1,460</span></label>
+          <label class="choice"><input type="radio" name="finish" value="Barleycorn" data-price="1780"><span class="name">Barleycorn</span><span class="price num">£1,780</span></label>
+          <label class="choice"><input type="radio" name="finish" value="Planished" data-price="1640"><span class="name">Planished</span><span class="price num">£1,640</span></label>
+        </fieldset>
+        <div class="initials">
+          <label class="ui muted" for="initials">Initials inside the lid (optional)</label>
+          <input id="initials" name="initials" maxlength="3" autocomplete="off" spellcheck="false" placeholder="—">
+        </div>
+        <div class="submit">
+          <button class="btn" type="submit">Order the No.&nbsp;4, <span class="num" id="total">£1,460</span></button>
+          <p class="ui muted">Delivered insured, UK and EU.</p>
+        </div>
+        <p class="status ui" id="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap grid ui">
+    <a class="mark" href="#top" aria-label="Pell, back to top">pell</a>
+    <address class="muted">Pell Silversmiths Ltd<br>61 Arundel Street<br>Sheffield, England</address>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#particulars">Care and service</a></li>
+        <li><a href="#order">Delivery</a></li>
+        <li><a href="mailto:bench@pell.example">bench@pell.example</a></li>
+      </ul>
+    </nav>
+    <p class="concept muted">Pell is a fictional brand made for a design study. Product details, prices and the workshop are concept data. Photographs are generated illustrations.</p>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+
+let ctx;
+function audio() {
+  ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+  if (ctx.state === 'suspended') ctx.resume();
+  return ctx;
+}
+
+function lid() {
+  const a = audio(), t = a.currentTime + 0.01, out = a.createGain();
+  out.gain.value = 0.5;
+  out.connect(a.destination);
+
+  const n = a.createBuffer(1, a.sampleRate * 0.03, a.sampleRate), d = n.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 4);
+  const click = a.createBufferSource(), bp = a.createBiquadFilter(), cg = a.createGain();
+  click.buffer = n; bp.type = 'bandpass'; bp.frequency.value = 3200; bp.Q.value = 0.8; cg.gain.value = 0.9;
+  click.connect(bp).connect(cg).connect(out); click.start(t);
+
+  [[1, 0.42, 1.9], [2.76, 0.2, 0.8], [5.4, 0.1, 0.38], [8.93, 0.05, 0.18]].forEach(([ratio, gain, decay]) => {
+    const o = a.createOscillator(), g = a.createGain();
+    o.frequency.value = 440 * ratio;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(gain, t + 0.003);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + decay);
+    o.connect(g).connect(out); o.start(t); o.stop(t + decay + 0.05);
+  });
+  return 1900;
+}
+
+function fork() {
+  const a = audio(), t = a.currentTime + 0.01;
+  const o = a.createOscillator(), g = a.createGain();
+  o.frequency.value = 440;
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(0.32, t + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 3.2);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + 3.3);
+  return 3200;
+}
+
+document.querySelectorAll('[data-sound]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ms = btn.dataset.sound === 'fork' ? fork() : lid();
+    btn.classList.add('is-ringing');
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => btn.classList.remove('is-ringing'), ms);
+  });
+});
+
+const form = document.getElementById('order-form');
+const total = document.getElementById('total');
+const status = document.getElementById('status');
+const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
+form.addEventListener('change', () => {
+  total.textContent = gbp.format(form.querySelector('input[name=finish]:checked').dataset.price);
+});
+form.initials.addEventListener('input', e => { e.target.value = e.target.value.replace(/[^a-z&.]/gi, '').toUpperCase(); });
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = form.querySelector('input[name=finish]:checked').value;
+  const i = form.initials.value;
+  status.textContent = `This is a concept page, so nothing was ordered. You chose ${f}${i ? `, engraved ${i}` : ''}.`;
+});
+</script>
+</body>
+</html>

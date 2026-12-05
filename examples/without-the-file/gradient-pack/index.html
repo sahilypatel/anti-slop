@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halflight — eighty gradients, mixed slowly</title>
+<meta name="description" content="Halflight Vol. 02: 80 grainy, banding-free gradient backgrounds. 8K PNG, 16-bit TIFF, SVG, CSS and a Figma library.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2EFE9;
+  --paper-2:#E9E5DD;
+  --ink:#161513;
+  --ink-2:#55524C;
+  --ink-3:#8C887F;
+  --rule:rgba(22,21,19,.14);
+  --serif:"Instrument Serif", Georgia, serif;
+  --sans:"Geist", ui-sans-serif, system-ui, sans-serif;
+  --mono:"Geist Mono", ui-monospace, monospace;
+  --pad:clamp(20px, 3.4vw, 48px);
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.serif{font-family:var(--serif);font-weight:400}
+
+/* gradient surface + grain */
+.g{position:relative;overflow:hidden;isolation:isolate}
+.g::after{content:"";position:absolute;inset:0;background-image:var(--grain);background-size:220px;mix-blend-mode:overlay;opacity:.55;pointer-events:none;z-index:1}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-bottom-color:var(--rule)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand b{font:400 28px/1 var(--serif);letter-spacing:-.01em}
+.brand span{color:var(--ink-3)}
+.links{display:flex;gap:34px;font-size:15px;color:var(--ink-2)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:15px;font-weight:500;transition:transform .2s ease, background .2s}
+.btn:hover{transform:translateY(-1px);background:#000}
+.btn .dot{width:10px;height:10px;border-radius:50%;background:conic-gradient(from 200deg,#F2A07B,#8E3B5A,#2F3E6E,#7FA39A,#F2A07B)}
+.btn.lg{height:56px;padding:0 28px;font-size:16px}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule)}
+.btn.ghost:hover{background:var(--paper-2)}
+
+/* hero */
+.hero{padding:24px 0 0}
+.hero>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;min-height:min(650px, calc(100vh - 68px - 150px))}
+.eyebrow{display:flex;gap:18px;color:var(--ink-2);margin-bottom:28px}
+.eyebrow i{font-style:normal;color:var(--ink-3)}
+h1{font:400 clamp(60px,8.2vw,124px)/.92 var(--serif);letter-spacing:-.025em;margin-bottom:30px}
+h1 em{font-style:italic}
+.lede{max-width:500px;font-size:19px;color:var(--ink-2);margin-bottom:36px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.fine{margin-top:18px;font-size:14px;color:var(--ink-3)}
+
+/* fan deck */
+.deck-wrap{position:relative;height:650px;display:flex;justify-content:center}
+.deck{position:absolute;bottom:80px;left:56%;width:0;height:0}
+.chip{position:absolute;left:-150px;bottom:-30px;width:300px;height:460px;border-radius:10px;background:#FBFAF7;box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 40px -18px rgba(40,30,20,.35);transform-origin:50% calc(100% - 34px);transform:rotate(0deg);transition:transform 1.1s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding:10px;cursor:pointer}
+.chip .sw{flex:1;border-radius:6px}
+.chip .lb{height:104px;padding:16px 6px 0;display:grid;grid-template-columns:1fr auto;align-content:start;gap:6px 10px}
+.chip .lb .n{color:var(--ink-3);font-size:11px}
+.chip .lb .t{font:400 28px/1.05 var(--serif);grid-column:1/-1;letter-spacing:-.01em}
+.chip .hole{position:absolute;left:50%;bottom:24px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--paper);box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+.deck.open .chip{transform:rotate(var(--r))}
+.deck-wrap:hover .deck.open .chip{transform:rotate(calc(var(--r) * 1.22 + 3deg))}
+.chip:hover .sw{filter:saturate(1.08)}
+
+/* spec strip */
+.specs{margin-top:8px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.specs .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.spec{padding:26px 0 26px 24px;border-left:1px solid var(--rule)}
+.spec:first-child{border-left:0;padding-left:0}
+.spec b{display:block;font:400 40px/1 var(--serif);letter-spacing:-.01em;margin-bottom:8px}
+.spec span{font-size:14px;color:var(--ink-2)}
+
+/* section scaffolding */
+section{padding:140px 0;scroll-margin-top:40px}
+.sec-head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-bottom:64px;align-items:end}
+.sec-head .k{grid-column:1/4;color:var(--ink-3);align-self:start;padding-top:14px}
+.sec-head h2{grid-column:4/10;font:400 clamp(44px,5vw,76px)/.98 var(--serif);letter-spacing:-.02em}
+.sec-head h2 em{font-style:italic}
+.sec-head p{grid-column:10/13;font-size:15px;color:var(--ink-2)}
+
+/* index */
+.index{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.viewer{grid-column:1/6;position:sticky;top:96px;align-self:start}
+.viewer .plate{aspect-ratio:4/5;border-radius:10px;transition:background .6s}
+.viewer .meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px}
+.viewer .meta h3{font:400 40px/1 var(--serif);letter-spacing:-.01em}
+.viewer .stops{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
+.stop{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px 0 6px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--rule);font:500 12px var(--mono);color:var(--ink-2)}
+.stop i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.viewer .actions{display:flex;gap:10px;margin-top:20px}
+.grid-side{grid-column:6/13}
+.filters{display:flex;gap:6px;margin-bottom:24px;flex-wrap:wrap}
+.filters button{height:36px;padding:0 16px;border-radius:999px;font-size:14px;color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--rule);transition:all .2s}
+.filters button:hover{color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--paper);box-shadow:none}
+.filters .count{margin-left:auto;align-self:center;color:var(--ink-3)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 16px}
+.tile{text-align:left;display:block;min-width:0}
+.tile .sw{aspect-ratio:1;border-radius:8px;transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s}
+.tile:hover .sw{transform:translateY(-3px);box-shadow:0 16px 30px -18px rgba(30,20,10,.5)}
+.tile[aria-current=true] .sw{box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--ink)}
+.tile .cap{display:flex;gap:10px;margin-top:10px;font-size:14px;align-items:baseline}
+.tile .cap .mono{color:var(--ink-3);font-size:11px}
+.tile.hide{display:none}
+.more{margin-top:40px;display:flex;justify-content:space-between;align-items:center;padding-top:20px;border-top:1px solid var(--rule);font-size:15px;color:var(--ink-2)}
+.more a{color:var(--ink);border-bottom:1px solid var(--ink)}
+
+/* banding */
+.dark{background:#121110;color:#EDEAE3}
+.dark .sec-head .k{color:#7D7970}
+.dark .sec-head p{color:#A9A59C}
+.compare{position:relative;aspect-ratio:16/7;border-radius:12px;overflow:hidden;user-select:none;touch-action:none}
+.compare .layer{position:absolute;inset:0}
+.compare .smooth{clip-path:inset(0 0 0 var(--x,50%))}
+.compare .handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:1px;background:rgba(255,255,255,.8);z-index:3}
+.compare .handle::after{content:"";position:absolute;top:50%;left:-22px;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:rgba(18,17,16,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' fill='none' stroke='white' stroke-width='1.5'><path d='M18 16l-6 6 6 6M26 16l6 6-6 6'/></svg>")}
+.compare .tag{position:absolute;bottom:20px;z-index:2;padding:8px 12px;border-radius:999px;background:rgba(18,17,16,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff}
+.compare .tag.l{left:20px}.compare .tag.r{right:20px}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.notes div{border-top:1px solid rgba(255,255,255,.14);padding-top:18px}
+.notes h4{font:400 26px/1.1 var(--serif);margin-bottom:10px}
+.notes p{font-size:15px;color:#A9A59C;max-width:36ch}
+
+/* in use */
+.uses{display:grid;grid-template-columns:5fr 3fr 6fr;gap:24px;align-items:end}
+.use figcaption{display:flex;justify-content:space-between;margin-top:14px;color:var(--ink-3)}
+.poster{aspect-ratio:3/4;border-radius:4px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;color:#FBF4EC;box-shadow:0 30px 60px -30px rgba(40,20,20,.5)}
+.poster>*{position:relative;z-index:2}
+.poster .top{display:flex;justify-content:space-between}
+.poster h5{font:400 92px/.86 var(--serif);letter-spacing:-.03em}
+.poster h5 em{font-style:italic}
+.poster .bot{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;opacity:.9}
+.phone{aspect-ratio:9/19.3;border-radius:38px;padding:9px;background:#0E0E0E;box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
+.phone .scr{height:100%;border-radius:30px;display:flex;flex-direction:column;align-items:center;padding-top:44px;color:#fff}
+.phone .scr>*{position:relative;z-index:2}
+.phone .isl{width:34%;height:22px;border-radius:20px;background:#0E0E0E;position:absolute;top:10px;left:33%;z-index:3}
+.phone .d{font-size:13px;font-weight:500;opacity:.85}
+.phone .time{font:500 64px/1 var(--sans);letter-spacing:-.04em;margin-top:2px}
+.slide{aspect-ratio:16/10;border-radius:6px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;color:#141313;box-shadow:0 30px 60px -30px rgba(40,30,20,.45)}
+.slide>*{position:relative;z-index:2}
+.slide h5{font:400 54px/.95 var(--serif);letter-spacing:-.02em;max-width:12ch}
+.slide h5 em{font-style:italic}
+.slide .row{display:flex;justify-content:space-between}
+
+/* contents table */
+.box{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.box .intro{grid-column:1/5}
+.box .intro h2{font:400 clamp(44px,5vw,76px)/.98 var(--serif);letter-spacing:-.02em;margin:18px 0 22px}
+.box .intro p{color:var(--ink-2);max-width:34ch}
+.box table{grid-column:6/13;border-collapse:collapse;width:100%}
+.box td{padding:20px 0;border-top:1px solid var(--rule);vertical-align:top;font-size:16px}
+.box tr:last-child td{border-bottom:1px solid var(--rule)}
+.box td:first-child{width:34%;font-weight:500}
+.box td:nth-child(2){color:var(--ink-2)}
+.box td:last-child{text-align:right;color:var(--ink-3);white-space:nowrap;padding-left:16px}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.plan{grid-column:span 5;border-radius:14px;padding:36px;background:#FBFAF7;box-shadow:inset 0 0 0 1px var(--rule);display:flex;flex-direction:column}
+.plan:first-child{grid-column:2/7}
+.plan.studio{background:var(--ink);color:var(--paper);box-shadow:none}
+.plan .top{display:flex;justify-content:space-between;align-items:baseline}
+.plan .price{font:400 96px/1 var(--serif);letter-spacing:-.03em;margin:30px 0 6px}
+.plan .price sup{font-size:40px;vertical-align:top;position:relative;top:10px;margin-right:2px}
+.plan .per{font-size:14px;color:var(--ink-3)}
+.plan.studio .per{color:#9A968D}
+.plan ul{list-style:none;margin:30px 0 36px;flex:1}
+.plan li{padding:12px 0;border-top:1px solid var(--rule);font-size:15px;display:flex;gap:12px}
+.plan.studio li{border-top-color:rgba(255,255,255,.12)}
+.plan li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;margin-top:9px;background:currentColor;opacity:.5}
+.plan .btn{justify-content:center}
+.plan.studio .btn{background:var(--paper);color:var(--ink)}
+.plan .strip{height:6px;border-radius:3px;margin-top:22px}
+.sample{text-align:center;margin-top:36px;color:var(--ink-2);font-size:15px}
+.sample a{color:var(--ink);border-bottom:1px solid var(--ink)}
+
+/* faq */
+.faq{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.faq h2{grid-column:1/5;font:400 clamp(44px,5vw,76px)/.98 var(--serif);letter-spacing:-.02em}
+.faq .list{grid-column:6/13}
+details{border-top:1px solid var(--rule)}
+details:last-child{border-bottom:1px solid var(--rule)}
+summary{list-style:none;cursor:pointer;padding:24px 0;display:flex;justify-content:space-between;gap:20px;font-size:19px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:300 26px/1 var(--sans);color:var(--ink-3);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 60px 26px 0;color:var(--ink-2);max-width:62ch}
+
+/* footer */
+footer{padding:40px 0 32px;overflow:hidden}
+.wordmark{font:400 clamp(110px,34.5vw,500px)/.9 var(--serif);letter-spacing:-.045em;white-space:nowrap;-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.2em;margin:0 0 0 -.05em}
+.foot{display:flex;justify-content:space-between;gap:20px;margin-top:28px;padding-top:20px;border-top:1px solid var(--rule);color:var(--ink-3);font-size:14px;flex-wrap:wrap}
+.foot nav{display:flex;gap:24px}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:999px;font-size:14px;transition:all .3s;z-index:100;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* responsive */
+@media (max-width:1100px){
+  .links{display:none}
+  .hero>.wrap{grid-template-columns:1fr;min-height:0}
+  .deck-wrap{height:560px}
+  .index .viewer{grid-column:1/-1;position:relative;top:0}
+  .grid-side{grid-column:1/-1}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .nav .wrap{height:60px}
+  .brand b{font-size:24px}
+  .nav .btn{height:38px;padding:0 14px;font-size:14px}
+  .hero{padding-top:28px}
+  .eyebrow{margin-bottom:20px;gap:12px;font-size:11px}
+  h1{font-size:60px;margin-bottom:22px}
+  .lede{font-size:16.5px;margin-bottom:26px}
+  .cta{gap:18px}
+  .cta .btn.lg{height:52px;padding:0 22px}
+  .cta .btn.ghost{box-shadow:none;padding:0;height:auto;border-bottom:1px solid var(--ink);border-radius:0}
+  .cta .btn.ghost:hover{background:none}
+  .fine{font-size:13px}
+  .deck-wrap{height:310px;margin-top:20px}
+  .deck{transform:scale(.6);transform-origin:0 0;bottom:20px;left:57%}
+  .specs{margin-top:20px}
+  .specs .wrap{grid-template-columns:1fr 1fr}
+  .spec{padding:20px 0 20px 16px}
+  .spec:nth-child(3){border-left:0;padding-left:0}
+  .spec:nth-child(n+3){border-top:1px solid var(--rule)}
+  .spec b{font-size:32px}
+  section{padding:88px 0}
+  .sec-head{display:block;margin-bottom:36px}
+  .sec-head .k{margin-bottom:14px;padding:0}
+  .sec-head h2{font-size:46px;margin-bottom:16px}
+  .index{display:block}
+  .viewer{margin-bottom:40px}
+  .viewer .plate{aspect-ratio:1}
+  .viewer .meta h3{font-size:32px}
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px}
+  .tile .cap{font-size:12px;gap:6px}
+  .tile .cap span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .filters .count{display:none}
+  .compare{aspect-ratio:4/5}
+  .compare .tag{font-size:10px}
+  .compare .tag.l{top:16px;bottom:auto;left:16px}
+  .compare .tag.r{right:16px;bottom:16px}
+  .notes{grid-template-columns:1fr;gap:28px;margin-top:40px}
+  .uses{grid-template-columns:1.55fr 1fr;gap:14px;align-items:end}
+  .uses .use:last-child{grid-column:1/-1;margin-top:18px}
+  .use figcaption{font-size:10px;margin-top:10px}
+  .use figcaption span:last-child{display:none}
+  .poster{padding:16px}
+  .poster .top,.poster .bot{font-size:9px}
+  .poster .bot span:last-child{display:none}
+  .poster h5{font-size:44px}
+  .phone{border-radius:26px;padding:6px}
+  .phone .scr{border-radius:21px;padding-top:30px}
+  .phone .isl{height:14px;top:7px}
+  .phone .d{font-size:9px}
+  .phone .time{font-size:38px}
+  .slide{padding:20px}
+  .slide h5{font-size:34px}
+  .box,.plans,.faq{display:block}
+  .box .intro{margin-bottom:36px}
+  .box td{font-size:15px;padding:16px 0}
+  .box td:nth-child(2){display:none}
+  .plan{margin-bottom:16px;padding:28px}
+  .plan .price{font-size:80px}
+  .faq h2{margin-bottom:28px;font-size:46px}
+  summary{font-size:17px}
+  details p{padding-right:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#" class="brand"><b>Halflight</b><span class="mono">Vol. 02</span></a>
+    <nav class="links">
+      <a href="#index">Index</a>
+      <a href="#banding">Banding</a>
+      <a href="#in-use">In use</a>
+      <a href="#contents">Contents</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <a href="#pricing" class="btn"><span class="dot"></span>Buy — $32</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding-bottom:0">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow mono"><span>Vol. 02</span><i>/</i><span>80 gradients</span><i>/</i><span>Nov 2026</span></div>
+      <h1>Eighty gradients, mixed <em>slowly.</em></h1>
+      <p class="lede">Halflight is a swatch book of grainy, banding-free backgrounds for posters, interfaces and slides. Each one is sampled from a real hour of light and ships as 8K PNG, 16-bit TIFF, SVG, CSS and a Figma library.</p>
+      <div class="cta">
+        <a href="#pricing" class="btn lg"><span class="dot"></span>Buy the pack — $32</a>
+        <a href="#index" class="btn lg ghost">Browse the index</a>
+      </div>
+      <p class="fine">One-time purchase. Commercial use included. 1.4 GB download.</p>
+    </div>
+    <div class="deck-wrap" aria-hidden="true">
+      <div class="deck" id="deck"></div>
+    </div>
+  </div>
+  <div class="specs">
+    <div class="wrap">
+      <div class="spec"><b>80</b><span>gradients across dawn, day, dusk and night</span></div>
+      <div class="spec"><b>8192 px</b><span>square masters, plus phone, 4K and print crops</span></div>
+      <div class="spec"><b>16-bit</b><span>dithered with fine grain, so nothing bands</span></div>
+      <div class="spec"><b>5 formats</b><span>PNG, TIFF, SVG, CSS and a Figma library</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="index">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="k mono">01 — The index</div>
+      <h2>Twenty-four of the eighty, <em>named for where they were found.</em></h2>
+      <p>Click any swatch to inspect it. Every gradient has its CSS ready to copy; the full-resolution files come with the pack.</p>
+    </div>
+    <div class="index">
+      <div class="viewer" id="viewer">
+        <div class="plate g" id="vPlate"></div>
+        <div class="meta"><h3 id="vName">Ferry, 6:40</h3><span class="mono" id="vNo" style="color:var(--ink-3)">No. 001 · Dawn</span></div>
+        <div class="stops" id="vStops"></div>
+        <div class="actions">
+          <button class="btn" id="copyCss">Copy CSS</button>
+          <button class="btn ghost" id="copyHex">Copy hex values</button>
+        </div>
+      </div>
+      <div class="grid-side">
+        <div class="filters" id="filters">
+          <button aria-pressed="true" data-f="all">All</button>
+          <button aria-pressed="false" data-f="Dawn">Dawn</button>
+          <button aria-pressed="false" data-f="Day">Day</button>
+          <button aria-pressed="false" data-f="Dusk">Dusk</button>
+          <button aria-pressed="false" data-f="Night">Night</button>
+          <span class="count mono" id="count">24 shown</span>
+        </div>
+        <div class="tiles" id="tiles"></div>
+        <div class="more"><span>56 more in the pack, including a monochrome set.</span><a href="#pricing">Get all 80</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="banding" class="dark">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="k mono">02 — Banding</div>
+      <h2>Smooth on your screen, <em>and on everyone else’s.</em></h2>
+      <p>Most gradients fall apart after export: soft transitions turn into stripes. Drag across to compare.</p>
+    </div>
+    <div class="compare reveal" id="compare">
+      <div class="layer banded" id="banded"></div>
+      <div class="layer smooth g" id="smooth"></div>
+      <div class="handle"></div>
+      <span class="tag l mono">8-bit export, typical</span>
+      <span class="tag r mono">Halflight, 16-bit dithered</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Compare banded and dithered gradient">
+    </div>
+    <div class="notes">
+      <div><h4>Rendered at 16 bits</h4><p>Every master is built in a wide-gamut, 16-bit pipeline before it ever meets an 8-bit file.</p></div>
+      <div><h4>Dithered with real grain</h4><p>A fine, even noise breaks up the steps. Up close it reads as paper; from a distance it disappears.</p></div>
+      <div><h4>Tested where it hurts</h4><p>Checked after JPEG at quality 60, Instagram upload, Keynote and a projector in a bright room.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="in-use">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="k mono">03 — In use</div>
+      <h2>A background that <em>knows when to step back.</em></h2>
+      <p>Tuned for type: every gradient leaves a quiet area where a headline can sit without a scrim.</p>
+    </div>
+    <div class="uses">
+      <figure class="use reveal">
+        <div class="poster g" id="poster">
+          <div class="top mono"><span>Cinema Ideal, Lisboa</span><span>Nº 4</span></div>
+          <h5>Autumn <em>season</em></h5>
+          <div class="bot mono"><span>14 films<br>Oct — Dec 2026</span><span>Rua do Loreto 15<br>cinemaideal.pt</span></div>
+        </div>
+        <figcaption class="mono"><span>Poster</span><span>No. 013, 4:5 crop</span></figcaption>
+      </figure>
+      <figure class="use reveal">
+        <div class="phone"><div class="scr g" id="phone" style="position:relative"><span class="isl"></span><span class="d">Saturday 5 December</span><span class="time">6:40</span></div></div>
+        <figcaption class="mono"><span>Wallpaper</span><span>No. 023</span></figcaption>
+      </figure>
+      <figure class="use reveal">
+        <div class="slide g" id="slide">
+          <div class="row mono"><span>Ora Studio</span><span>Config 2026</span></div>
+          <h5>Designing for <em>slowness</em></h5>
+          <div class="row mono"><span>Talk · 25 min</span><span>01 / 42</span></div>
+        </div>
+        <figcaption class="mono"><span>Slide</span><span>No. 009 Linen</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="contents" style="padding-top:40px">
+  <div class="wrap box">
+    <div class="intro reveal">
+      <div class="mono" style="color:var(--ink-3)">04 — Contents</div>
+      <h2>What’s in the <em>box.</em></h2>
+      <p>Everything is organised by time of day and numbered to match the index, so No. 013 is No. 013 in every format.</p>
+    </div>
+    <table class="reveal">
+      <tr><td>Master PNGs</td><td>80 files, 8192 × 8192, sRGB and Display P3</td><td class="mono">820 MB</td></tr>
+      <tr><td>16-bit TIFFs</td><td>80 files, ProPhoto RGB, for print and grading</td><td class="mono">540 MB</td></tr>
+      <tr><td>Crops</td><td>Phone 1290 × 2796, 4K 16:9, 4:5 portrait</td><td class="mono">96 MB</td></tr>
+      <tr><td>SVG meshes</td><td>Editable, resolution-free, under 40 KB each</td><td class="mono">3 MB</td></tr>
+      <tr><td>Figma library</td><td>80 fill styles, colour variables, grain as a component</td><td class="mono">.fig</td></tr>
+      <tr><td>CSS</td><td>One file, one custom property per gradient</td><td class="mono">22 KB</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="pricing" style="padding-top:60px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="k mono">05 — Pricing</div>
+      <h2>Pay once, <em>keep every update.</em></h2>
+      <p>Vol. 02 owners get Vol. 02.1 (twenty more, due spring) at no cost.</p>
+    </div>
+    <div class="plans">
+      <div class="plan reveal">
+        <div class="top"><span style="font-size:20px;font-weight:500">Personal</span><span class="mono" style="color:var(--ink-3)">1 seat</span></div>
+        <div class="plan-strip strip g" id="strip1"></div>
+        <div class="price"><sup>$</sup>32</div>
+        <div class="per">One-time, VAT included where it applies</div>
+        <ul>
+          <li>All 80 gradients in every format</li>
+          <li>Commercial use in your own work and client projects</li>
+          <li>Figma library for one account</li>
+          <li>Free updates to Vol. 02</li>
+        </ul>
+        <a href="#" class="btn lg"><span class="dot"></span>Buy Personal</a>
+      </div>
+      <div class="plan studio reveal">
+        <div class="top"><span style="font-size:20px;font-weight:500">Studio</span><span class="mono" style="color:#9A968D">Up to 10 seats</span></div>
+        <div class="strip g" id="strip2"></div>
+        <div class="price"><sup>$</sup>96</div>
+        <div class="per">One-time, for teams and agencies</div>
+        <ul>
+          <li>Everything in Personal</li>
+          <li>Shared Figma team library</li>
+          <li>Use in products, templates and merchandise for sale</li>
+          <li>Invoice with your company details</li>
+        </ul>
+        <a href="#" class="btn lg"><span class="dot"></span>Buy Studio</a>
+      </div>
+    </div>
+    <p class="sample">Not sure yet? <a href="#">Download six free gradients</a> — no email required.</p>
+  </div>
+</section>
+
+<section style="padding-top:40px">
+  <div class="wrap faq">
+    <h2 class="reveal">Questions, <em class="serif" style="font-style:italic">answered.</em></h2>
+    <div class="list reveal">
+      <details open><summary>Can I use these in client work?</summary><p>Yes. Both licences cover client projects, ads, social, packaging and print. The one thing you can’t do is resell the gradients themselves as a pack or as standalone files.</p></details>
+      <details><summary>Will they look the same in Figma and in the browser?</summary><p>Close to it. The CSS and Figma versions are approximations of the masters built from layered radial gradients; the PNG and TIFF files are the reference. Grain is included as a separate layer in both.</p></details>
+      <details><summary>Do they work in dark mode?</summary><p>The night set (twenty gradients) was made for dark interfaces and keeps its contrast at low brightness. Each file notes the text colour that reads best on it.</p></details>
+      <details><summary>What if I don’t like it?</summary><p>Write within 14 days and you’ll get a full refund. No form, just reply to your receipt.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="wordmark" id="wordmark">Halflight</div>
+    <div class="foot">
+      <span>Made by Ora Studio in Lisbon. © 2026</span>
+      <nav><a href="#">Licence</a><a href="#">Changelog</a><a href="#">Vol. 01</a><a href="#">Contact</a></nav>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Copied</div>
+
+<script>
+const G = [
+  // Dawn
+  {n:"Ferry, 6:40", m:"Dawn", c:["#F3E6D8","#E07A4F","#F6C9A8","#8FA3C2"]},
+  {n:"Kitchen window", m:"Dawn", c:["#F7EBD6","#F2A65A","#E8D2B0","#C7D3D6"]},
+  {n:"First tram", m:"Dawn", c:["#F1D9C6","#B8667A","#E9B8B0","#6D7FA6"]},
+  {n:"Frost on glass", m:"Dawn", c:["#F2F0EC","#A9C4D6","#F2D7C9","#DCE6EA"]},
+  {n:"Bakery", m:"Dawn", c:["#FBEFD9","#D9874A","#F4D7A1","#B5654A"]},
+  {n:"Low tide", m:"Dawn", c:["#EADFC8","#7FA39A","#CFDCD4","#F0B999"]},
+  // Day
+  {n:"Pool, noon", m:"Day", c:["#F3F0E2","#3E9FB3","#BFE3E6","#F7D27A"]},
+  {n:"Lemon grove", m:"Day", c:["#F7F1DA","#9DBF6B","#F3E58A","#E9A84C"]},
+  {n:"Linen", m:"Day", c:["#F5F1EA","#D8C7AE","#EFE8DC","#B9C3C8"]},
+  {n:"Clay court", m:"Day", c:["#F2D3B7","#C2553A","#E7A37A","#7A9E8E"]},
+  {n:"Sea glass", m:"Day", c:["#E8F0E6","#6FAE9C","#CDE4D8","#2F6F73"]},
+  {n:"Sunscreen", m:"Day", c:["#FFF6E8","#F2B5A0","#FBE2C4","#9CC7D9"]},
+  // Dusk
+  {n:"Ferry, 19:10", m:"Dusk", c:["#F6CDA2","#8E3B5A","#F2A07B","#2F3E6E"]},
+  {n:"Last swim", m:"Dusk", c:["#F5C6A5","#4A5FA3","#E9897E","#1F2A4D"]},
+  {n:"Smoke & rose", m:"Dusk", c:["#EBC3B3","#6B4A6E","#C98E94","#2B2436"]},
+  {n:"Petrol station", m:"Dusk", c:["#3D2C5E","#F2C14E","#E0603A","#12142B"]},
+  {n:"Terracotta roof", m:"Dusk", c:["#F0B67F","#8F3A2E","#D8774E","#3B2B3A"]},
+  {n:"Bruise", m:"Dusk", c:["#E79C8C","#3F3366","#A07AA8","#191A33"]},
+  // Night
+  {n:"Night bus", m:"Night", c:["#0E1024","#E24E3A","#2A2F6B","#6A3D8F"]},
+  {n:"Aquarium", m:"Night", c:["#071722","#2EB5A5","#0E3B4A","#5C7FD6"]},
+  {n:"Dry cleaner", m:"Night", c:["#19132E","#E040A0","#2C1F6B","#F28B54"]},
+  {n:"Ink", m:"Night", c:["#0A0B10","#2E3C5C","#10131A","#7A5A8C"]},
+  {n:"Phone in the dark", m:"Night", c:["#05070F","#4F7BEA","#0C1530","#A6C8FF"]},
+  {n:"Ember", m:"Night", c:["#1A0E0E","#C2401F","#3A1410","#F2A65A"]},
+];
+const POS = [
+  ["18% 20%","85% 30%","60% 100%"],
+  ["85% 15%","10% 85%","55% 55%"],
+  ["25% 95%","80% 20%","5% 25%"],
+  ["50% 0%","0% 100%","100% 75%"],
+  ["100% 50%","20% 10%","35% 90%"],
+];
+const css = (g,i) => {
+  const p = POS[i % POS.length], [base,a,b,c] = g.c;
+  return `radial-gradient(70% 80% at ${p[0]}, ${a} 0%, ${a}00 70%), radial-gradient(65% 70% at ${p[1]}, ${b} 0%, ${b}00 72%), radial-gradient(80% 90% at ${p[2]}, ${c} 0%, ${c}00 75%), ${base}`;
+};
+const num = i => String(i+1).padStart(3,"0");
+G.forEach((g,i)=>{ g.i=i; g.css=css(g,i); });
+const paint = (el, i) => { el.style.background = G[i].css; };
+
+// deck
+const deck = document.getElementById("deck");
+const deckPick = [22,19,17,13,16,4,12];
+deckPick.forEach((gi,k)=>{
+  const r = -40 + k * 8.5;
+  const chip = document.createElement("div");
+  chip.className = "chip";
+  chip.style.setProperty("--r", r+"deg");
+  chip.style.zIndex = k;
+  chip.style.transitionDelay = (k*40)+"ms";
+  chip.innerHTML = `<div class="sw g"></div><div class="lb"><span class="mono n">No. ${num(gi)}</span><span class="mono n">${G[gi].m}</span><span class="t">${G[gi].n}</span></div><span class="hole"></span>`;
+  paint(chip.querySelector(".sw"), gi);
+  chip.addEventListener("click",()=>{ select(gi); document.getElementById("index").scrollIntoView(); });
+  deck.appendChild(chip);
+});
+requestAnimationFrame(()=>setTimeout(()=>deck.classList.add("open"),250));
+
+// index
+const tiles = document.getElementById("tiles");
+G.forEach((g,i)=>{
+  const b = document.createElement("button");
+  b.className = "tile"; b.dataset.m = g.m; b.dataset.i = i;
+  b.innerHTML = `<div class="sw g"></div><div class="cap"><span class="mono">${num(i)}</span><span>${g.n}</span></div>`;
+  paint(b.querySelector(".sw"), i);
+  b.addEventListener("click",()=>select(i));
+  tiles.appendChild(b);
+});
+let current = 0;
+function select(i){
+  current = i; const g = G[i];
+  paint(document.getElementById("vPlate"), i);
+  document.getElementById("vName").textContent = g.n;
+  document.getElementById("vNo").textContent = `No. ${num(i)} · ${g.m}`;
+  document.getElementById("vStops").innerHTML = g.c.map(h=>`<span class="stop"><i style="background:${h}"></i>${h}</span>`).join("");
+  tiles.querySelectorAll(".tile").forEach(t=>t.setAttribute("aria-current", +t.dataset.i===i));
+}
+select(12);
+
+document.getElementById("filters").addEventListener("click",e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  document.querySelectorAll("#filters button").forEach(x=>x.setAttribute("aria-pressed", x===b));
+  const f = b.dataset.f; let n = 0;
+  tiles.querySelectorAll(".tile").forEach(t=>{ const show = f==="all"||t.dataset.m===f; t.classList.toggle("hide",!show); if(show) n++; });
+  document.getElementById("count").textContent = n+" shown";
+});
+
+const toast = document.getElementById("toast");
+function copy(text,msg){
+  (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).catch(()=>{});
+  toast.textContent = msg; toast.classList.add("on");
+  clearTimeout(copy.t); copy.t = setTimeout(()=>toast.classList.remove("on"),1600);
+}
+document.getElementById("copyCss").onclick = ()=>copy(`background: ${G[current].css};`, `CSS for “${G[current].n}” copied`);
+document.getElementById("copyHex").onclick = ()=>copy(G[current].c.join(" "), "Hex values copied");
+
+// banding comparison
+(function(){
+  const a = [47,62,110], b = [242,160,123], m = [142,59,90];
+  const mix = (x,y,t)=>x.map((v,k)=>Math.round(v+(y[k]-v)*t));
+  const col = t => t<.5 ? mix(a,m,t*2) : mix(m,b,(t-.5)*2);
+  const steps = 16, stops = [];
+  for(let s=0;s<steps;s++){ const c = col(s/(steps-1)); const from=(s/steps*100).toFixed(2), to=((s+1)/steps*100).toFixed(2); stops.push(`rgb(${c}) ${from}%`, `rgb(${c}) ${to}%`); }
+  document.getElementById("banded").style.background = `linear-gradient(100deg, ${stops.join(",")})`;
+  document.getElementById("smooth").style.background = `linear-gradient(100deg, rgb(${a}) 0%, rgb(${m}) 50%, rgb(${b}) 100%)`;
+  const cmp = document.getElementById("compare"), input = cmp.querySelector("input");
+  const set = v => cmp.style.setProperty("--x", v+"%");
+  input.addEventListener("input",()=>set(input.value)); set(50);
+})();
+
+document.getElementById("poster").style.background = "radial-gradient(85% 55% at 78% 58%, #F2A07B 0%, #F2A07B00 72%), radial-gradient(70% 50% at 20% 70%, #E9897E 0%, #E9897E00 70%), radial-gradient(90% 55% at 0% 100%, #8E3B5A 0%, #8E3B5A00 75%), radial-gradient(110% 60% at 40% 0%, #2F3E6E 0%, #2F3E6E00 80%), #A8566E";
+paint(document.getElementById("phone"),22);
+paint(document.getElementById("slide"),8);
+paint(document.getElementById("strip1"),0);
+paint(document.getElementById("strip2"),18);
+const wm = document.getElementById("wordmark");
+wm.style.backgroundImage = `linear-gradient(95deg, #2F3E6E 0%, #8E3B5A 32%, #E0603A 58%, #F2A07B 80%, #F6CDA2 100%)`;
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{
+  const t = a.getAttribute("href").length > 1 && document.querySelector(a.getAttribute("href"));
+  if(t){ e.preventDefault(); t.scrollIntoView({behavior:"smooth"}); }
+}));
+
+// nav + reveal
+const nav = document.getElementById("nav");
+addEventListener("scroll",()=>nav.classList.toggle("scrolled", scrollY>8),{passive:true});
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
