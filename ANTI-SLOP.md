@@ -429,7 +429,7 @@ Screenshot at 1440 × 900 and 390 × 844, look, and fix. A screenshot is worth a
 4. **Thumbnail test:** at 300 px wide, the hero is recognizable, has one focal point, and isn't template-like.
 5. **Squint test:** blur the page; one element dominates each viewport.
 6. **Default test:** imagine the obvious version, then list three ways yours differs.
-7. **Native-material test:** point to three decisions that came from the native-material list (§2), used as structure rather than costume.
+7. **Native-material test:** point to three decisions that came from Step 2, used as structure rather than costume.
 8. **Skeleton test:** write each section's structure in three words. If more than half match, or the hero shares the body's structure, recompose.
 9. **Read-aloud test:** every headline and button sounds like a smart insider. No banned phrases.
 10. **Real-content test:** the longest name, 3 items vs. 9, a missing image, and +30% text length all survive.
@@ -462,7 +462,7 @@ Color:              <4–6 named colors with hex/oklch and roles; background + r
 Layout:             <grid, alignment, density; ASCII wireframe of the hero>
 Sections:           <each section's skeleton in 3 words; show variety>
 Shape & depth:      <radius family; borders vs. shadows>
-Imagery:            <what's shown and at what level of §9; the art-direction brief>
+Imagery:            <what's shown and at what level of §9; art-direction brief if generating>
 Motion:             <the one orchestrated moment; feedback timing>
 Copy:               <headline, support line, primary CTA; which words name the category in plain language>
 Defaults rejected:  <≥ 3 obvious choices and what replaced each>
