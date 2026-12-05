@@ -3,435 +3,510 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hulme &amp; Pyatt — handmade red brick from Tunstall</title>
-<meta name="description" content="Hand-thrown Etruria Marl bricks, sorted by where they sat in the kiln. Lay a sample panel in your bond, blend and mortar, then order it.">
-<meta property="og:title" content="The kiln decides the red. Hulme &amp; Pyatt, Tunstall">
-<meta property="og:image" content="kiln.jpg">
-<meta name="theme-color" content="#a52b21">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23a52b21'/%3E%3Crect x='3' y='10' width='26' height='12' fill='none' stroke='%23f2eade' stroke-width='2'/%3E%3Cpath d='M9 13h14l2 3-2 3H9l-2-3z' fill='%23f2eade'/%3E%3C/svg%3E">
+<title>Orrin Brickworks: red facing bricks from a fire that never goes out</title>
+<meta name="description" content="Pressed red facing bricks for architects and builders, from a Lancashire works. Order a sample panel: 60 bricks to build one square metre on site.">
+<meta name="theme-color" content="#B3321F">
+<meta property="og:title" content="Orrin Brickworks">
+<meta property="og:description" content="Red bricks from a fire that never goes out.">
+<meta property="og:image" content="orrin-chimney.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='5' width='30' height='22' rx='4' fill='%23B3321F'/%3E%3Crect x='4' y='8' width='24' height='16' rx='2' fill='none' stroke='%23F1E8D9' stroke-opacity='.5'/%3E%3Crect x='11' y='10.5' width='10' height='11' rx='5' fill='none' stroke='%23F1E8D9' stroke-width='2.6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="preload" as="image" href="kiln.jpg">
 <style>
 :root {
   /* colour, named after where it was sampled */
-  --kiln-heart: #a52b21;      /* bricks from the middle of the setting: the field */
-  --kiln-heart-lit: #b3321f;  /* the same red where the door light falls */
-  --front: #ce6234;           /* front-of-kiln salmon red */
-  --fire-face: #4d1c1a;       /* overfired plum, against the fire bags */
-  --lime: #f2eade;            /* lime mortar: text on red, the order sheet */
-  --lime-dust: #ebd6c8;       /* secondary text on red, 5.0:1 */
-  --soot: #20120f;            /* ink on lime */
-  --soot-soft: #5a4740;       /* secondary ink on lime, 7.6:1 */
-  --rule-red: rgb(242 234 222 / 0.24);
-  --rule-lime: rgb(32 18 15 / 0.16);
+  --kiln-red: #B3321F;   /* Orrin Red, the fired face */
+  --heart:    #7A1D13;   /* the core of a setting */
+  --lime:     #F1E8D9;   /* lime mortar */
+  --soot:     #2A1513;   /* blue clinker, soot */
+  --white-heat: #F6E3C2; /* the firing chamber */
+  --joint:    rgba(241, 232, 217, 0.5);
+  --joint-ink: rgba(42, 21, 19, 0.3);
 
   /* type */
   --font: "Archivo", ui-sans-serif, system-ui, sans-serif;
-  --step--1: clamp(0.84rem, 0.82rem + 0.1vw, 0.9rem);
-  --step-0: clamp(1rem, 0.96rem + 0.18vw, 1.1rem);
-  --step-1: clamp(1.15rem, 1.02rem + 0.5vw, 1.45rem);
-  --step-2: clamp(1.4rem, 1.15rem + 1vw, 2rem);
-  --step-3: clamp(2rem, 1.25rem + 2.9vw, 4rem);
-  --step-hero: clamp(2.6rem, 0.9rem + 6.4vw, 7.25rem);
+  --t-xs: 13px;
+  --t-s: 15px;
+  --t-body: 17px;
+  --t-lead: clamp(18px, 1rem + 0.4vw, 22px);
+  --t-h3: clamp(22px, 1.1rem + 0.6vw, 28px);
+  --t-h2: clamp(44px, 1.6rem + 3.2vw, 84px);
+  --t-h1: clamp(56px, 2.2rem + 6vw, 124px);
 
   /* space, 4px base */
-  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
-  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 136px;
-  --section: clamp(72px, 6vw + 40px, 152px);
-  --gutter: clamp(16px, 1.8vw, 28px);
-  --margin: clamp(20px, 5.4vw, 80px);
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px;
+  --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+  --section: clamp(72px, 5vw + 48px, 152px);
+  --margin: clamp(20px, 4.4vw, 64px);
+  --gutter: clamp(16px, 1.7vw, 24px);
   --max: 1440px;
 
-  /* shape: brick arrises are sharp */
-  --radius: 0;
+  /* shape: a brick's arris */
+  --radius: 2px;
 
-  /* motion */
+  /* the course: one brick + joint (225 mm) at 0.24 px/mm */
+  --module: 54px;
+  --course: 16px;
+
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --t-fast: 160ms;
-  --t-med: 260ms;
 }
 
-*, *::before, *::after { box-sizing: border-box; }
-html { background: var(--kiln-heart); color: var(--lime); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; scroll-behavior: smooth; }
-body { margin: 0; font: 400 var(--step-0)/1.5 var(--font); font-kerning: normal; font-stretch: 100%; }
+* { box-sizing: border-box; }
+html { background: var(--kiln-red); color: var(--lime); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; scroll-behavior: smooth; }
+body { margin: 0; font: 400 var(--t-body)/1.5 var(--font); font-kerning: normal; font-stretch: 100%; }
 img { display: block; max-width: 100%; height: auto; }
-figure { margin: 0; }
-h1, h2, h3 { margin: 0; font-weight: 500; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--font); margin: 0; text-wrap: balance; font-weight: 520; }
 p { margin: 0; max-width: 62ch; text-wrap: pretty; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
 a:hover { text-decoration-thickness: 2px; }
-::selection { background: var(--lime); color: var(--kiln-heart); }
-:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; border-radius: 2px; }
-.sheet :focus-visible { outline-color: var(--kiln-heart); }
+::selection { background: var(--lime); color: var(--kiln-red); }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; border-radius: var(--radius); }
+.on-lime :focus-visible { outline-color: var(--kiln-red); }
 .num { font-variant-numeric: tabular-nums; }
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--margin); }
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
-.display { font-stretch: 125%; font-weight: 500; }
 
-/* ------------------------------------------------------------- nav */
-.nav { position: absolute; inset: 0 0 auto 0; z-index: 3; }
+/* The course rule: one course of brick drawn in mortar lines; every other use is offset half a brick */
+.course { height: var(--course); border-top: 1px solid var(--joint); border-bottom: 1px solid var(--joint); position: relative; }
+.course::before {
+  content: ""; position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='16'%3E%3Crect x='0' y='0' width='1' height='16' fill='%23F1E8D9' fill-opacity='.5'/%3E%3C/svg%3E");
+  background-size: var(--module) 100%;
+}
+.course.half::before { background-position: calc(var(--module) / 2) 0; }
+.on-lime .course { border-color: var(--joint-ink); }
+.on-lime .course::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='16'%3E%3Crect x='0' y='0' width='1' height='16' fill='%232A1513' fill-opacity='.3'/%3E%3C/svg%3E"); }
+.course.lead-in { margin-bottom: var(--s-8); }
+
+/* buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-3);
+  min-height: 56px; padding: 0 var(--s-6);
+  background: var(--lime); color: var(--kiln-red);
+  font: 600 var(--t-body)/1 var(--font); letter-spacing: 0.005em; text-decoration: none;
+  border: 0; border-radius: var(--radius); cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease-out);
+}
+.btn:hover { background: #fff8ec; }
+.btn:active { background: #e6dbc8; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn .price { font-weight: 400; }
+
+/* ---------- nav ---------- */
+.nav { position: absolute; top: 0; left: 0; right: 0; z-index: 5; }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; }
-.mark { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-stretch: 125%; font-weight: 600; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; }
-.mark svg { width: 46px; height: 22px; flex: none; }
-.nav ul { display: flex; gap: clamp(20px, 2.6vw, 40px); list-style: none; margin: 0; padding: 0; font-size: 15px; }
-.nav ul a { text-decoration: none; padding: 12px 0; display: inline-block; }
+.lockup { display: flex; align-items: center; gap: var(--s-3); text-decoration: none; }
+.lockup .mark { display: block; width: 96px; color: var(--lime); }
+.lockup span { font-size: var(--t-s); font-weight: 500; letter-spacing: 0.01em; }
+.nav ul { list-style: none; display: flex; gap: var(--s-6); margin: 0; padding: 0; font-size: var(--t-s); }
+.nav ul a { text-decoration: none; padding: var(--s-3) 0; }
 .nav ul a:hover { text-decoration: underline; }
+.nav ul a.panel-link { text-decoration: underline; }
+.nav .course { margin: 0 var(--margin); }
 
-/* ------------------------------------------------------------ hero */
-.hero { position: relative; height: clamp(780px, 100svh, 1000px); overflow: hidden;
-  background: radial-gradient(120% 90% at 18% 8%, var(--kiln-heart-lit) 0%, var(--kiln-heart) 58%, #9a271e 100%); }
-.stage { position: absolute; inset: 0; z-index: 0; touch-action: pan-y; cursor: grab; }
-.stage.dragging { cursor: grabbing; }
-.stage canvas { display: block; width: 100%; height: 100%; }
-.stage .fallback { position: absolute; right: var(--margin); bottom: 18%; width: 46%; }
-.hero__copy { position: relative; z-index: 1; padding-top: clamp(116px, 15vh, 148px); pointer-events: none; }
-.hero__copy > * { pointer-events: auto; }
-.hero h1 { grid-column: 1 / -1; font-size: var(--step-hero); line-height: 0.92; letter-spacing: -0.035em; margin-left: -0.04em; }
-.order { grid-column: 1 / span 4; margin-top: clamp(32px, 5vh, 56px); }
-.order__sentence { font-size: var(--step-2); line-height: 1.32; letter-spacing: -0.01em; max-width: 21ch; }
-.order__how { margin-top: var(--s-5); color: var(--lime-dust); max-width: 36ch; }
-.pick { position: relative; font: inherit; color: inherit; background: none; border: 0; padding: 0 0.08em; margin: 0; cursor: pointer;
-  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; text-decoration-color: rgb(242 234 222 / 0.55);
-  transition: text-decoration-color var(--t-fast), background-color var(--t-fast); white-space: nowrap; }
-.pick::after { content: ""; display: inline-block; width: 0.42em; height: 0.42em; margin-left: 0.18em; vertical-align: 0.14em;
-  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-0.12em); opacity: 0.8; }
-.pick::before { content: ""; position: absolute; inset: -9px -4px; }
-.pick:hover { text-decoration-color: var(--lime); }
-.pick[aria-expanded="true"] { background: rgb(242 234 222 / 0.12); text-decoration-color: var(--lime); }
-
-.btn { display: inline-flex; align-items: center; gap: 18px; min-height: 54px; padding: 0 22px; border: 0; border-radius: var(--radius);
-  background: var(--lime); color: var(--soot); font: 500 var(--step-0)/1 var(--font); text-decoration: none; cursor: pointer;
-  transition: background-color var(--t-fast), color var(--t-fast); }
-.btn .price { padding-left: 18px; border-left: 1px solid rgb(32 18 15 / 0.25); font-variant-numeric: tabular-nums; }
-.btn:hover { background: var(--fire-face); color: var(--lime); }
-.btn:hover .price { border-left-color: rgb(242 234 222 / 0.3); }
-.btn:active { transform: translateY(1px); }
-.order .btn { margin-top: var(--s-6); }
-
-.hint { position: absolute; z-index: 1; right: var(--margin); bottom: 28px; font-size: var(--step--1); color: var(--lime-dust); display: flex; gap: 10px; align-items: center; pointer-events: none; }
-.hint svg { width: 34px; height: 12px; }
-
-/* popover menu for the picks */
-.menu { position: absolute; z-index: 20; min-width: 220px; background: var(--lime); color: var(--soot); padding: 6px; display: none;
-  box-shadow: 0 1px 0 rgb(32 18 15 / 0.08), 0 12px 32px -12px rgb(32 18 15 / 0.45); }
-.menu.open { display: block; }
-.menu button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 44px; padding: 6px 12px; border: 0; background: none; color: inherit;
-  font: 400 16px/1.2 var(--font); text-align: left; cursor: pointer; transition: background-color var(--t-fast); }
-.menu button:hover, .menu button:focus-visible { background: rgb(165 43 33 / 0.1); outline: none; }
-.menu button[aria-checked="true"] { font-weight: 600; }
-.menu button[aria-checked="true"]::after { content: ""; margin-left: auto; width: 8px; height: 8px; background: var(--kiln-heart); }
-.menu svg { width: 54px; height: 22px; flex: none; }
-.menu .chip { width: 40px; height: 12px; flex: none; }
-
-/* ------------------------------------------------------------ kiln photograph */
-.kiln { position: relative; background: var(--fire-face); }
-.kiln img { width: 100%; height: clamp(520px, 56.25vw, 900px); object-fit: cover; object-position: 50% 60%; }
-.kiln__text { position: absolute; inset: 0; pointer-events: none; }
-.kiln__text .wrap { height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding-top: clamp(40px, 6vw, 88px); padding-bottom: clamp(24px, 3vw, 40px); }
-.kiln h2 { font-size: var(--step-3); line-height: 0.98; letter-spacing: -0.03em; max-width: 12ch; text-shadow: 0 1px 24px rgb(20 8 6 / 0.35); }
-.kiln figcaption { align-self: flex-end; max-width: 46ch; font-size: var(--step--1); color: var(--lime-dust); text-shadow: 0 1px 10px rgb(20 8 6 / 0.6); }
-
-/* ------------------------------------------------------------ the reds */
-.reds { padding: var(--section) 0; }
-.reds__head { grid-column: 1 / span 5; }
-.reds h2, .bonds h2, .making h2, .sheet h2 { font-size: var(--step-3); line-height: 1; letter-spacing: -0.03em; }
-.reds__intro { margin-top: var(--s-5); color: var(--lime-dust); max-width: 40ch; }
-.reds__list { list-style: none; padding: 0; margin: var(--s-8) 0 0; border-top: 1px solid var(--rule-red); }
-.reds__list li { display: grid; grid-template-columns: 76px 1fr auto; gap: var(--s-2) var(--s-5); align-items: baseline; padding: 18px 0 20px; border-bottom: 1px solid var(--rule-red); }
-.reds__list .chip { width: 76px; height: 23px; align-self: center; outline: 1px solid var(--rule-red); }
-.reds__list h3 { font-size: var(--step-1); font-weight: 500; letter-spacing: -0.01em; }
-.reds__list p { grid-column: 2 / -1; color: var(--lime-dust); font-size: var(--step--1); line-height: 1.45; max-width: 46ch; }
-.reds__list .per { font-size: var(--step--1); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.reds__photo { grid-column: 7 / -1; grid-row: 1; align-self: start; margin: 0; }
-.reds__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.reds__photo figcaption { margin-top: var(--s-3); font-size: var(--step--1); color: var(--lime-dust); }
-
-/* ------------------------------------------------------------ bonds */
-.bonds { padding: 0 0 var(--section); }
-.bonds__head { display: flex; justify-content: space-between; align-items: end; gap: var(--s-6); padding-top: var(--s-8); border-top: 1px solid var(--rule-red); }
-.bonds__head p { color: var(--lime-dust); max-width: 44ch; }
-.bonds__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-7) var(--gutter); margin-top: var(--s-8); }
-.bond svg { width: 100%; height: auto; display: block; }
-.bond h3 { margin-top: var(--s-5); font-size: var(--step-1); font-stretch: 125%; letter-spacing: -0.015em; }
-.bond p { margin-top: var(--s-2); font-size: var(--step--1); color: var(--lime-dust); line-height: 1.5; }
-.bond .count { color: var(--lime); font-variant-numeric: tabular-nums; }
-.lay { margin-top: var(--s-4); font: 500 var(--step--1)/1 var(--font); color: var(--lime); background: none; border: 1px solid var(--rule-red); padding: 0 14px; min-height: 44px; cursor: pointer; transition: background-color var(--t-fast), color var(--t-fast); }
-.lay:hover { background: var(--lime); color: var(--kiln-heart); }
-
-/* ------------------------------------------------------------ making */
-.making { padding: 0 0 var(--section); }
-.making .grid { align-items: start; }
-.making__photo { grid-column: 1 / span 5; margin: 0 0 0 calc(var(--margin) * -1); }
-.making__photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
-.making__text { grid-column: 7 / -1; padding-top: var(--s-7); }
-.making__intro { margin-top: var(--s-5); color: var(--lime-dust); max-width: 46ch; }
-.steps { list-style: none; padding: 0; margin: var(--s-7) 0 0; }
-.steps li { display: grid; grid-template-columns: 7.5rem 1fr; gap: var(--s-5); padding: 18px 0; border-top: 1px solid var(--rule-red); }
-.steps .when { font-size: var(--step--1); color: var(--lime-dust); font-variant-numeric: tabular-nums; padding-top: 4px; }
-.steps h3 { font-size: var(--step-1); font-weight: 500; }
-.steps p { margin-top: 4px; color: var(--lime-dust); font-size: var(--step--1); max-width: 48ch; }
-
-/* ------------------------------------------------------------ order sheet */
-.sheet { background: var(--lime); color: var(--soot); padding: var(--section) 0; }
-.sheet ::selection { background: var(--kiln-heart); color: var(--lime); }
-.sheet__left { grid-column: 1 / span 5; }
-.sheet__right { grid-column: 7 / -1; }
-.yours { margin-top: var(--s-6); padding: var(--s-5) 0; border-top: 1px solid var(--rule-lime); border-bottom: 1px solid var(--rule-lime); display: grid; grid-template-columns: 120px 1fr; gap: var(--s-5); align-items: center; }
-.yours svg { width: 120px; height: auto; }
-.yours p { font-size: var(--step-1); line-height: 1.3; }
-.yours a { font-size: var(--step--1); color: var(--soot-soft); display: inline-block; margin-top: 6px; }
-form { margin-top: var(--s-6); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4) var(--s-4); }
-label { display: grid; gap: 6px; font-size: var(--step--1); color: var(--soot-soft); }
-label.full { grid-column: 1 / -1; }
-input { font: 400 16px/1.2 var(--font); color: var(--soot); background: #fbf7f0; border: 1px solid rgb(32 18 15 / 0.32); border-radius: 0; min-height: 48px; padding: 0 12px; transition: border-color var(--t-fast); }
-input:hover { border-color: rgb(32 18 15 / 0.6); }
-input:focus-visible { outline: 2px solid var(--kiln-heart); outline-offset: 0; border-color: var(--kiln-heart); }
-form .btn { grid-column: 1 / -1; justify-self: start; margin-top: var(--s-3); background: var(--kiln-heart); color: var(--lime); }
-form .btn .price { border-left-color: rgb(242 234 222 / 0.35); }
-form .btn:hover { background: var(--fire-face); }
-.sent { grid-column: 1 / -1; font-size: var(--step--1); color: var(--soot-soft); min-height: 1.5em; }
-
-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-caption { text-align: left; font-size: var(--step--1); color: var(--soot-soft); padding-bottom: var(--s-4); }
-th, td { text-align: left; vertical-align: top; padding: 18px 16px 18px 0; border-top: 1px solid var(--rule-lime); }
-thead th { font-size: var(--step--1); font-weight: 500; color: var(--soot-soft); padding-top: 0; border-top: 0; padding-bottom: 10px; }
-tbody th { font-weight: 500; font-size: var(--step-1); width: 34%; }
-tbody th small { display: block; margin-top: 6px; font-size: var(--step--1); font-weight: 400; color: var(--soot-soft); line-height: 1.45; }
-td { font-size: var(--step--1); color: var(--soot-soft); }
-td.lead { white-space: nowrap; }
-td.price { text-align: right; padding-right: 0; color: var(--soot); font-size: var(--step-1); white-space: nowrap; }
-tr.this th { color: var(--kiln-heart); }
-.firing { margin-top: var(--s-7); padding-top: var(--s-5); border-top: 2px solid var(--soot); display: grid; grid-template-columns: auto 1fr; gap: var(--s-5); align-items: baseline; }
-.firing strong { font-stretch: 125%; font-weight: 500; font-size: var(--step-2); letter-spacing: -0.02em; white-space: nowrap; }
-.firing p { color: var(--soot-soft); font-size: var(--step--1); }
-
-/* ------------------------------------------------------------ footer */
-footer { background: var(--fire-face); color: var(--lime); padding: var(--s-9) 0 var(--s-7); font-size: var(--step--1); }
-footer .grid { row-gap: var(--s-6); }
-footer .f-mark { grid-column: 1 / span 4; }
-footer .f-col { grid-column: span 2; }
-footer .f-note { grid-column: 9 / -1; color: var(--lime-dust); }
-footer h2 { font-size: var(--step--1); font-weight: 500; margin-bottom: var(--s-3); color: var(--lime-dust); }
-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-footer address { font-style: normal; line-height: 1.6; }
-footer .legal { grid-column: 1 / -1; padding-top: var(--s-5); border-top: 1px solid var(--rule-red); color: var(--lime-dust); display: flex; justify-content: space-between; gap: var(--s-5); flex-wrap: wrap; }
-
-/* ------------------------------------------------------------ responsive */
-@media (max-width: 1100px) {
-  .order { grid-column: 1 / span 5; }
-  .bonds__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  footer .f-note { grid-column: 1 / -1; }
+/* ---------- hero ---------- */
+.hero { position: relative; min-height: max(780px, 100svh); overflow: hidden; }
+.stage { position: absolute; inset: 0; z-index: 1; }
+.stage canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+.hero-copy { position: relative; z-index: 2; pointer-events: none; padding-top: clamp(160px, 22vh, 220px); padding-bottom: var(--s-8); }
+.hero-copy > * { pointer-events: auto; }
+.hero h1 {
+  font-size: var(--t-h1); font-stretch: 62%; font-weight: 540;
+  line-height: 0.92; letter-spacing: -0.015em; word-spacing: 0.1em; max-width: 5.9em;
 }
-@media (max-width: 760px) {
-  .nav ul li:not(:last-child) { display: none; }
+.hero .lead { margin-top: var(--s-6); font-size: var(--t-lead); line-height: 1.42; max-width: 31ch; }
+.hero .act { margin-top: var(--s-6); }
+.live {
+  position: absolute; z-index: 3; top: 124px; right: var(--margin);
+  display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 14px 0 12px;
+  border: 1px solid var(--joint); border-radius: var(--radius); background: rgba(122, 29, 19, 0.55);
+  font-size: var(--t-s); text-decoration: none; color: var(--lime);
+  transition: border-color var(--t-fast) var(--ease-out);
+}
+.live:hover { border-color: var(--lime); }
+.live .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--white-heat); position: relative; flex: none; }
+.live .dot::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid var(--white-heat); animation: ember 2.2s var(--ease-out) infinite; }
+@keyframes ember { from { transform: scale(0.4); opacity: 0.9; } to { transform: scale(1.6); opacity: 0; } }
+
+/* ---------- kiln / grades ---------- */
+.kiln { padding: var(--s-9) 0 calc(var(--section) * 0.8); }
+.kiln h2 { grid-column: 1 / span 10; font-size: var(--t-h2); font-stretch: 70%; line-height: 0.98; letter-spacing: -0.012em; margin-bottom: var(--s-8); }
+.kiln figure { grid-column: 1 / span 8; margin: 0 0 0 calc(-1 * var(--margin) - max(0px, (100vw - var(--max)) / 2)); }
+.kiln figure img { width: 100%; aspect-ratio: 16 / 9.4; object-fit: cover; object-position: 30% 50%; }
+.kiln figure figcaption { padding-left: calc(var(--margin) + max(0px, (100vw - var(--max)) / 2)); }
+figcaption { font-size: var(--t-xs); margin-top: var(--s-3); line-height: 1.4; }
+.kiln .copy { grid-column: 9 / span 4; align-self: end; display: grid; gap: var(--s-5); }
+.kiln .copy p { font-size: var(--t-lead); line-height: 1.45; }
+
+.grades { margin-top: var(--s-10); }
+.grades h3 { font-size: var(--t-h3); font-stretch: 80%; font-weight: 560; letter-spacing: -0.005em; }
+.laid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 14px; }
+.face, .grades-m .face {
+  aspect-ratio: 215 / 65; border-radius: 1px; position: relative;
+  background-color: var(--c); background-image: var(--grain); background-size: 320px 97px; background-blend-mode: multiply;
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.grade-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 14px; margin-top: var(--s-5); }
+.grade-row > div, .grades-m > div { display: grid; gap: var(--s-2); align-content: start; min-width: 0; }
+.grade-row p, .grades-m p { font-size: var(--t-s); line-height: 1.45; max-width: 32ch; }
+.price { font-size: var(--t-s); font-weight: 600; }
+.grades-m { display: none; }
+.grades-m h3 { margin-top: var(--s-2); }
+.note { font-size: var(--t-xs); margin-top: var(--s-7); }
+
+/* ---------- the fire today ---------- */
+.fire { background: var(--heart); padding: var(--section) 0; }
+.fire .grid { align-items: start; }
+.fire h2 { grid-column: 1 / span 8; grid-row: 1; font-size: var(--t-h2); font-stretch: 70%; line-height: 0.98; letter-spacing: -0.012em; }
+.fire .lede { grid-column: 1 / span 7; grid-row: 2; margin-top: var(--s-6); font-size: var(--t-lead); line-height: 1.45; }
+.fire .plan { grid-column: 1 / span 8; grid-row: 3; margin-top: var(--s-8); }
+.fire .plan svg { width: 100%; height: auto; display: block; overflow: visible; }
+.fire aside { grid-column: 9 / span 4; grid-row: 1 / span 3; padding-left: var(--s-5); }
+.fire aside img { aspect-ratio: 3 / 4; object-fit: cover; width: 100%; }
+.plan-v { display: none; }
+.plan-v svg { max-width: 300px; margin: 0 auto; }
+.plan-cap { font-size: var(--t-s); margin-top: var(--s-4); text-align: center; max-width: none; }
+.journey { grid-column: 1 / span 12; margin-top: var(--s-9); }
+.journey ol { list-style: none; margin: var(--s-5) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gutter); }
+.journey li { display: grid; gap: var(--s-1); align-content: start; }
+.journey .when { font-size: var(--t-h3); font-stretch: 80%; font-weight: 540; letter-spacing: -0.005em; }
+.journey .what { font-size: var(--t-s); max-width: 30ch; }
+
+/* ---------- street ---------- */
+.street { position: relative; padding: 0 0 var(--section); }
+.street figure { margin: 0; position: relative; }
+.street img { width: 100%; aspect-ratio: 16 / 7.6; object-fit: cover; object-position: 50% 45%; }
+.plate { position: absolute; left: max(var(--margin), calc((100vw - var(--max)) / 2 + var(--margin))); bottom: 0; transform: translateY(42%); background: var(--kiln-red); padding: var(--s-7) var(--s-8) var(--s-5) 0; max-width: 620px; }
+.plate h2 { font-size: clamp(36px, 1.4rem + 2.2vw, 64px); font-stretch: 70%; line-height: 1; letter-spacing: -0.012em; }
+.plate p { margin-top: var(--s-4); font-size: var(--t-body); max-width: 48ch; }
+.street .spacer { height: 150px; }
+
+/* ---------- spec ---------- */
+.spec { background: var(--lime); color: var(--soot); padding: var(--section) 0; }
+.spec ::selection { background: var(--kiln-red); color: var(--lime); }
+.spec .head { grid-column: 1 / span 4; }
+.spec h2 { font-size: clamp(36px, 1.4rem + 2vw, 60px); font-stretch: 70%; line-height: 1; letter-spacing: -0.012em; color: var(--kiln-red); }
+.spec .head p { margin-top: var(--s-5); font-size: var(--t-body); }
+.spec table { grid-column: 6 / span 7; width: 100%; border-collapse: collapse; font-size: var(--t-body); font-variant-numeric: tabular-nums; }
+.spec th, .spec td { text-align: left; padding: 14px 0 12px; vertical-align: baseline; font-weight: 400; }
+.spec td { text-align: right; font-weight: 600; }
+.spec tr { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='6'%3E%3Crect width='54' height='1' y='5' fill='%232A1513' fill-opacity='.28'/%3E%3Crect width='1' height='6' fill='%232A1513' fill-opacity='.28'/%3E%3C/svg%3E"); background-repeat: repeat-x; background-position: 0 100%; background-size: var(--module) 6px; }
+.spec tr:nth-child(even) { background-position: calc(var(--module) / 2) 100%; }
+.spec caption { caption-side: bottom; text-align: left; font-size: var(--t-xs); padding-top: var(--s-5); }
+.spec .unit { font-weight: 400; }
+
+/* ---------- order ---------- */
+.order { padding: var(--s-9) 0 var(--section); }
+.order .grid { align-items: start; }
+.order .stage2 { grid-column: 1 / span 7; grid-row: 1; position: sticky; top: 24px; aspect-ratio: 1 / 0.95; }
+.order .stage2 canvas { width: 100%; height: 100%; display: block; pointer-events: none; }
+.order .stage2 .cap { position: absolute; left: 0; bottom: 0; font-size: var(--t-xs); }
+.order .side { grid-column: 8 / span 5; grid-row: 1; position: relative; z-index: 1; }
+.order h2 { font-size: var(--t-h2); font-stretch: 70%; line-height: 0.98; letter-spacing: -0.012em; }
+.order .intro { margin-top: var(--s-5); font-size: var(--t-lead); line-height: 1.45; }
+.order form { margin-top: var(--s-7); display: grid; gap: var(--s-6); align-content: start; }
+.order form, .order form > * { min-width: 0; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { font-size: var(--t-s); font-weight: 600; margin-bottom: var(--s-3); padding: 0; }
+.opts { display: grid; gap: 6px; }
+.opts.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.opts.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.opt { position: relative; }
+.opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.opt span {
+  display: flex; align-items: center; gap: var(--s-3); min-height: 48px; padding: 0 var(--s-4);
+  border: 1px solid var(--joint); border-radius: var(--radius); font-size: var(--t-s);
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), border-color var(--t-fast);
+}
+.opt span i { width: 26px; height: 8px; border-radius: 1px; background: var(--c); box-shadow: 0 0 0 1px rgba(241,232,217,.7); flex: none; }
+.opt span small { font-size: var(--t-xs); opacity: 0.9; margin-left: auto; }
+.opt input:hover + span { border-color: var(--lime); }
+.opt input:checked + span { background: var(--lime); color: var(--kiln-red); border-color: var(--lime); font-weight: 600; }
+.opt input:focus-visible + span { outline: 2px solid var(--lime); outline-offset: 3px; }
+.fields { display: grid; gap: var(--s-4); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fields .wide { grid-column: 1 / -1; }
+label.f { display: grid; gap: 6px; font-size: var(--t-s); font-weight: 600; }
+label.f input {
+  font: 400 var(--t-body)/1.2 var(--font); color: var(--lime); background: rgba(42, 21, 19, 0.16);
+  border: 0; border-bottom: 1px solid var(--joint); border-radius: var(--radius) var(--radius) 0 0; padding: 14px 12px; min-height: 48px;
+  width: 100%; min-width: 0;
+}
+label.f input::placeholder { color: rgba(241, 232, 217, 0.72); }
+label.f input:focus { outline: none; border-bottom: 2px solid var(--lime); background: rgba(42, 21, 19, 0.26); }
+.total { display: flex; justify-content: space-between; align-items: baseline; font-size: var(--t-s); }
+.total strong { font-size: var(--t-h3); font-stretch: 80%; font-weight: 560; }
+.done { font-size: var(--t-s); }
+
+/* ---------- footer ---------- */
+footer { background: var(--heart); padding: var(--s-8) 0 var(--s-7); }
+footer .course { margin-bottom: var(--s-7); }
+footer .cols { row-gap: var(--s-6); font-size: var(--t-s); line-height: 1.5; }
+footer .cols > div { grid-column: span 3; }
+footer .cols > div.legal { grid-column: span 3; }
+footer .sign .mark { width: 120px; color: var(--lime); display: block; margin-bottom: var(--s-3); }
+footer h3 { font-size: var(--t-s); font-weight: 600; margin-bottom: var(--s-2); }
+
+/* ---------- mobile ---------- */
+@media (max-width: 860px) {
   .nav .wrap { height: 68px; }
-  .mark { font-size: 13px; }
-  .mark svg { width: 38px; }
-  .hero { height: auto; display: flex; flex-direction: column; }
-  .hero__copy { display: contents; }
-  .hero h1 { order: 1; padding: 100px var(--margin) 0; font-size: clamp(2.5rem, 11.4vw, 3.4rem); line-height: 0.94; }
-  .stage { order: 2; position: relative; inset: auto; height: 300px; margin-top: 4px; }
-  .order { order: 3; margin: 0; padding: 0 var(--margin) 56px; }
-  .order__sentence { font-size: 1.32rem; max-width: none; }
-  .order .btn { margin-top: var(--s-5); width: 100%; justify-content: space-between; }
-  .order__how { margin-top: var(--s-5); }
-  .hint { display: none; }
-  .grid { grid-template-columns: minmax(0, 1fr); }
+  .lockup .mark { width: 80px; }
+  .nav ul li:not(:last-child) { display: none; }
+  .hero { min-height: 0; overflow: visible; display: flex; flex-direction: column; }
+  .hero .stage { order: 2; position: relative; inset: auto; height: 92vw; max-height: 500px; margin-top: calc(var(--s-5) * -1); }
+  .hero-copy { padding-top: 104px; padding-bottom: 0; }
+  .hero h1 { font-size: clamp(52px, 14.6vw, 84px); max-width: none; }
+  .hero .lead { margin-top: var(--s-5); font-size: 18px; }
+  .hero .act { margin-top: var(--s-5); }
+  .live { top: auto; bottom: var(--s-4); right: auto; left: var(--margin); }
   .grid > * { grid-column: 1 / -1 !important; grid-row: auto !important; }
-  .kiln img { height: 460px; object-position: 42% 50%; }
-  .kiln h2 { max-width: 9ch; }
-  .kiln__text { position: static; }
-  .kiln__text .wrap { height: auto; padding-top: 0; }
-  .kiln h2 { position: absolute; top: 36px; left: var(--margin); }
-  .kiln figcaption { align-self: auto; padding: 18px 0 26px; text-shadow: none; }
-  .reds__photo { margin-top: var(--s-7); }
-  .reds__list li { grid-template-columns: 56px 1fr auto; }
-  .reds__list .chip { width: 56px; height: 17px; }
-  .bonds__head { display: block; }
-  .bonds__head p { margin-top: var(--s-4); }
-  .bonds__row { grid-template-columns: minmax(0, 1fr); gap: var(--s-8); }
-  .making__photo { margin: 0 calc(var(--margin) * -1); }
-  .making__photo img { aspect-ratio: 4 / 5; }
-  .making__text { padding-top: var(--s-7); }
-  .steps li { grid-template-columns: 5.6rem 1fr; gap: var(--s-4); }
-  form { grid-template-columns: 1fr; }
-  form .btn { width: 100%; justify-content: space-between; }
-  .sheet__right { margin-top: var(--s-8); }
-  tbody th { width: auto; }
-  thead th:nth-child(3), td.lead { display: none; }
-  .firing { grid-template-columns: 1fr; gap: var(--s-2); }
-  footer .f-col { grid-column: auto !important; }
+  .kiln h2 { margin-bottom: var(--s-6); }
+  .kiln .copy { margin-top: var(--s-6); }
+  .kiln figure { margin-right: calc(-1 * var(--margin)); }
+  .grades { margin-top: var(--s-9); }
+  .laid, .grade-row { display: none; }
+  .grades-m { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; row-gap: var(--s-6); }
+  .plan-h { display: none; }
+  .plan-v { display: block; }
+  .fire aside { padding-left: 0; margin-top: var(--s-7); }
+  .fire .plan { margin-top: var(--s-7); }
+  .journey ol { grid-template-columns: 1fr 1fr; row-gap: var(--s-6); }
+  .street img { aspect-ratio: 4 / 3.4; object-position: 30% 50%; }
+  .plate { position: static; transform: none; padding: var(--s-6) var(--margin) 0; max-width: none; }
+  .street .spacer { display: none; }
+  .spec table { margin-top: var(--s-7); }
+  .order .stage2 { position: relative; top: 0; aspect-ratio: 1 / 1; }
+  .order .side { margin-top: var(--s-5); }
+  .order .side { order: -1; }
+  .fields { grid-template-columns: minmax(0, 1fr); }
+  .opt span { padding: 0 var(--s-3); }
+  footer .cols > div, footer .cols > div.legal { grid-column: 1 / -1; }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 </style>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- ORRIN, as stamped into the frog of every brick -->
+    <symbol id="stamp" viewBox="0 0 132 44">
+      <rect x="1.5" y="1.5" width="129" height="41" rx="9" fill="none" stroke="currentColor" stroke-width="2.4"/>
+      <rect x="6.5" y="6.5" width="119" height="31" rx="5" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity=".5"/>
+      <g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="butt">
+        <rect x="27" y="13" width="12.5" height="18.5" rx="6.25"/>
+        <path d="M47 31.6V13h6.6a4.9 4.9 0 0 1 0 9.8H47M52.4 22.8l6 8.8"/>
+        <path d="M66 31.9V13.3h6.6a4.9 4.9 0 0 1 0 9.8H66M71.4 23.1l6 8.8"/>
+        <path d="M85.6 31.6V13"/>
+        <path d="M93.6 31.6V13.2l11.6 18.4V13"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
 <header class="nav">
   <div class="wrap">
-    <a class="mark" href="#top" aria-label="Hulme &amp; Pyatt, home">
-      <svg viewBox="0 0 46 22" aria-hidden="true"><rect x="1" y="1" width="44" height="20" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 6h24l4 5-4 5H11l-4-5z" fill="currentColor"/></svg>
-      <span>Hulme &amp; Pyatt</span>
-    </a>
+    <a class="lockup" href="#top" aria-label="Orrin Brickworks, home"><svg class="mark" viewBox="0 0 132 44" aria-hidden="true"><use href="#stamp"/></svg><span>Brickworks</span></a>
     <nav aria-label="Main">
       <ul>
-        <li><a href="#reds">The reds</a></li>
-        <li><a href="#bonds">Bonds</a></li>
-        <li><a href="#making">Making</a></li>
-        <li><a href="#order">Samples</a></li>
+        <li><a href="#grades">Grades</a></li>
+        <li><a href="#kiln">The kiln</a></li>
+        <li><a href="#spec">Specification</a></li>
+        <li><a class="panel-link" href="#order">Sample panel</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
-<main>
-<section class="hero" id="top" aria-labelledby="h1">
-  <div class="hero__copy wrap grid">
-    <h1 id="h1" class="display">The kiln<br> decides the red.</h1>
-    <div class="order">
-      <p class="order__sentence" id="sentence">Lay me a panel in
-        <button class="pick" type="button" data-key="bond" aria-haspopup="menu" aria-expanded="false">Flemish</button> bond,
-        <button class="pick" type="button" data-key="blend" aria-haspopup="menu" aria-expanded="false">kiln-run</button> reds, with
-        <button class="pick" type="button" data-key="mortar" aria-haspopup="menu" aria-expanded="false">lime</button> mortar.</p>
-      <a class="btn" href="#order">Order this sample panel <span class="price">£38</span></a>
-      <p class="order__how">We lay it at the works in Tunstall, photograph it in daylight, and post you six loose bricks from the same firing.</p>
+<main id="top">
+  <section class="hero" aria-labelledby="h1">
+    <div class="stage" id="stage">
+      <canvas id="brick" aria-label="A real-time render of one Orrin Red brick, frog up, with ORRIN stamped in the frog, lit by low warm sun from the left on a red ground."></canvas>
+      <a class="live" href="#kiln"><span class="dot" aria-hidden="true"></span><span>Our kiln is burning now, in chamber <span class="num" data-fire>13</span> of 18</span></a>
     </div>
-  </div>
-  <div class="stage" id="stage" role="img" aria-describedby="hint" aria-label="A brick sample panel, 12 courses high, laid in Flemish bond with kiln-run reds and lime mortar, standing on the floor in low side light.">
-    <canvas id="wall"></canvas>
-  </div>
-  <p class="hint" id="hint"><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M1 6h32M5 2 1 6l4 4M29 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Drag, or use the arrow keys, to turn it in the light</p>
-</section>
+    <div class="wrap hero-copy">
+      <h1 id="h1">Red bricks from a fire that never goes out.</h1>
+      <p class="lead">Pressed red facing bricks for architects and builders, from a Lancashire works. Start with a sample panel: 60 loose bricks to build a one-metre test wall on site.</p>
+      <div class="act"><a class="btn" href="#order">Order a sample panel <span class="price">£96</span></a></div>
+    </div>
+  </section>
 
-<figure class="kiln" id="kiln" aria-labelledby="kilnH">
-  <img src="kiln.jpg" width="1280" height="720" alt="Inside a brick kiln after firing: an open lattice of stacked bricks, salmon-red by the arched door on the left, darkening to plum and black towards the back.">
-  <div class="kiln__text">
+  <section class="kiln" id="grades" aria-labelledby="h-grades">
     <div class="wrap">
-      <h2 id="kilnH" class="display">Door, heart, fire face.</h2>
-      <figcaption>Kiln 2 the morning after. Bricks by the wicket door see the least heat and come out salmon; the heart runs true red; the courses against the fire bags flash to plum. Concept image.</figcaption>
-    </div>
-  </div>
-</figure>
-
-<section class="reds" id="reds" aria-labelledby="redsH">
-  <div class="wrap grid">
-    <div class="reds__head">
-      <h2 id="redsH" class="display">Pick a red by where it sat.</h2>
-      <p class="reds__intro">Every brick here is the same Etruria Marl, thrown the same way. After each firing we draw the kiln by hand and sort by position, so a red you specify in March is the red that turns up in June.</p>
-      <ul class="reds__list">
-        <li><svg class="chip" viewBox="0 0 76 23" aria-hidden="true"><rect width="76" height="23" fill="#cf6d47"/></svg><h3>Front</h3><span class="per num">£1,180 / 1,000</span><p>Nearest the door. Salmon to orange-red, soft and even.</p></li>
-        <li><svg class="chip" viewBox="0 0 76 23" aria-hidden="true"><rect width="76" height="23" fill="#a33626"/></svg><h3>Heart</h3><span class="per num">£1,240 / 1,000</span><p>The middle of the setting. A full, true red, and the colour this page is painted in.</p></li>
-        <li><svg class="chip" viewBox="0 0 76 23" aria-hidden="true"><rect width="76" height="23" fill="#58221f"/></svg><h3>Fire face</h3><span class="per num">£1,390 / 1,000</span><p>Against the fire bags. Plum to near-black, with kiss marks where neighbours touched.</p></li>
-        <li><svg class="chip" viewBox="0 0 76 23" aria-hidden="true"><rect width="19" height="23" fill="#cf6d47"/><rect x="19" width="38" height="23" fill="#a33626"/><rect x="57" width="19" height="23" fill="#58221f"/></svg><h3>Kiln run</h3><span class="per num">£1,120 / 1,000</span><p>All three, as they came out. The mix on the older terraces of Burslem and Longton.</p></li>
-      </ul>
-    </div>
-    <figure class="reds__photo">
-      <img src="three.jpg" width="1152" height="864" loading="lazy" alt="Three handmade bricks standing on edge on a scarred workbench in low side light: salmon, true red, and plum with a pale diagonal kiss mark.">
-      <figcaption>Front, heart, fire face, from one setting. Concept image.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="bonds" id="bonds" aria-labelledby="bondsH">
-  <div class="wrap">
-    <div class="bonds__head">
-      <h2 id="bondsH" class="display">Four bonds, drawn to scale.</h2>
-      <p>215 × 102.5 × 65 mm bricks on 10 mm joints. Shaded faces are headers, the ends of bricks turned through the wall.</p>
-    </div>
-    <div class="bonds__row" id="bondRow"></div>
-  </div>
-</section>
-
-<section class="making" id="making" aria-labelledby="makingH">
-  <div class="wrap grid">
-    <figure class="making__photo">
-      <img src="throw.jpg" width="864" height="1152" loading="lazy" alt="A brickmaker's hands slamming a clot of red clay into a sanded wooden brick mould, sand bursting up from the bench.">
-    </figure>
-    <div class="making__text">
-      <h2 id="makingH" class="display">Thrown, dried, set, fired, drawn.</h2>
-      <p class="making__intro">Marl comes out of our pit on Furlong Lane each October and sits in heaps through the winter so the frost can open it. Then, from the day a brick is thrown:</p>
-      <ol class="steps">
-        <li><span class="when">Day 1</span><div><h3>Thrown</h3><p>A clot of pugged marl is thrown hard into a sanded mould. The folds on the face are from this throw; no two match.</p></div></li>
-        <li><span class="when">Days 2–21</span><div><h3>Dried</h3><p>Stacked in open-sided hacks under the shed roof and turned once.</p></div></li>
-        <li><span class="when">Day 22</span><div><h3>Set</h3><p>Built into the kiln by hand as an open lattice, 18,400 to a setting.</p></div></li>
-        <li><span class="when">Days 23–29</span><div><h3>Fired</h3><p>Four days climbing to 1,050&nbsp;°C on gas, three days cooling with the wicket bricked up.</p></div></li>
-        <li><span class="when">Day 30</span><div><h3>Drawn</h3><p>Unloaded by hand and sorted into front, heart and fire face by where each brick sat.</p></div></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<section class="sheet" id="order" aria-labelledby="orderH">
-  <div class="wrap grid">
-    <div class="sheet__left">
-      <h2 id="orderH" class="display">Your sample panel</h2>
-      <div class="yours">
-        <div id="yoursDrawing" aria-hidden="true"></div>
-        <div>
-          <p id="yoursText">Flemish bond, kiln-run reds, lime mortar.</p>
-          <a href="#top">Change it on the panel above</a>
+      <div class="course half lead-in" aria-hidden="true"></div>
+      <div class="grid">
+        <h2 id="h-grades">Why no two Orrin bricks are the same red</h2>
+        <figure>
+          <img src="orrin-kiln.jpg" width="1280" height="720" alt="Inside a ring-kiln chamber: fired red bricks stacked in an open lattice under a soot-black vault, low sun coming through the arched door on the left." loading="lazy">
+          <figcaption>A chamber drawn on a Tuesday afternoon, the stack still warm. Illustrative image.</figcaption>
+        </figure>
+        <div class="copy">
+          <p>Each chamber of the kiln is stacked with bricks in an open lattice so the heat can pass through. Bricks by the door stay cooler and come out pale. Bricks under the coal holes in the roof get hottest and come out nearly black.</p>
+          <p>Every brick is sorted by hand as the chamber is emptied, into four grades.</p>
         </div>
       </div>
-      <form id="orderForm" novalidate>
-        <label>Your name<input name="name" autocomplete="name" required></label>
-        <label>Practice or company<input name="org" autocomplete="organization"></label>
-        <label>Project postcode<input name="postcode" autocomplete="postal-code" required></label>
-        <label>Email<input name="email" type="email" autocomplete="email" required></label>
-        <button class="btn" type="submit">Order this sample panel <span class="price">£38</span></button>
-        <p class="sent" id="sent" role="status"></p>
-      </form>
-    </div>
-    <div class="sheet__right">
-      <table>
-        <caption>Concept prices, including VAT. Delivery is England and Wales.</caption>
-        <thead><tr><th scope="col">What</th><th scope="col">You get</th><th scope="col">Ready</th><th scope="col" style="text-align:right">Price</th></tr></thead>
-        <tbody>
-          <tr class="this"><th scope="row">Sample panel<small>What the button orders</small></th><td>Your bond, blend and mortar, 1,340 × 900 mm, laid at the works and photographed in daylight. Six loose bricks posted.</td><td class="lead">8 working days</td><td class="price">£38</td></tr>
-          <tr><th scope="row">Loose samples</th><td>One front, one heart, one fire face, posted.</td><td class="lead">3 working days</td><td class="price">£12</td></tr>
-          <tr><th scope="row">Panel on a pallet</th><td>Your sample panel delivered to site for the planning officer or the client.</td><td class="lead">12 working days</td><td class="price">£165</td></tr>
-          <tr><th scope="row">Bricks<small>per 1,000, collected</small></th><td>Kiln run, or sorted front, heart or fire face.</td><td class="lead">From the next firing</td><td class="price">£1,120+</td></tr>
-        </tbody>
-      </table>
-      <div class="firing">
-        <strong class="num">12 Jan 2027</strong>
-        <p>Kiln 2 is lit on Tuesday 12 January. Panels ordered by Friday 8 January are laid with bricks from that firing.</p>
+
+      <div class="grades">
+        <div class="laid" aria-hidden="true">
+          <div class="face" style="--c:#C9775A"></div>
+          <div class="face" style="--c:#A3361F"></div>
+          <div class="face" style="--c:#6F2A22"></div>
+          <div class="face" style="--c:#33201F"></div>
+        </div>
+        <div class="grade-row">
+          <div><h3>Samel</h3><p>From beside the door. Soft and pale; for inside walls and garden walls.</p><span class="price num">£690 per 1,000</span></div>
+          <div><h3>Orrin Red</h3><p>From the middle of the stack. Our facing brick, built to face the weather.</p><span class="price num">£845 per 1,000</span></div>
+          <div><h3>Brindle</h3><p>From under the coal holes. Red, flashed with plum where the fuel fell.</p><span class="price num">£910 per 1,000</span></div>
+          <div><h3>Clinker</h3><p>From right against the fire. Glassy and near black; only a few in each chamber.</p><span class="price num">£1,120 per 1,000</span></div>
+        </div>
+        <div class="grades-m"></div>
+        <p class="note">Concept data. Orrin is a design study; prices, dates and test figures are illustrative.</p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <section class="fire" id="kiln" aria-labelledby="h-fire">
+    <div class="wrap">
+      <div class="grid">
+        <h2 id="h-fire">Today the fire is in chamber <span class="num" data-fire>13</span>.</h2>
+        <p class="lede">Our kiln is a ring of 18 chambers with one fire that walks round it, about a chamber a day, fed coal dust through holes in the roof. Ahead of the fire, the setters stack fresh bricks; behind it, they empty the cooled ones. It was lit on 14&nbsp;March 1951 and has been round <span class="num" data-laps>1,536</span> times since.</p>
+        <div class="plan" id="plan" role="img" aria-label="Plan of the 18-chamber ring kiln showing which chamber is firing today, which are heating and cooling, and which are being stacked and emptied."></div>
+        <aside>
+          <img src="orrin-chimney.jpg" width="864" height="1152" alt="The kiln's tall brick chimney in late sun with a thin line of smoke, above the long roof of the kiln with its rows of iron feed-hole caps." loading="lazy">
+          <figcaption>The chimney has not stopped smoking since 1951. Illustrative image.</figcaption>
+        </aside>
+        <div class="journey">
+          <div class="course half" aria-hidden="true"></div>
+          <ol>
+            <li><span class="when">Today</span><span class="what">Fresh bricks stacked in chamber <span class="num" data-set>18</span>, five ahead of the fire</span></li>
+            <li><span class="when" data-d="5">in 5 days</span><span class="what">The fire reaches them and holds them at full heat for a day</span></li>
+            <li><span class="when" data-d="12">in 12 days</span><span class="what">Emptied cool, sorted into four grades, banded on pallets</span></li>
+            <li><span class="when" data-d="13">in 13 days</span><span class="what">On a lorry, if you order a full pallet today</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="street" aria-labelledby="h-street">
+    <figure>
+      <img src="orrin-street.jpg" width="1280" height="720" alt="A terrace of new houses in red brick with pale mortar in late sun; a wheelie bin at the edge of the frame and a wet road in front." loading="lazy">
+      <div class="plate">
+        <h2 id="h-street">Where most of them go: ordinary streets</h2>
+        <p>Orrin Red in stretcher bond with lime mortar. The joint is pressed in slightly, so every course throws a thin line of shadow when the sun is low. Illustrative image; not a real address.</p>
+      </div>
+    </figure>
+    <div class="spacer"></div>
+  </section>
+
+  <section class="spec on-lime" id="spec" aria-labelledby="h-spec">
+    <div class="wrap">
+      <div class="grid">
+        <div class="head">
+          <h2 id="h-spec">Declared performance, Orrin Red</h2>
+          <p>Tested to BS&nbsp;EN&nbsp;771-1. The full declaration comes on paper with every sample panel, ready for the planning file.</p>
+        </div>
+        <table>
+          <caption>Concept data for a design study. Not a real product.</caption>
+          <tbody>
+            <tr><th scope="row">Work size</th><td>215 × 102.5 × 65 <span class="unit">mm</span></td></tr>
+            <tr><th scope="row">Dimensional tolerance and range</th><td>T2, R1</td></tr>
+            <tr><th scope="row">Compressive strength</th><td>48 <span class="unit">N/mm²</span></td></tr>
+            <tr><th scope="row">Water absorption</th><td>9.2 <span class="unit">%</span></td></tr>
+            <tr><th scope="row">Freeze–thaw resistance</th><td>F2</td></tr>
+            <tr><th scope="row">Active soluble salts</th><td>S2</td></tr>
+            <tr><th scope="row">Gross dry density</th><td>1,940 <span class="unit">kg/m³</span></td></tr>
+            <tr><th scope="row">Weight per brick</th><td>2.68 <span class="unit">kg</span></td></tr>
+            <tr><th scope="row">Bricks per m², half-brick wall, 10 mm joint</th><td>59.3</td></tr>
+            <tr><th scope="row">Price at the yard, excluding VAT</th><td>£845 <span class="unit">per 1,000</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="order" id="order" aria-labelledby="h-order">
+    <div class="wrap">
+      <div class="course half lead-in" aria-hidden="true"></div>
+      <div class="grid">
+        <div class="stage2">
+          <canvas id="panel" aria-label="A real-time render of the sample panel you have chosen."></canvas>
+          <p class="cap" id="panel-cap" aria-live="polite">Orrin Red, Flemish bond, lime mortar. 1.0 × 0.97 m.</p>
+        </div>
+        <div class="side">
+          <h2 id="h-order">Order a sample panel</h2>
+          <p class="intro">Planners usually want to see a square metre of the real brick on site before they sign off. We send enough for exactly that, on a pallet, with a setting-out sheet for your pattern. £96 delivered to mainland UK, taken off your first order of 1,000 or more.</p>
+          <form id="order-form" novalidate>
+            <fieldset>
+              <legend>Colour grade</legend>
+              <div class="opts four">
+                <label class="opt"><input type="radio" name="grade" value="samel"><span><i style="--c:#C9775A"></i>Samel</span></label>
+                <label class="opt"><input type="radio" name="grade" value="red" checked><span><i style="--c:#A3361F"></i>Orrin Red</span></label>
+                <label class="opt"><input type="radio" name="grade" value="brindle"><span><i style="--c:#6F2A22"></i>Brindle</span></label>
+                <label class="opt"><input type="radio" name="grade" value="clinker"><span><i style="--c:#33201F"></i>Clinker</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Pattern (bond)</legend>
+              <div class="opts three">
+                <label class="opt"><input type="radio" name="bond" value="stretcher"><span>Stretcher</span></label>
+                <label class="opt"><input type="radio" name="bond" value="flemish" checked><span>Flemish</span></label>
+                <label class="opt"><input type="radio" name="bond" value="english"><span>English</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Mortar colour</legend>
+              <div class="opts three">
+                <label class="opt"><input type="radio" name="mortar" value="lime" checked><span>Lime</span></label>
+                <label class="opt"><input type="radio" name="mortar" value="grey"><span>Grey</span></label>
+                <label class="opt"><input type="radio" name="mortar" value="dark"><span>Dark</span></label>
+              </div>
+            </fieldset>
+            <div class="fields">
+              <label class="f wide">Name<input name="name" autocomplete="name" placeholder="Hannah Whittaker-Okonedo"></label>
+              <label class="f">Email<input name="email" type="email" autocomplete="email" placeholder="hannah@practice.co.uk"></label>
+              <label class="f">Site postcode<input name="postcode" autocomplete="postal-code" placeholder="BB3 0QS"></label>
+            </div>
+            <div class="course" aria-hidden="true"></div>
+            <div class="total"><span id="count">74 bricks, headers cut in half</span><strong class="num">£96</strong></div>
+            <button class="btn" type="submit">Order a sample panel</button>
+            <p class="done" id="done" aria-live="polite" hidden></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
-  <div class="wrap grid">
-    <div class="f-mark">
-      <a class="mark" href="#top" aria-label="Hulme &amp; Pyatt, back to top">
-        <svg viewBox="0 0 46 22" aria-hidden="true"><rect x="1" y="1" width="44" height="20" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 6h24l4 5-4 5H11l-4-5z" fill="currentColor"/></svg>
-        <span>Hulme &amp; Pyatt</span>
-      </a>
+  <div class="wrap">
+    <div class="course half" aria-hidden="true"></div>
+    <div class="grid cols">
+      <div class="sign">
+        <svg class="mark" viewBox="0 0 132 44" role="img" aria-label="Orrin"><use href="#stamp"/></svg>
+        <p>Orrin Brickworks</p>
+      </div>
+      <div>
+        <h3>The yard</h3>
+        <p>Marsh House Lane<br>Lower Darwen BB3 0QS<br>Lancashire</p>
+      </div>
+      <div>
+        <h3>Open to collect</h3>
+        <p>Monday to Friday, 07:00 to 15:30<br>Saturday, 08:00 to 12:00</p>
+      </div>
+      <div class="legal">
+        <h3>About this page</h3>
+        <p>Orrin Brickworks is a design concept, not a trading company. The kiln, grades, prices, test figures and dates are illustrative; the photographs are generated images used for mood.</p>
+      </div>
     </div>
-    <div class="f-col">
-      <h2>The works</h2>
-      <address>Furlong Lane<br>Tunstall, Stoke-on-Trent<br>ST6 [postcode to confirm]</address>
-    </div>
-    <div class="f-col">
-      <h2>Yard</h2>
-      <ul><li>Mon–Fri, 7:30–15:30</li><li><a href="tel:+440000000000">[Phone number]</a></li><li><a href="mailto:yard@example.com">yard@example.com</a></li></ul>
-    </div>
-    <p class="f-note">Hulme &amp; Pyatt is a design concept. Prices, firing dates, kiln capacity and output figures are concept data; photographs are generated reference images until the works is photographed.</p>
-    <div class="legal"><span>Hulme &amp; Pyatt Ltd, registered in England and Wales, company no. [to supply]</span><a href="#top">Back to the panel</a></div>
   </div>
 </footer>
-
-<div class="menu" id="menu" role="menu" aria-label="Options"></div>
 
 <script type="importmap">
 { "imports": {
@@ -439,472 +514,499 @@ footer .legal { grid-column: 1 / -1; padding-top: var(--s-5); border-top: 1px so
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
 } }
 </script>
+
+<script>
+/* ---------- live kiln data (no dependencies) ---------- */
+(() => {
+  const CH = 18, LIT = Date.UTC(1951, 2, 14), DAY = 86400000;
+  const now = new Date();
+  const days = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - LIT) / DAY);
+  const fire = (days % CH) + 1;
+  const laps = Math.floor(days / CH);
+  const setCh = ((fire - 1 + 5) % CH) + 1;
+  const fmt = (d) => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long' });
+  document.querySelectorAll('[data-fire]').forEach((el) => (el.textContent = fire));
+  document.querySelectorAll('[data-laps]').forEach((el) => (el.textContent = laps.toLocaleString('en-GB')));
+  document.querySelectorAll('[data-set]').forEach((el) => (el.textContent = setCh));
+  document.querySelectorAll('[data-d]').forEach((el) => {
+    const d = new Date(now); d.setDate(d.getDate() + +el.dataset.d);
+    while (d.getDay() === 0) d.setDate(d.getDate() + 1);
+    el.textContent = fmt(d);
+  });
+
+  /* ring kiln plan */
+  const W = 1000, H = 360, cx1 = 200, cx2 = 800, cy = 180, R = 110, hw = 46;
+  const straight = cx2 - cx1, arc = Math.PI * R, L = 2 * straight + 2 * arc;
+  const P = (s) => {
+    s = ((s % L) + L) % L;
+    if (s < straight) return { x: cx1 + s, y: cy - R, nx: 0, ny: -1 };
+    s -= straight;
+    if (s < arc) { const a = -Math.PI / 2 + s / R; return { x: cx2 + R * Math.cos(a), y: cy + R * Math.sin(a), nx: Math.cos(a), ny: Math.sin(a) }; }
+    s -= arc;
+    if (s < straight) return { x: cx2 - s, y: cy + R, nx: 0, ny: 1 };
+    s -= straight;
+    const a = Math.PI / 2 + s / R; return { x: cx1 + R * Math.cos(a), y: cy + R * Math.sin(a), nx: Math.cos(a), ny: Math.sin(a) };
+  };
+  const seg = L / CH, f0 = fire - 1;
+  const state = (i) => {
+    const d = ((i - f0) % CH + CH) % CH;
+    if (d === 0) return { fill: '#F6E3C2', label: 'Firing', ink: '#7A1D13' };
+    if (d === 1) return { fill: '#D9653F' };
+    if (d === 2) return { fill: '#C2472B' };
+    if (d === 3) return { fill: '#A83722' };
+    if (d === 5) return { fill: '#5E1610', stroke: '#F1E8D9', label: 'Stacking' };
+    if (d === CH - 1) return { fill: '#ECAB7E' };
+    if (d === CH - 2) return { fill: '#D9774C' };
+    if (d === CH - 3) return { fill: '#C55233' };
+    if (d === CH - 4) return { fill: '#AE3D25' };
+    if (d === CH - 5) return { fill: '#953020' };
+    if (d === CH - 7) return { fill: '#5E1610', stroke: '#F1E8D9', label: 'Emptying' };
+    return { fill: '#651912' };
+  };
+  const draw = (vertical) => {
+    // vertical: the same plan turned a quarter clockwise for phones, labels kept upright
+    const up = (x, y) => (vertical ? ` transform="rotate(-90 ${x} ${y})"` : '');
+    let out = vertical
+      ? `<svg viewBox="0 0 ${H} ${W}" xmlns="http://www.w3.org/2000/svg" font-family="Archivo, sans-serif"><g transform="translate(${H} 0) rotate(90)">`
+      : `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Archivo, sans-serif"><g>`;
+    const fs = vertical ? 1.5 : 1;
+    for (let i = 0; i < CH; i++) {
+      const pts = [], inner = [];
+      for (let k = 0; k <= 10; k++) {
+        const p = P(i * seg + (seg * k) / 10);
+        pts.push(`${(p.x + p.nx * hw).toFixed(1)},${(p.y + p.ny * hw).toFixed(1)}`);
+        inner.unshift(`${(p.x - p.nx * hw).toFixed(1)},${(p.y - p.ny * hw).toFixed(1)}`);
+      }
+      const st = state(i);
+      out += `<polygon points="${pts.join(' ')} ${inner.join(' ')}" fill="${st.fill}" stroke="${st.stroke || '#7A1D13'}" stroke-width="${st.stroke ? 2 : 3}" stroke-linejoin="round"/>`;
+      const m = P(i * seg + seg / 2);
+      const nx = m.x + m.nx * (hw + 20 * fs), ny = m.y + m.ny * (hw + 20 * fs);
+      out += `<text x="${nx.toFixed(1)}" y="${(ny + 4 * fs).toFixed(1)}"${up(nx.toFixed(1), ny.toFixed(1))} fill="#F1E8D9" fill-opacity=".8" font-size="${13 * fs}" text-anchor="middle" style="font-variant-numeric:tabular-nums">${i + 1}</text>`;
+      if (st.label) out += `<text x="${m.x.toFixed(1)}" y="${(m.y + 5 * fs).toFixed(1)}"${up(m.x.toFixed(1), m.y.toFixed(1))} fill="${st.ink || '#F1E8D9'}" font-size="${14 * fs}" font-weight="600" text-anchor="middle" style="font-stretch:80%">${st.label}</text>`;
+    }
+    const mx = (cx1 + cx2) / 2;
+    out += `<rect x="${cx1 + 40}" y="${cy - 8}" width="${straight - 80}" height="16" fill="none" stroke="#F1E8D9" stroke-opacity=".35"/>`;
+    out += `<rect x="${mx - 22}" y="${cy - 22}" width="44" height="44" fill="#7A1D13" stroke="#F1E8D9" stroke-opacity=".6"/>`;
+    if (!vertical) {
+      out += `<text x="${mx}" y="${cy + 46}" fill="#F1E8D9" fill-opacity=".85" font-size="13" text-anchor="middle">chimney and main flue</text>`;
+      out += `<text x="${mx}" y="${cy - R - hw - 30}" fill="#F1E8D9" font-size="14" text-anchor="middle">the fire travels clockwise, about 9 m a day</text>`;
+    } else {
+      out += `<text x="${mx + 70}" y="${cy + 6}"${up(mx + 70, cy)} fill="#F1E8D9" fill-opacity=".85" font-size="19" text-anchor="middle">chimney</text>`;
+    }
+    return out + `</g></svg>`;
+  };
+  document.getElementById('plan').innerHTML = `<div class="plan-h">${draw(false)}</div><div class="plan-v">${draw(true)}<p class="plan-cap">The fire travels clockwise, about 9&nbsp;m a day.</p></div>`;
+
+  /* sand-faced grain for the drawn brick faces */
+  const g = document.createElement('canvas'); g.width = 320; g.height = 97;
+  const c = g.getContext('2d');
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const id = c.createImageData(320, 97);
+  for (let i = 0; i < id.data.length; i += 4) { const v = 236 + rnd() * 19; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; }
+  c.putImageData(id, 0, 0);
+  for (let i = 0; i < 260; i++) { c.fillStyle = `rgba(40,16,10,${0.12 + rnd() * 0.3})`; c.beginPath(); c.arc(rnd() * 320, rnd() * 97, 0.4 + rnd() * 1.2, 0, 7); c.fill(); }
+  for (let i = 0; i < 1400; i++) { c.fillStyle = `rgba(255,240,225,${0.08 + rnd() * 0.18})`; c.fillRect(rnd() * 320, rnd() * 97, 1, 1); }
+  document.documentElement.style.setProperty('--grain', `url(${g.toDataURL()})`);
+
+  /* phones: each face sits directly above its grade */
+  const m = document.querySelector('.grades-m');
+  const faces = document.querySelectorAll('.laid .face');
+  document.querySelectorAll('.grade-row > div').forEach((d, i) => {
+    const w = document.createElement('div');
+    w.append(faces[i].cloneNode(), ...[...d.children].map((n) => n.cloneNode(true)));
+    m.append(w);
+  });
+})();
+</script>
+
 <script type="module">
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-/* ---------------------------------------------------------------- the brick, in mm */
-const L = 215, D = 102.5, H = 65, J = 10;
-const COLS = 6, COURSES = 12;
-
-const OPTIONS = {
-  bond: [
-    { id: 'stretcher', label: 'stretcher', name: 'Stretcher' },
-    { id: 'english',   label: 'English',   name: 'English' },
-    { id: 'flemish',   label: 'Flemish',   name: 'Flemish' },
-    { id: 'stack',     label: 'stack',     name: 'Stack' },
-  ],
-  blend: [
-    { id: 'kilnrun', label: 'kiln-run',       mix: [0.26, 0.5, 0.24] },
-    { id: 'heart',   label: 'heart-of-kiln',  mix: [0.08, 0.86, 0.06] },
-    { id: 'front',   label: 'front-of-kiln',  mix: [0.8, 0.2, 0] },
-    { id: 'fire',    label: 'fire-face',      mix: [0, 0.28, 0.72] },
-  ],
-  mortar: [
-    { id: 'lime',  label: 'lime',      color: '#c9bea9' },
-    { id: 'ash',   label: 'black ash', color: '#37302e' },
-    { id: 'buff',  label: 'buff sand', color: '#b8956a' },
-  ],
-};
-const SWATCH = { front: '#cf6d47', heart: '#a33626', fire: '#58221f' };
-const state = { bond: 'flemish', blend: 'kilnrun', mortar: 'lime' };
-const find = (key, id) => OPTIONS[key].find(o => o.id === id);
-
-/* Each course is a run of stretchers (S) and headers (H), clipped at the panel ends,
-   so the closers fall where a bricklayer would cut them. */
-function layout(bond, cols = COLS, courses = COURSES) {
-  const W = cols * (L + J) - J;
-  const rows = [];
-  for (let c = 0; c < courses; c++) {
-    let seq = ['S'], x = 0;
-    const odd = c % 2 === 1;
-    if (bond === 'stretcher') x = odd ? -(L + J) / 2 : 0;
-    if (bond === 'english') { if (odd) { seq = ['H']; x = -(D + J) / 2; } }
-    if (bond === 'flemish') { seq = ['S', 'H']; x = odd ? (L - D) / 2 - (L + J) : 0; }
-    const units = [];
-    let i = 0;
-    while (x < W) {
-      const t = seq[i % seq.length];
-      const len = t === 'S' ? L : D;
-      const x0 = Math.max(0, x), x1 = Math.min(W, x + len);
-      if (x1 - x0 >= 20) units.push({ t, x0, x1 });
-      x += len + J; i++;
-    }
-    rows.push(units);
-  }
-  return { W, Ht: courses * (H + J), rows, thick: (bond === 'english' || bond === 'flemish') ? L : D };
-}
-
-/* ---------------------------------------------------------------- scale drawings */
-function bondSVG(bond, { cols = 6, courses = 8, stroke = 'currentColor', fill = 'currentColor', fillOpacity = 0.22, sw = 1 } = {}) {
-  const { W, rows } = layout(bond, cols, courses);
-  const Ht = courses * (H + J) - J;
-  let r = '';
-  rows.forEach((units, c) => {
-    const y = Ht - (c * (H + J) + H);
-    units.forEach(u => {
-      r += `<rect x="${u.x0.toFixed(2)}" y="${y}" width="${(u.x1 - u.x0).toFixed(2)}" height="${H}" fill="${u.t === 'H' ? fill : 'none'}" fill-opacity="${u.t === 'H' ? fillOpacity : 0}" stroke="${stroke}" stroke-width="${sw}" vector-effect="non-scaling-stroke"/>`;
-    });
-  });
-  return `<svg viewBox="-2 -2 ${W + 4} ${Ht + 4}" role="img" aria-label="${find('bond', bond).name} bond elevation">${r}</svg>`;
-}
-
-const BOND_NOTES = {
-  stretcher: ['Half a brick thick, every joint over the middle of the brick below. The outer skin of every cavity wall since the 1930s.', '59'],
-  english: ['A course of headers, then a course of stretchers. Railway viaducts, canal bridges, mills: anything carrying load.', '119'],
-  flemish: ['Header and stretcher in every course, each header centred on the stretcher below. Georgian fronts and the best Potteries terraces.', '119'],
-  stack: ['Every joint in a straight line. Not structural on its own; for infill panels, with steel in the bed joints.', '59'],
-};
-document.getElementById('bondRow').innerHTML = OPTIONS.bond.map(b => `
-  <article class="bond">
-    ${bondSVG(b.id, { cols: 4, courses: 7, fillOpacity: 0.3 })}
-    <h3>${b.name}</h3>
-    <p>${BOND_NOTES[b.id][0]} <span class="count">${BOND_NOTES[b.id][1]} bricks a square metre${b.id === 'english' || b.id === 'flemish' ? ', one brick thick' : ''}.</span></p>
-    <button class="lay" type="button" data-bond="${b.id}">Lay the panel in ${b.label} bond</button>
-  </article>`).join('');
-
-/* ---------------------------------------------------------------- picks and menu */
-const menu = document.getElementById('menu');
-let openBtn = null;
-function chipFor(opt, key) {
-  if (key === 'bond') return bondSVG(opt.id, { cols: 3, courses: 4, stroke: '#20120f', fill: '#a52b21', fillOpacity: 0.85, sw: 1 });
-  if (key === 'blend') {
-    const [a, b] = [opt.mix[0], opt.mix[0] + opt.mix[1]];
-    return `<svg class="chip" viewBox="0 0 40 12" aria-hidden="true"><rect width="${40 * a}" height="12" fill="${SWATCH.front}"/><rect x="${40 * a}" width="${40 * (b - a)}" height="12" fill="${SWATCH.heart}"/><rect x="${40 * b}" width="${40 * (1 - b)}" height="12" fill="${SWATCH.fire}"/></svg>`;
-  }
-  return `<svg class="chip" viewBox="0 0 40 12" aria-hidden="true"><rect width="40" height="12" fill="${opt.color}" stroke="rgb(32 18 15 / .3)"/></svg>`;
-}
-function openMenu(btn) {
-  const key = btn.dataset.key;
-  menu.innerHTML = OPTIONS[key].map(o => `<button type="button" role="menuitemradio" aria-checked="${state[key] === o.id}" data-key="${key}" data-id="${o.id}">${chipFor(o, key)}<span>${key === 'bond' ? o.name : o.label[0].toUpperCase() + o.label.slice(1)}</span></button>`).join('');
-  const r = btn.getBoundingClientRect();
-  menu.classList.add('open');
-  const mw = menu.offsetWidth;
-  const left = Math.min(Math.max(12, r.left + window.scrollX), window.scrollX + document.documentElement.clientWidth - mw - 12);
-  menu.style.left = left + 'px';
-  menu.style.top = (r.bottom + window.scrollY + 8) + 'px';
-  btn.setAttribute('aria-expanded', 'true');
-  openBtn = btn;
-  (menu.querySelector('[aria-checked="true"]') || menu.querySelector('button')).focus({ preventScroll: true });
-}
-function closeMenu(focusBack = true) {
-  if (!openBtn) return;
-  menu.classList.remove('open');
-  openBtn.setAttribute('aria-expanded', 'false');
-  if (focusBack) openBtn.focus({ preventScroll: true });
-  openBtn = null;
-}
-document.querySelectorAll('.pick').forEach(btn => btn.addEventListener('click', e => {
-  e.stopPropagation();
-  if (openBtn === btn) return closeMenu();
-  closeMenu(false); openMenu(btn);
-}));
-menu.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  e.stopPropagation();
-  setState(b.dataset.key, b.dataset.id);
-  closeMenu();
-});
-menu.addEventListener('keydown', e => {
-  const items = [...menu.querySelectorAll('button')];
-  const i = items.indexOf(document.activeElement);
-  if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
-  if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
-  if (e.key === 'Escape' || e.key === 'Tab') { e.preventDefault(); closeMenu(); }
-});
-document.addEventListener('click', e => { if (openBtn && !menu.contains(e.target)) closeMenu(false); });
-window.addEventListener('resize', () => closeMenu(false));
-
-document.getElementById('bondRow').addEventListener('click', e => {
-  const b = e.target.closest('[data-bond]'); if (!b) return;
-  setState('bond', b.dataset.bond);
-  document.getElementById('top').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-});
-
-function describe() {
-  const bond = find('bond', state.bond).name, blend = find('blend', state.blend).label, mortar = find('mortar', state.mortar).label;
-  return { bond, blend, mortar, text: `${bond} bond, ${blend} reds, ${mortar} mortar.` };
-}
-function syncText() {
-  const d = describe();
-  document.querySelector('.pick[data-key="bond"]').textContent = d.bond;
-  document.querySelector('.pick[data-key="blend"]').textContent = d.blend;
-  document.querySelector('.pick[data-key="mortar"]').textContent = d.mortar;
-  document.getElementById('yoursText').textContent = d.text;
-  document.getElementById('yoursDrawing').innerHTML = bondSVG(state.bond, { cols: 3, courses: 5, stroke: '#20120f', fill: '#a52b21', fillOpacity: 0.9 });
-  document.getElementById('stage').setAttribute('aria-label', `A brick sample panel, 12 courses high, laid in ${d.bond} bond with ${d.blend} reds and ${d.mortar} mortar, standing on the floor in low side light.`);
-}
-let onChange = () => {};
-function setState(key, id) {
-  if (state[key] === id) return;
-  state[key] = id;
-  syncText();
-  onChange(key);
-}
-syncText();
-
-document.getElementById('orderForm').addEventListener('submit', e => {
-  e.preventDefault();
-  const f = e.target;
-  const missing = [...f.querySelectorAll('[required]')].filter(i => !i.value.trim());
-  const out = document.getElementById('sent');
-  if (missing.length) { out.textContent = `Add your ${missing.map(m => m.closest('label').firstChild.textContent.trim().toLowerCase()).join(', ')} and we can book it in.`; missing[0].focus(); return; }
-  out.textContent = `This is a concept page, so nothing was sent. In production: ${describe().text} booked against the 12 January firing.`;
-});
-
-/* ---------------------------------------------------------------- 3D panel */
-const stage = document.getElementById('stage');
-const canvas = document.getElementById('wall');
+const BL = 0.215, BW = 0.1025, BH = 0.065, J = 0.010, MOD = BL + J, CRS = BH + J, THICK = 2 * BW + J;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-let renderer;
-try {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-} catch (err) {
-  stage.insertAdjacentHTML('beforeend', `<div class="fallback">${bondSVG(state.bond, { cols: 6, courses: 12 })}</div>`);
+// mulberry32: a plain LCG laid out row by row shows vertical banding on large textures
+function rng(seed) {
+  let a = seed >>> 0;
+  return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+function pick(pal, r) { const tot = pal.reduce((a, p) => a + p[1], 0); let x = r() * tot; for (const [c, w] of pal) { if ((x -= w) <= 0) return c; } return pal[0][0]; }
+function valueNoise(seed) {
+  const r = rng(seed), N = 64, t = new Float32Array(N * N).map(() => r());
+  const at = (x, y) => t[((y % N + N) % N) * N + ((x % N + N) % N)];
+  return (x, y) => {
+    const xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi;
+    const sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
+    const a = at(xi, yi) + (at(xi + 1, yi) - at(xi, yi)) * sx;
+    const b = at(xi, yi + 1) + (at(xi + 1, yi + 1) - at(xi, yi + 1)) * sx;
+    return a + (b - a) * sy;
+  };
 }
 
-if (renderer) {
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setClearColor(0x000000, 0);
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
+/* fired-clay surface: mottle, iron spots, sand grains, the odd crease; kiss marks where it touched its neighbour in the stack */
+function clayTextures(seed, w = 1024, h = 320, opts = {}) {
+  const r = rng(seed), n1 = valueNoise(seed + 3), n2 = valueNoise(seed + 9);
+  const cm = document.createElement('canvas'); cm.width = w; cm.height = h; const c = cm.getContext('2d');
+  const cb = document.createElement('canvas'); cb.width = w; cb.height = h; const b = cb.getContext('2d');
+  const id = c.createImageData(w, h), bd = b.createImageData(w, h);
+  const k = 8 / w;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = (y * w + x) * 4;
+    const mott = n1(x * k * 1.6, y * k * 1.6) * 0.55 + n2(x * k * 5, y * k * 5) * 0.3 + n2(x * k * 19, y * k * 19) * 0.15;
+    const v = 190 + mott * 64 + r() * 5;
+    id.data[i] = Math.min(255, v + 4); id.data[i + 1] = v; id.data[i + 2] = v - 3; id.data[i + 3] = 255;
+    const bv = 128 + (r() - 0.5) * 70 + (n2(x * k * 12, y * k * 12) - 0.5) * 50;
+    bd.data[i] = bd.data[i + 1] = bd.data[i + 2] = bv; bd.data[i + 3] = 255;
+  }
+  c.putImageData(id, 0, 0); b.putImageData(bd, 0, 0);
+  if (opts.kiss) {
+    c.save(); c.filter = 'blur(18px)'; c.fillStyle = `rgba(60,18,14,${0.18 + r() * 0.14})`;
+    const x0 = r() * w * 0.7; c.fillRect(x0, -20, w * (0.12 + r() * 0.16), h + 40); c.restore();
+  }
+  if (opts.flash) {
+    c.save(); c.filter = 'blur(40px)'; c.fillStyle = `rgba(55,15,20,${0.22 + r() * 0.15})`; c.fillRect(-60, -40, w * 0.28, h + 80); c.restore();
+  }
+  c.save(); c.filter = 'blur(10px)';
+  for (let i = 0; i < 9; i++) { c.fillStyle = `rgba(250,215,165,${0.06 + r() * 0.08})`; c.beginPath(); c.ellipse(r() * w, r() * h, 20 + r() * w * 0.08, 8 + r() * h * 0.12, r(), 0, 7); c.fill(); }
+  c.restore();
+  for (let i = 0; i < w * 1.6; i++) {
+    const x = r() * w, y = r() * h, rad = 0.5 + r() * r() * 3;
+    c.fillStyle = `rgba(32,10,6,${0.25 + r() * 0.5})`; c.beginPath(); c.arc(x, y, rad, 0, 7); c.fill();
+    b.fillStyle = 'rgba(0,0,0,.6)'; b.beginPath(); b.arc(x, y, rad * 1.15, 0, 7); b.fill();
+  }
+  for (let i = 0; i < w * 0.6; i++) { const x = r() * w, y = r() * h; c.fillStyle = `rgba(255,232,205,${0.2 + r() * 0.35})`; c.fillRect(x, y, 1.4, 1.4); b.fillStyle = 'rgba(255,255,255,.7)'; b.fillRect(x, y, 1.6, 1.6); }
+  for (let i = 0; i < 3; i++) {
+    b.strokeStyle = 'rgba(0,0,0,.45)'; b.lineWidth = 1.2; b.beginPath();
+    let x = r() * w, y = r() * h; b.moveTo(x, y);
+    for (let s = 0; s < 6; s++) { x += (r() - 0.3) * 40; y += (r() - 0.5) * 12; b.lineTo(x, y); }
+    b.stroke();
+  }
+  const map = new THREE.CanvasTexture(cm); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
+  const bump = new THREE.CanvasTexture(cb); bump.anisotropy = 8;
+  return { map, bump };
+}
+
+const STAMP_PATHS = [
+  'M27 22.25a6.25 9.25 0 1 0 12.5 0a6.25 9.25 0 1 0 -12.5 0',
+  'M47 31.6V13h6.6a4.9 4.9 0 0 1 0 9.8H47M52.4 22.8l6 8.8',
+  'M66 31.9V13.3h6.6a4.9 4.9 0 0 1 0 9.8H66M71.4 23.1l6 8.8',
+  'M85.6 31.6V13',
+  'M93.6 31.6V13.2l11.6 18.4V13',
+];
+
+function softShadowTexture() {
+  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128; const c = cv.getContext('2d');
+  c.filter = 'blur(14px)'; c.fillStyle = '#000'; c.fillRect(40, 40, 176, 48);
+  return new THREE.CanvasTexture(cv);
+}
+
+function baseRenderer(canvas, exposure) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMappingExposure = exposure;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(18, 1, 0.1, 60);
-
-  /* environment: the room this panel stands in is red, lit by one door */
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const envScene = new THREE.Scene();
-  const room = new THREE.Mesh(new THREE.BoxGeometry(24, 12, 24), new THREE.MeshBasicMaterial({ color: new THREE.Color('#a52b21').multiplyScalar(0.85), side: THREE.BackSide }));
-  room.position.y = 5; envScene.add(room);
-  const door = new THREE.Mesh(new THREE.PlaneGeometry(5, 7), new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(9, 7.4, 5.6) }));
-  door.position.set(-11, 3.5, 4); door.lookAt(0, 1, 0); envScene.add(door);
-  const bounce = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), new THREE.MeshBasicMaterial({ color: new THREE.Color('#b3321f').multiplyScalar(1.1) }));
-  bounce.rotation.x = -Math.PI / 2; bounce.position.y = -0.9; envScene.add(bounce);
-  scene.environment = pmrem.fromScene(envScene, 0.035).texture;
-  scene.environmentIntensity = 0.6;
-
-  /* the one light: low morning sun through the shed door, raking across the face */
-  const key = new THREE.DirectionalLight(0xffe0c2, 4.4);
-  key.position.set(-3.9, 2.2, 0.95);
-  key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048);
-  Object.assign(key.shadow.camera, { left: -1.5, right: 1.5, top: 1.5, bottom: -1.5, near: 0.5, far: 12 });
-  key.shadow.bias = -0.0003;
-  key.shadow.normalBias = 0.012;
-  key.shadow.radius = 3;
-  scene.add(key);
-
-  /* floor: the page itself, so only the shadow is drawn */
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ color: 0x2a0705, opacity: 0.5 }));
-  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-
-  /* ------------ procedural sand-faced surface: folds from the throw, pits, sand */
-  const TEX = 1024;
-  function makeSurface() {
-    const c = document.createElement('canvas'); c.width = c.height = TEX;
-    const g = c.getContext('2d');
-    g.fillStyle = '#808080'; g.fillRect(0, 0, TEX, TEX);
-    const rnd = mulberry(7);
-    const wrapDraw = fn => { for (const dx of [-TEX, 0, TEX]) for (const dy of [-TEX, 0, TEX]) { g.save(); g.translate(dx, dy); fn(); g.restore(); } };
-    // broad undulation of a hand-thrown face
-    for (let i = 0; i < 70; i++) {
-      const x = rnd() * TEX, y = rnd() * TEX, r = 40 + rnd() * 140, v = rnd() < 0.5 ? 0 : 255;
-      wrapDraw(() => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${v},${v},${v},0.10)`); gr.addColorStop(1, `rgba(${v},${v},${v},0)`); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); });
-    }
-    // creases: long folds where the clot rolled into the mould, blurred once as a layer
-    const cc = document.createElement('canvas'); cc.width = cc.height = TEX; const cg = cc.getContext('2d');
-    cg.lineCap = 'round';
-    for (let i = 0; i < 16; i++) {
-      const x = rnd() * TEX, y = rnd() * TEX, a = (rnd() - 0.5) * 0.9, len = 160 + rnd() * 360;
-      const pts = [[x, y]];
-      for (let k = 1; k <= 4; k++) pts.push([x + Math.cos(a) * len * k / 4 + (rnd() - 0.5) * 30, y + Math.sin(a) * len * k / 4 + (rnd() - 0.5) * 30]);
-      const w = 7 + rnd() * 12;
-      for (const dx of [-TEX, 0, TEX]) for (const dy of [-TEX, 0, TEX]) {
-        const line = (ox, oy) => { cg.beginPath(); cg.moveTo(pts[0][0] + dx + ox, pts[0][1] + dy + oy); for (let k = 1; k < pts.length; k++) cg.lineTo(pts[k][0] + dx + ox, pts[k][1] + dy + oy); cg.stroke(); };
-        cg.strokeStyle = 'rgba(0,0,0,0.42)'; cg.lineWidth = w; line(0, 0);
-        cg.strokeStyle = 'rgba(255,255,255,0.3)'; cg.lineWidth = w * 0.7; line(-3, -4);
-      }
-    }
-    g.filter = 'blur(5px)';
-    for (const dx of [-TEX, 0, TEX]) for (const dy of [-TEX, 0, TEX]) g.drawImage(cc, dx, dy);
-    g.filter = 'none';
-    // pits
-    for (let i = 0; i < 700; i++) {
-      const x = rnd() * TEX, y = rnd() * TEX, r = 0.8 + rnd() * rnd() * 3.5;
-      g.fillStyle = `rgba(0,0,0,${0.22 + rnd() * 0.3})`; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
-    }
-    const img = g.getImageData(0, 0, TEX, TEX).data;
-    // tone: firing mottle and kiss marks, the dark bands where neighbours shielded the face
-    const tc = document.createElement('canvas'); tc.width = tc.height = TEX; const tg = tc.getContext('2d');
-    tg.fillStyle = '#fff'; tg.fillRect(0, 0, TEX, TEX);
-    const tWrap = fn => { for (const dx of [-TEX, 0, TEX]) for (const dy of [-TEX, 0, TEX]) { tg.save(); tg.translate(dx, dy); fn(); tg.restore(); } };
-    for (let i = 0; i < 90; i++) {
-      const x = rnd() * TEX, y = rnd() * TEX, r = 30 + rnd() * 160, dark = rnd() < 0.7;
-      tWrap(() => { const gr = tg.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, dark ? 'rgba(70,25,12,0.12)' : 'rgba(255,230,200,0.12)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); tg.fillStyle = gr; tg.fillRect(x - r, y - r, r * 2, r * 2); });
-    }
-    const bc = document.createElement('canvas'); bc.width = bc.height = TEX; const bg = bc.getContext('2d');
-    for (let i = 0; i < 4; i++) {
-      const x = rnd() * TEX, y = rnd() * TEX, a = -0.5 + rnd() * 1.6, w = 50 + rnd() * 60, o = 0.14 + rnd() * 0.12;
-      for (const dx of [-TEX, 0, TEX]) for (const dy of [-TEX, 0, TEX]) { bg.save(); bg.translate(x + dx, y + dy); bg.rotate(a); bg.fillStyle = `rgba(50,14,12,${o})`; bg.fillRect(-260, -w / 2, 520, w); bg.restore(); }
-    }
-    tg.filter = 'blur(10px)';
-    for (const dx of [-TEX, 0, TEX]) for (const dy of [-TEX, 0, TEX]) tg.drawImage(bc, dx, dy);
-    tg.filter = 'none';
-    const tone = tg.getImageData(0, 0, TEX, TEX).data;
-    const h = new Float32Array(TEX * TEX);
-    for (let i = 0; i < h.length; i++) h[i] = img[i * 4] / 255 + (rnd() - 0.5) * 0.09 + (rnd() < 0.03 ? 0.08 : 0);
-
-    // normal map
-    const nc = document.createElement('canvas'); nc.width = nc.height = TEX;
-    const ng = nc.getContext('2d'); const nd = ng.createImageData(TEX, TEX);
-    // albedo (speckle) and roughness
-    const ac = document.createElement('canvas'); ac.width = ac.height = TEX;
-    const ag = ac.getContext('2d'); const ad = ag.createImageData(TEX, TEX);
-    const rc = document.createElement('canvas'); rc.width = rc.height = TEX;
-    const rg = rc.getContext('2d'); const rd = rg.createImageData(TEX, TEX);
-    const S = 9;
-    for (let y = 0; y < TEX; y++) for (let x = 0; x < TEX; x++) {
-      const i = y * TEX + x;
-      const hx = h[y * TEX + ((x + 1) % TEX)] - h[y * TEX + ((x - 1 + TEX) % TEX)];
-      const hy = h[((y + 1) % TEX) * TEX + x] - h[((y - 1 + TEX) % TEX) * TEX + x];
-      let nx = -hx * S, ny = hy * S, nz = 1; const l = Math.hypot(nx, ny, nz); nx /= l; ny /= l; nz /= l;
-      nd.data[i * 4] = (nx * 0.5 + 0.5) * 255; nd.data[i * 4 + 1] = (ny * 0.5 + 0.5) * 255; nd.data[i * 4 + 2] = (nz * 0.5 + 0.5) * 255; nd.data[i * 4 + 3] = 255;
-      const speck = rnd(); const base = 0.86 + (h[i] - 0.5) * 0.35;
-      const a = Math.max(0, Math.min(1, speck < 0.025 ? base * 0.55 : speck > 0.985 ? base * 1.18 : base));
-      ad.data[i * 4] = a * tone[i * 4]; ad.data[i * 4 + 1] = a * tone[i * 4 + 1]; ad.data[i * 4 + 2] = a * tone[i * 4 + 2]; ad.data[i * 4 + 3] = 255;
-      const ro = 0.82 + (0.5 - h[i]) * 0.25 + (rnd() - 0.5) * 0.06;
-      rd.data[i * 4] = rd.data[i * 4 + 1] = rd.data[i * 4 + 2] = Math.max(0, Math.min(1, ro)) * 255; rd.data[i * 4 + 3] = 255;
-    }
-    ng.putImageData(nd, 0, 0); ag.putImageData(ad, 0, 0); rg.putImageData(rd, 0, 0);
-    const mk = (cv, srgb) => { const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; return t; };
-    return { normal: mk(nc), albedo: mk(ac, true), rough: mk(rc) };
-  }
-  function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-
-  const surf = makeSurface();
-  const brickMat = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff, vertexColors: true, map: surf.albedo, normalMap: surf.normal, normalScale: new THREE.Vector2(1.25, 1.25),
-    roughnessMap: surf.rough, roughness: 1, metalness: 0, sheen: 0.35, sheenRoughness: 0.9, sheenColor: new THREE.Color('#e8b9a0'),
-  });
-  function makeGrain() {
-    const N = 256, c = document.createElement('canvas'); c.width = c.height = N;
-    const g = c.getContext('2d'), d = g.createImageData(N, N), rnd = mulberry(91), h = new Float32Array(N * N);
-    for (let i = 0; i < h.length; i++) h[i] = rnd() * 0.7 + (rnd() < 0.06 ? 0.6 : 0);
-    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-      const i = y * N + x, hx = h[y * N + (x + 1) % N] - h[y * N + (x - 1 + N) % N], hy = h[((y + 1) % N) * N + x] - h[((y - 1 + N) % N) * N + x];
-      let nx = -hx * 1.6, ny = hy * 1.6, nz = 1; const l = Math.hypot(nx, ny, nz);
-      d.data[i * 4] = (nx / l * 0.5 + 0.5) * 255; d.data[i * 4 + 1] = (ny / l * 0.5 + 0.5) * 255; d.data[i * 4 + 2] = (nz / l * 0.5 + 0.5) * 255; d.data[i * 4 + 3] = 255;
-    }
-    g.putImageData(d, 0, 0);
-    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; return t;
-  }
-  const mortarTex = makeGrain(); mortarTex.repeat.set(14, 10);
-  const mortarMat = new THREE.MeshStandardMaterial({ color: find('mortar', state.mortar).color, roughness: 1, metalness: 0, normalMap: mortarTex, normalScale: new THREE.Vector2(0.6, 0.6) });
-
-  /* contact shadow where the panel meets the floor */
-  function contactTexture() {
-    const c = document.createElement('canvas'); c.width = 256; c.height = 128; const g = c.getContext('2d');
-    g.filter = 'blur(14px)'; g.fillStyle = 'rgba(0,0,0,1)'; g.fillRect(40, 44, 176, 40);
-    const t = new THREE.CanvasTexture(c); return t;
-  }
-  const contact = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: contactTexture(), color: 0x2a0705, transparent: true, opacity: 0.55, depthWrite: false }));
-  contact.rotation.x = -Math.PI / 2; contact.position.y = 0.0015; contact.renderOrder = 1;
-
-  const panel = new THREE.Group(); scene.add(panel);
-  let bricks = [], mortar = null, layStart = 0, layDur = 0, courseStart = [];
-  const colorFor = (rnd, cls) => {
-    const sets = { front: ['#c4704f', '#cc7d5c', '#b86545', '#c87552'], heart: ['#9f3e2e', '#953729', '#a84634', '#9a3b2c'], fire: ['#5c2a27', '#4e2321', '#683028', '#562624'] };
-    const c = new THREE.Color(sets[cls][Math.floor(rnd() * 4)]);
-    const hsl = {}; c.getHSL(hsl); c.setHSL(hsl.h + (rnd() - 0.5) * 0.012, hsl.s * (0.92 + rnd() * 0.16), hsl.l * (0.94 + rnd() * 0.12));
-    return c;
-  };
-  const geoCache = new Map();
-
-  function build(animate) {
-    for (const b of bricks) { b.mesh.geometry.dispose(); panel.remove(b.mesh); }
-    if (mortar) { mortar.geometry.dispose(); panel.remove(mortar); }
-    panel.remove(contact);
-    bricks = [];
-    const lay = layout(state.bond);
-    const m = 0.001, W = lay.W * m, T = lay.thick * m, top = lay.Ht * m;
-    const mix = find('blend', state.blend).mix;
-    const rnd = mulberry(state.bond.length * 131 + state.blend.length * 17 + 3);
-    const pickCls = () => { const r = rnd(); return r < mix[0] ? 'front' : r < mix[0] + mix[1] ? 'heart' : 'fire'; };
-
-    const mg = new THREE.BoxGeometry(W - 0.006, top, T - 0.018); mg.translate(0, top / 2, -T / 2);
-    mortar = new THREE.Mesh(mg, mortarMat); mortar.receiveShadow = true; mortar.castShadow = true;
-    panel.add(mortar);
-    contact.scale.set(W * 1.45, T * 4.2 + 0.3, 1); contact.position.z = -T / 2; panel.add(contact);
-
-    const addBrick = (len, depth, cx, cy, cz, cls, course, order) => {
-      const geo = new RoundedBoxGeometry(len, H * m, depth, 2, 0.0045);
-      const pos = geo.attributes.position, nor = geo.attributes.normal, uv = geo.attributes.uv;
-      const ou = rnd() * 4, ov = rnd() * 4, SC = 1 / 0.42;
-      const col = colorFor(rnd, cls), flash = (rnd() - 0.5) * (cls === 'fire' ? 0.5 : 0.22), cols = new Float32Array(pos.count * 3);
-      for (let i = 0; i < pos.count; i++) {
-        const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), ax = Math.abs(nor.getX(i)), ay = Math.abs(nor.getY(i)), az = Math.abs(nor.getZ(i));
-        if (az >= ax && az >= ay) uv.setXY(i, x * SC + ou, y * SC + ov); else if (ay >= ax) uv.setXY(i, x * SC + ou, z * SC + ov); else uv.setXY(i, z * SC + ou, y * SC + ov);
-        const k = 1 + flash * (x / len);
-        cols[i * 3] = col.r * k; cols[i * 3 + 1] = col.g * k; cols[i * 3 + 2] = col.b * k;
-      }
-      geo.setAttribute('color', new THREE.BufferAttribute(cols, 3));
-      const mesh = new THREE.Mesh(geo, brickMat);
-      mesh.castShadow = true; mesh.receiveShadow = true;
-      mesh.position.set(cx, cy, cz + (rnd() - 0.5) * 0.0024);
-      mesh.rotation.set((rnd() - 0.5) * 0.008, (rnd() - 0.5) * 0.01, (rnd() - 0.5) * 0.006);
-      panel.add(mesh);
-      bricks.push({ mesh, y: mesh.position.y, course, order });
-    };
-
-    lay.rows.forEach((units, c) => {
-      const cy = (J + c * (H + J) + H / 2) * m - J * m;
-      units.forEach((u, k) => {
-        const len = (u.x1 - u.x0) * m, cx = ((u.x0 + u.x1) / 2) * m - W / 2;
-        const cls = pickCls();
-        if (u.t === 'H') addBrick(len, L * m, cx, cy + J * m, -L * m / 2, cls, c, k);
-        else {
-          addBrick(len, D * m, cx, cy + J * m, -D * m / 2, cls, c, k);
-          if (lay.thick === L) addBrick(len, D * m, cx, cy + J * m, -(D + J + D / 2) * m, pickCls(), c, k);
-        }
-      });
-    });
-    panel.position.set(W * 0.04, 0, T / 2);
-    courseStart = lay.rows.map((_, c) => c * (reduce || !animate ? 0 : 92));
-    layDur = reduce || !animate ? 0 : 300;
-    renderer.compile(scene, camera);
-    layStart = null;
-    needs = true;
-  }
-
-  /* drag to turn the panel in the light */
-  let yaw = 0.42, yawTarget = 0.42, dragX = null;
-  stage.addEventListener('pointerdown', e => { dragX = e.clientX; stage.classList.add('dragging'); stage.setPointerCapture(e.pointerId); });
-  stage.addEventListener('pointermove', e => { if (dragX === null) return; yawTarget = Math.max(-0.7, Math.min(0.75, yawTarget + (e.clientX - dragX) * 0.006)); dragX = e.clientX; needs = true; });
-  const endDrag = () => { dragX = null; stage.classList.remove('dragging'); };
-  stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', endDrag);
-  stage.tabIndex = 0;
-  stage.addEventListener('keydown', e => {
-    if (e.key === 'ArrowLeft') { yawTarget = Math.max(-0.7, yawTarget - 0.12); needs = true; }
-    if (e.key === 'ArrowRight') { yawTarget = Math.min(0.75, yawTarget + 0.12); needs = true; }
-  });
-
-  /* framing */
-  let mobile = false;
-  function resize() {
-    const w = stage.clientWidth, h = stage.clientHeight;
-    renderer.setSize(w, h, false);
-    mobile = w < 761;
-    camera.aspect = w / h;
-    const az = -0.42, el = mobile ? 0.17 : 0.2;
-    const r = mobile ? 1.62 / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect) + 0.6 : 6.0;
-    camera.position.set(Math.sin(az) * r * Math.cos(el), 0.45 + Math.sin(el) * r, Math.cos(az) * r * Math.cos(el));
-    camera.lookAt(0, mobile ? 0.42 : 0.46, 0);
-    if (mobile) camera.clearViewOffset();
-    else camera.setViewOffset(w, h, -w * 0.205, -h * 0.125, w, h);
-    camera.updateProjectionMatrix();
-    needs = true;
-  }
-
-  let needs = true, visible = true;
-  new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(stage);
-  const ease = t => 1 - Math.pow(1 - t, 3);
-  function tick(now) {
-    requestAnimationFrame(tick);
-    if (!visible) return;
-    let animating = false;
-    if (layStart === null) layStart = now;
-    const t = now - layStart;
-    let mortarTop = 0;
-    for (const b of bricks) {
-      const s = courseStart[b.course] + b.order * 22;
-      const p = layDur ? Math.min(1, Math.max(0, (t - s) / layDur)) : 1;
-      b.mesh.visible = layDur ? t >= s : true;
-      b.mesh.position.y = b.y + (1 - ease(p)) * 0.11;
-      if (p < 1) animating = true;
-      if (b.mesh.visible) mortarTop = Math.max(mortarTop, (p >= 1 ? (b.course + 1) * (H + J) : b.course * (H + J) + J) * 0.001);
-    }
-    if (mortar) mortar.scale.y = Math.max(0.0001, Math.min(1, mortarTop / (COURSES * (H + J) * 0.001)));
-    const dy = yawTarget - yaw;
-    if (Math.abs(dy) > 0.0005) { yaw += dy * (reduce ? 1 : 0.12); animating = true; }
-    panel.rotation.y = yaw;
-    if (animating || needs) { renderer.render(scene, camera); needs = animating; }
-  }
-
-  onChange = key => {
-    if (key === 'mortar') { mortarMat.color.set(find('mortar', state.mortar).color); needs = true; return; }
-    build(true);
-  };
-
-  window.addEventListener('resize', resize);
-  new ResizeObserver(resize).observe(stage);
-  resize();
-  build(true);
-  requestAnimationFrame(tick);
+  renderer.setClearColor(0x000000, 0);
+  return renderer;
 }
+
+/* ================= HERO: one brick, frog up, stamped ================= */
+function heroBrick(canvas) {
+  const renderer = baseRenderer(canvas, 1.0);
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.22;
+  const camera = new THREE.PerspectiveCamera(20, 1, 0.05, 20);
+
+  const rim = new THREE.DirectionalLight(0xffb070, 2.2);
+  rim.position.set(-1.6, 1.5, -1.9); scene.add(rim);
+  const key = new THREE.DirectionalLight(0xffc48c, 6.4);
+  key.castShadow = true;
+  key.shadow.mapSize.set(4096, 4096);
+  key.shadow.bias = -0.0002; key.shadow.normalBias = 0.0009;
+  Object.assign(key.shadow.camera, { left: -0.24, right: 0.24, top: 0.24, bottom: -0.24, near: 1.2, far: 4 });
+  scene.add(key, key.target);
+  scene.add(new THREE.HemisphereLight(0xffeadb, 0x9a2a16, 0.3));
+
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.ShadowMaterial({ color: 0x3a0904, opacity: 0.46 }));
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  const contact = new THREE.Mesh(new THREE.PlaneGeometry(BL * 1.32, BW * 1.9), new THREE.MeshBasicMaterial({ map: softShadowTexture(), transparent: true, opacity: 0.7, color: 0x2a0603, depthWrite: false }));
+  contact.rotation.x = -Math.PI / 2; contact.position.y = 0.0006;
+
+  // the top face as a height field: arris, sloped frog, raised ORRIN on the frog floor
+  const L = BL, W = BW, H = BH, AR = 0.0022;
+  const FW = 0.150, FH = 0.055, FR = 0.012, SL = 0.0085, FD = 0.0105, LH = 0.0023;
+  const PX = 6, cw = Math.round(215 * PX), ch = Math.round(102.5 * PX);
+  const lc = document.createElement('canvas'); lc.width = cw; lc.height = ch;
+  const g = lc.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, cw, ch);
+  g.filter = 'blur(2px)'; g.save(); g.translate(cw / 2, ch / 2); g.scale(PX * 1.27, PX * 1.27); g.translate(-66.3, -22.4);
+  g.strokeStyle = '#fff'; g.lineWidth = 3.6; g.lineJoin = 'round';
+  for (const d of STAMP_PATHS) g.stroke(new Path2D(d));
+  g.restore();
+  const ld = g.getImageData(0, 0, cw, ch).data;
+  const letter = (x, z) => {
+    const px = Math.min(cw - 1, Math.max(0, Math.round((x + L / 2) * 1000 * PX)));
+    const pz = Math.min(ch - 1, Math.max(0, Math.round((z + W / 2) * 1000 * PX)));
+    return ld[(pz * cw + px) * 4] / 255;
+  };
+  const sd = (x, z) => { const qx = Math.abs(x) - FW / 2 + FR, qz = Math.abs(z) - FH / 2 + FR; return Math.min(Math.max(qx, qz), 0) + Math.hypot(Math.max(qx, 0), Math.max(qz, 0)) - FR; };
+  const frog = (x, z) => { const t = Math.min(1, Math.max(0, -sd(x, z) / SL)); return t * 0.75 + t * t * (3 - 2 * t) * 0.25; };
+  const vn = valueNoise(41);
+  const height = (x, z) => {
+    const e = Math.min(L / 2 - Math.abs(x), W / 2 - Math.abs(z));
+    const fall = e < AR ? AR - Math.sqrt(Math.max(0, AR * AR - (AR - e) ** 2)) : 0;
+    const f = frog(x, z);
+    const lt = f > 0.97 ? letter(x, z) : 0;
+    return H - fall - FD * f + LH * lt + (vn(x * 70, z * 70) - 0.5) * 0.0005 * (e < AR ? e / AR : 1);
+  };
+  const top = new THREE.PlaneGeometry(L, W, 520, 248); top.rotateX(-Math.PI / 2);
+  const pos = top.attributes.position;
+  for (let i = 0; i < pos.count; i++) pos.setY(i, height(pos.getX(i), pos.getZ(i)));
+  top.computeVertexNormals();
+
+  // top colour: same clay, a little darker and dustier inside the frog
+  const tm = clayTextures(17, 1290, 615);
+  const tcv = tm.map.image, tc = tcv.getContext('2d'), tid = tc.getImageData(0, 0, cw, ch);
+  for (let py = 0; py < ch; py++) for (let px = 0; px < cw; px++) {
+    const x = px / PX / 1000 - L / 2, z = py / PX / 1000 - W / 2, f = frog(x, z), i = (py * cw + px) * 4;
+    const k = 1 - 0.16 * f;
+    tid.data[i] *= k; tid.data[i + 1] *= k; tid.data[i + 2] *= k;
+  }
+  tc.putImageData(tid, 0, 0); tm.map.needsUpdate = true;
+
+  const clay = '#8E2B1C';
+  const topMat = new THREE.MeshStandardMaterial({ color: clay, map: tm.map, bumpMap: tm.bump, bumpScale: 1.6, roughness: 0.9 });
+  const sideTex = clayTextures(23, 2048, 620);
+  const sideMat = new THREE.MeshStandardMaterial({ color: clay, map: sideTex.map, bumpMap: sideTex.bump, bumpScale: 2.6, roughness: 0.9 });
+  const endTex = clayTextures(37, 1024, 620);
+  const endMat = new THREE.MeshStandardMaterial({ color: '#7E2619', map: endTex.map, bumpMap: endTex.bump, bumpScale: 2.6, roughness: 0.9 });
+  const hidden = new THREE.MeshBasicMaterial({ visible: false });
+  const body = new THREE.BoxGeometry(L, H - AR, W); body.translate(0, (H - AR) / 2, 0);
+
+  const brick = new THREE.Group();
+  const topMesh = new THREE.Mesh(top, topMat), bodyMesh = new THREE.Mesh(body, [endMat, endMat, hidden, sideMat, sideMat, sideMat]);
+  [topMesh, bodyMesh].forEach((m) => { m.castShadow = true; brick.add(m); });
+  topMesh.receiveShadow = true;
+  brick.add(contact);
+  brick.rotation.y = -0.52;
+  scene.add(brick);
+
+  const target = new THREE.Vector3(0, 0.03, 0);
+  let az = -2.75, el = 0.1, azAim = -1.95;
+  const setKey = () => { const d = 2.4; key.position.set(d * Math.cos(el) * Math.sin(az), d * Math.sin(el), d * Math.cos(el) * Math.cos(az)); key.target.position.copy(target); };
+
+  function frame() {
+    const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false); camera.aspect = w / h;
+    const wide = w > 860;
+    const d = wide ? 0.98 : 0.8, e = wide ? 0.6 : 0.66, a = 0.12;
+    camera.fov = wide ? 19 : 24;
+    camera.position.set(d * Math.cos(e) * Math.sin(a), d * Math.sin(e), d * Math.cos(e) * Math.cos(a));
+    camera.lookAt(target);
+    if (wide) camera.setViewOffset(w, h, -w * 0.215, -h * 0.035, w, h); else camera.setViewOffset(w, h, w * 0.09, h * 0.04, w, h);
+    camera.updateProjectionMatrix();
+  }
+
+  let raf = 0, visible = true;
+  const t0 = performance.now() + 250;
+  function loop(now) {
+    raf = 0;
+    const t = reduce ? 1 : Math.min(1, Math.max(0, (now - t0) / 2600));
+    const ez = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const baseAz = -2.75 + (-1.95 + 2.75) * ez, baseEl = 0.1 + (0.4 - 0.1) * ez;
+    const aim = baseAz + (azAim + 1.95);
+    const naz = az + (aim - az) * (reduce ? 1 : 0.12), nel = baseEl;
+    const moving = t < 1 || Math.abs(naz - az) > 1e-4;
+    az = naz; el = nel; setKey();
+    renderer.render(scene, camera);
+    if (moving && visible) raf = requestAnimationFrame(loop);
+  }
+  const kick = () => { if (!raf && visible) raf = requestAnimationFrame(loop); };
+  new ResizeObserver(() => { frame(); kick(); }).observe(canvas);
+  new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) kick(); }).observe(canvas);
+  return { aim(dx) { azAim = -1.95 + dx; kick(); } };
+}
+
+/* ================= ORDER: the sample panel, re-laid by bond ================= */
+const PALETTES = {
+  red:     [['#922F21', 26], ['#9C3423', 20], ['#86291E', 16], ['#A63D28', 12], ['#79271F', 10], ['#652421', 6], ['#AE4630', 5], ['#8B3A2A', 5]],
+  samel:   [['#C9775A', 30], ['#D2866A', 20], ['#BC6A4E', 20], ['#DB9677', 12], ['#B05A42', 10], ['#A3361F', 4]],
+  brindle: [['#86301F', 22], ['#6C2820', 22], ['#56231F', 18], ['#9A3A27', 14], ['#45201F', 12], ['#A8462E', 8]],
+  clinker: [['#3A2223', 30], ['#2E1F22', 24], ['#4A2626', 18], ['#5C2B25', 12], ['#282024', 10], ['#6B2A22', 4]],
+};
+const MORTARS = { lime: '#B3A68F', grey: '#85807A', dark: '#352B28' };
+
+function mortarTextures() {
+  const r = rng(77), w = 512, cv = document.createElement('canvas'); cv.width = cv.height = w;
+  const c = cv.getContext('2d'), id = c.createImageData(w, w);
+  for (let i = 0; i < w * w; i++) { const v = 200 + r() * 55; id.data.set([v, v, v - 6, 255], i * 4); }
+  c.putImageData(id, 0, 0);
+  for (let i = 0; i < 2600; i++) { c.fillStyle = `rgba(${r() < 0.5 ? '60,45,35' : '255,250,240'},${0.2 + r() * 0.4})`; c.fillRect(r() * w, r() * w, 1.5, 1.5); }
+  const map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace; map.wrapS = map.wrapT = THREE.RepeatWrapping; map.repeat.set(6, 5);
+  const bump = new THREE.CanvasTexture(cv); bump.wrapS = bump.wrapT = THREE.RepeatWrapping; bump.repeat.set(6, 5);
+  return { map, bump };
+}
+
+function layout(bond, modules, courses) {
+  const W = modules * MOD - J, out = [];
+  const zF = THICK / 2 - BW / 2, zB = -zF;
+  const push = (x0, x1, y, z, header, course) => {
+    const a = Math.max(0, x0), b = Math.min(W, x1);
+    if (b - a < 0.025) return;
+    out.push({ x: (a + b) / 2, y, z, header, w: b - a, course });
+  };
+  for (let k = 0; k < courses; k++) {
+    const y = k * CRS + BH / 2;
+    if (bond === 'stretcher' || (bond === 'english' && k % 2 === 0)) {
+      const off = bond === 'stretcher' ? (k % 2) * (MOD / 2) : 0;
+      for (let x = -off; x < W; x += MOD) { push(x, x + BL, y, zF, false, k); push(x, x + BL, y, zB, false, k); }
+    } else if (bond === 'english') {
+      for (let x = -MOD / 4; x < W; x += MOD / 2) push(x, x + BW, y, 0, true, k);
+    } else {
+      const period = MOD + MOD / 2, start = (k % 2) ? -period / 2 - MOD / 4 : -MOD / 4;
+      for (let x = start; x < W; x += period) {
+        push(x, x + BW, y, 0, true, k);
+        const xs = x + MOD / 2; push(xs, xs + BL, y, zF, false, k); push(xs, xs + BL, y, zB, false, k);
+      }
+    }
+  }
+  return { W, H: courses * CRS - J, bricks: out };
+}
+
+function samplePanel(canvas) {
+  const modules = 4.5, courses = 13;
+  const renderer = baseRenderer(canvas, 1.0);
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.28;
+  const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 50);
+
+  const sun = new THREE.DirectionalLight(0xffc48c, 5.4);
+  sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
+  sun.shadow.bias = -0.0002; sun.shadow.normalBias = 0.003;
+  Object.assign(sun.shadow.camera, { left: -0.85, right: 0.85, top: 0.85, bottom: -0.85, near: 3, far: 11 });
+  scene.add(sun, sun.target);
+  scene.add(new THREE.HemisphereLight(0xffe9dc, 0x8a2414, 0.4));
+  const sAz = -1.05, sEl = 1.0, d = 7;
+  sun.position.set(d * Math.cos(sEl) * Math.sin(sAz), 0.5 + d * Math.sin(sEl), d * Math.cos(sEl) * Math.cos(sAz));
+  sun.target.position.set(0, 0.5, 0);
+
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ color: 0x3a0904, opacity: 0.45 }));
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  const wall = new THREE.Group(); scene.add(wall);
+  const contact = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: softShadowTexture(), transparent: true, opacity: 0.6, color: 0x2a0603, depthWrite: false }));
+  contact.rotation.x = -Math.PI / 2; contact.position.y = 0.001; scene.add(contact);
+
+  // six different faces so neighbours never repeat
+  const texSets = [11, 29, 53, 71, 97, 131].map((s, i) => clayTextures(s, 512, 160, { kiss: i % 2 === 0, flash: i % 3 === 1 }));
+  const geo = new RoundedBoxGeometry(BL, BH, BW, 3, 0.0035);
+  const meshes = texSets.map((t) => {
+    const m = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ map: t.map, bumpMap: t.bump, bumpScale: 2.2, roughness: 0.88 }), 260);
+    m.castShadow = true; m.receiveShadow = true; m.count = 0; m.frustumCulled = false;
+    m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); wall.add(m);
+    return m;
+  });
+  const mt = mortarTextures();
+  const mortarMat = new THREE.MeshStandardMaterial({ color: MORTARS.lime, map: mt.map, bumpMap: mt.bump, bumpScale: 1.5, roughness: 1 });
+  const mortar = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), mortarMat);
+  mortar.castShadow = true; mortar.receiveShadow = true; wall.add(mortar);
+
+  let slots = [], appearStart = -1e9;
+  const dummy = new THREE.Object3D(), col = new THREE.Color();
+  function build(state, animate) {
+    const r = rng(21);
+    const Lt = layout(state.bond, modules, courses);
+    meshes.forEach((m) => (m.count = 0));
+    slots = Lt.bricks.map((b) => {
+      const m = meshes[Math.floor(r() * meshes.length)], idx = m.count++;
+      let hex = pick(PALETTES[state.grade], r);
+      if (state.grade === 'red' && b.header && state.bond === 'flemish' && r() < 0.4) hex = pick(PALETTES.brindle, r);
+      col.set(hex).offsetHSL((r() - 0.5) * 0.012, (r() - 0.5) * 0.05, (r() - 0.5) * 0.03);
+      m.setColorAt(idx, col);
+      return { b, m, idx, jx: (r() - 0.5) * 0.0014, jy: (r() - 0.5) * 0.0014, jz: (r() - 0.5) * 0.003, rz: (r() - 0.5) * 0.007, ry: (r() - 0.5) * 0.008, d: b.course * 0.055 + r() * 0.05 };
+    });
+    meshes.forEach((m) => { if (m.instanceColor) m.instanceColor.needsUpdate = true; });
+    mortar.scale.set(Lt.W - 0.004, Lt.H, THICK - 0.026);
+    mortar.position.set(Lt.W / 2, Lt.H / 2, 0);
+    mortarMat.color.set(MORTARS[state.mortar]);
+    wall.position.x = -Lt.W / 2;
+    contact.scale.set(Lt.W * 1.5, THICK * 4, 1);
+    appearStart = animate && !reduce ? performance.now() : -1e9;
+    place(performance.now());
+  }
+  function place(now) {
+    let moving = false;
+    for (const s of slots) {
+      const b = s.b;
+      const t = Math.min(1, Math.max(0, (now - appearStart) / 1000 - s.d) / 0.45);
+      if (t < 1) moving = true;
+      const e = 1 - Math.pow(1 - t, 3), sc = Math.max(e, 0.001);
+      dummy.position.set(b.x + s.jx, b.y + s.jy + (1 - e) * 0.12, b.z + s.jz);
+      dummy.rotation.set(0, (b.header ? Math.PI / 2 : 0) + s.ry, s.rz);
+      const sw = b.header ? b.w / BW : b.w / BL;
+      if (b.header) dummy.scale.set(1, sc, sw * sc); else dummy.scale.set(sw * sc, sc, 1);
+      dummy.updateMatrix();
+      s.m.setMatrixAt(s.idx, dummy.matrix);
+    }
+    meshes.forEach((m) => (m.instanceMatrix.needsUpdate = true));
+    return moving;
+  }
+  function frame() {
+    const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false); camera.aspect = w / h;
+    camera.position.set(1.9, 0.95, 2.7); camera.lookAt(0.05, 0.46, 0);
+    camera.setViewOffset(w, h, w * (w > 500 ? 0.17 : 0.1), 0, w, h);
+    camera.updateProjectionMatrix();
+  }
+  let raf = 0, visible = true;
+  function loop(now) { raf = 0; const moving = place(now); renderer.render(scene, camera); if (moving && visible) raf = requestAnimationFrame(loop); }
+  const kick = () => { if (!raf && visible) raf = requestAnimationFrame(loop); };
+  new ResizeObserver(() => { frame(); kick(); }).observe(canvas);
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (visible) { kick(); return; }
+    // scrolled away mid-build: settle on the finished panel so it is never left half-laid
+    if (performance.now() - appearStart < 3000) { appearStart = -1e9; place(performance.now()); renderer.render(scene, camera); }
+  }).observe(canvas);
+  return { build(state, animate) { build(state, animate); kick(); } };
+}
+
+/* ---------- wire up ---------- */
+const hero = heroBrick(document.getElementById('brick'));
+const heroEl = document.querySelector('.hero');
+heroEl.addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'mouse') return;
+  const r = heroEl.getBoundingClientRect();
+  hero.aim(((e.clientX - r.left) / r.width - 0.5) * 0.6);
+});
+
+const form = document.getElementById('order-form');
+const panel = samplePanel(document.getElementById('panel'));
+const names = { samel: 'Samel', red: 'Orrin Red', brindle: 'Brindle', clinker: 'Clinker' };
+const counts = { stretcher: '60 bricks', flemish: '74 bricks, headers cut in half', english: '74 bricks, headers cut in half' };
+const readForm = () => { const d = new FormData(form); return { grade: d.get('grade'), bond: d.get('bond'), mortar: d.get('mortar') }; };
+function update(animate) {
+  const s = readForm();
+  panel.build(s, animate);
+  document.getElementById('panel-cap').textContent = `${names[s.grade]}, ${s.bond[0].toUpperCase() + s.bond.slice(1)} bond, ${s.mortar} mortar. 1.0 × 0.97 m.`;
+  document.getElementById('count').textContent = counts[s.bond];
+}
+form.addEventListener('change', (e) => { if (e.target.type === 'radio') update(e.target.name === 'bond'); });
+update(false);
+let laid = false;
+new IntersectionObserver(([e], o) => { if (e.isIntersecting && !laid) { laid = true; update(true); o.disconnect(); } }, { threshold: 0.4 }).observe(document.getElementById('panel'));
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const d = new FormData(form), done = document.getElementById('done');
+  done.hidden = false;
+  done.textContent = d.get('email') ? `Thanks. This is a concept page, so nothing was sent; a real order would go to ${d.get('email')}.` : 'Add an email address so we can confirm the delivery day.';
+});
 </script>
 </body>
 </html>

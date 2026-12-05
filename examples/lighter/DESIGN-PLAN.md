@@ -187,3 +187,67 @@ Human must supply:   Real photographs of a real case (the generated lighter is Z
                      terms. Verification of how the kiribi custom is described. A drawn
                      wordmark from a real engraver.
 ```
+
+---
+
+```
+CLARITY PASS (after stranger test, 4/5)
+Stranger said:       "A handmade brass lighter from Japan, for collectors. The headline never
+                     says 'lighter'; the photo does. 'kiribi' means nothing. 'Reserve' made me
+                     unsure whether I can actually buy it; 'soft-flame' is unclear. Made to
+                     order and ¥168,000 was a shock in tiny grey text."
+First screen:        H1 "Hammered from one sheet of brass." → "A brass lighter, hammered by hand."
+                     (category in the headline; "one flat sheet" moved to the support line, now
+                     20–22 px in full lamp colour, no jargon: "soft-flame" and "iron stakes"
+                     removed from the hero).
+                     Nav lockup: wordmark + "Hand-hammered lighters" descriptor (desktop and 390).
+                     CTA "Reserve a Nº 1" → "Order a Nº 1" (nav "Order", section #order); the
+                     order copy now says exactly when you pay (a payment link the day we start).
+                     Price and lead time beside the button at 20 px / 17 px in lamp, not 14 px
+                     brass: "¥168,000 (about US$1,120) / Made for you, ships in six weeks".
+                     Hero size trimmed to 74 px so the longer line clears the hand.
+Jargon, explained    soft flame (ordinary yellow flame, not a torch jet) · butane (lighter gas)
+on first use:        · iron stakes (small shaped anvils) · Edo → old Tokyo · kiribi ("struck
+                     fire", where the name comes from) · chimney, wheel, flint described by what
+                     they do · ferrocerium, knurled, five-knuckle removed · graver (a steel
+                     engraving point) · triple-refined (the cleanest grade) · niiro (copper-salt
+                     bath that turns brass deep brown) replaces "rokushō".
+Kept:                Strike-on-load, flame-only photography, facet wordmark, and the dark ground.
+Checks:              slop-check 0 tells; 1440 and 390 first screens show what it is (lighter),
+                     who it's for, the action, price and lead time without scrolling.
+```
+
+---
+
+```
+DIRECTOR PASS (7/10 → target 9)
+Object:              New product shape, regenerated across the set: a pebble-shaped case (oval
+                     section, domed lid) with the lid joined by a visible barrel hinge — no
+                     Zippo silhouette, no detached lid. Hero is the lighter alone in its own
+                     flame (no hand), ~70% of frame height; finishes and closing candle shot
+                     regenerated from the hero as reference; new "in the box" shot (paulownia
+                     box, spare flint in a vial, cloth) replaces the care table. Old annotated
+                     flame plate (Zippo-shaped) cut: the new hero already shows the mechanism,
+                     so the diagram no longer earned its place.
+Type:                H1 110 px / 0.95 / −0.01 em, wdth 104, set in three lines so it clears the
+                     lid ("A brass lighter, / hammered / by hand."); 44 px on mobile. Nav 14 px
+                     at 72% opacity.
+Hero form:           Not headline + paragraph + button + grey fact line: the headline sits top,
+                     and the deal is a single object label at the foot (name and price on one
+                     20 px row, one sentence with lead time, then "Order a Nº 1").
+Rhythm:              Two axes for the whole page: column 1 (headings, images) and column 7
+                     (reading text, controls). No centred or column-2/6 sections. Sections
+                     share one 160 px gap; image bands sit 96 px below text because their own
+                     tops are dark. Finish labels 14 px desktop / 13 px mobile.
+Levers not pulled:   no giant footer wordmark (the page ends on the candle and a quiet
+                     footer; the mark appears large-ish only where it is native, stamped on
+                     the base in the engraving preview); no hairline spec table (care is the
+                     note that comes in the box, in prose); no annotated diagram; no hand
+                     photograph; headings vary (a "why", an instruction, a noun phrase, an
+                     unheaded story) without terminal full stops.
+Protected:           H.T. engraving preview (now an oval base with initials + maker's mark),
+                     the flint-ritual story, the copy voice.
+Checks:              slop-check 0 tells; no horizontal scroll at 320/360/390/1440; no errors.
+Still weak:          generated imagery is still slightly too clean (box shot most of all);
+                     the finishes trio is lit more evenly than the one-flame rule.
+```

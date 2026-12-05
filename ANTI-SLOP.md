@@ -23,6 +23,8 @@ Great sites aren't great because they're minimal, dark, serif, or animated. They
 
 **The cure, concretely.** Ask the subject. A brick is 215 × 102.5 × 65 mm with a 10 mm joint. Walls have *bonds* (running, Flemish, English, stack), which are real grid systems with names. Bricks carry a maker's mark in the *frog*. Clay fires to different reds depending on where it sat in the kiln. Every one of those facts is a design decision waiting to happen. **Specificity is the opposite of slop. Beauty is what makes specificity land.**
 
+**Clarity comes before both.** A stranger glancing at the first screen for five seconds must be able to say **what it is, who it's for, and what to do next**. A distinctive page that visitors can't decode is worse than a generic page they can: they leave. Be clear first, then be specific, then be beautiful. Never trade the first for the other two.
+
 ---
 
 ## 1. What great looks like, measured
@@ -65,7 +67,7 @@ Do not write code until steps 1–6 are written down.
 5. **Make the identity** (§3.2): a drawn wordmark, one owned graphic device, and one rule every image follows.
 6. **Write the token system** (type, color, space, shape, motion), then run the **default check**: for each decision ask, *"Would I choose this for a competitor too?"* If yes, replace it. **List at least three obvious choices you rejected** and what replaced them.
 7. **Build with real content**: real names, odd specific numbers (2,347, not 2,000), the longest likely strings. Honest placeholders only (§11.4).
-8. **Critique** (§16) with real screenshots at 1440 × 900 and 390 × 844, side by side with real references. Fix what fails. Then remove one accessory.
+8. **Critique** (§16) with real screenshots at 1440 × 900 and 390 × 844: the stranger test first, then side by side with real references. Fix what fails. Then remove one accessory.
 
 ---
 
@@ -102,7 +104,8 @@ A page with a typed name for a logo is a template with a name filled in. The bes
 - **Draw a wordmark** as inline SVG, never the name typed in the body face. Options: a letterform modified from the display face (a cut, a join, a ligature, a swapped glyph), a monogram, a lockup with one device from the native material, or lettering taken from native typography (a stamp, an engraving, a sign, a label). It must hold up at 16 px as a favicon and at 400 px in a footer or hero.
 - **Own one graphic device** derived from the native material, such as a rule, a crop, a frame, a unit, a pattern, or a mark. Use it at least three times with the same meaning. It should identify the brand in a crop with no logo.
 - **Write one image rule** that every picture obeys (for example, "lit only by the product's own flame," "always at the height of a reclined chair," "shot in the yard at 6 p.m."). Consistency is what makes generated or mixed imagery feel like one brand.
-- **Show the system working:** the wordmark in the nav, a favicon, the device in at least three places, and the wordmark at large scale once.
+- **Show the system working:** the wordmark in the nav, a favicon, and the device in at least three places. If the mark appears large, find a use native to the subject (stamped on the product, on a sign in a photo, as a section divider), not a giant footer wordmark; that has become a template move.
+- **Vary the approach.** "The wordmark with one clever glyph tweak" is itself becoming a formula. Also consider lettering lifted from native typography, a mark that isn't letters at all, a monogram, or a plain, beautifully spaced wordmark whose identity lives in the device.
 - **Avoid:** a letter in a rounded square, a geometric monogram in a circle, sparkles, a clip-art drawing of the product beside the name, and lowercase name + period as the whole identity.
 
 ---
@@ -120,6 +123,7 @@ Removing slop isn't enough. A page that is specific, honest, and restrained can 
 - **Beauty comes from craft, not decoration:** light, material, scale contrast, generous space, one perfect crop, type set with care. Not glows, gradients, or effects.
 - **The screenshot test:** what on this page would a stranger screenshot and send to a friend? If the answer is "nothing," the page isn't done.
 - **Cleverness is not desire.** A brilliant concept rendered as charts still needs one image that makes you feel something.
+- **Desire never costs clarity.** The moment of desire sits beside a plain statement of what this is (§11.0), never instead of it.
 
 ---
 
@@ -234,11 +238,20 @@ Removing slop isn't enough. A page that is specific, honest, and restrained can 
 
 ## 11. Copy
 
+0. **The first screen explains itself (the five-second rule).**
+   - **Name the category in plain words, in large type.** The headline, or the line directly under it set at ≥ 20 px, must contain the word a stranger would use: *dentist, lighter, bricks, gradient pack, CRM*. Never leave the category to small print, the nav, or a picture that could be misread.
+   - **A creative headline is allowed only when the line under it does the explaining.** "You'll spend most of it looking up." works only above "A family dentist in Hebden Bridge, where every chair sits under a window." If you can't write that line, write a plainer headline.
+   - **An abstract brand name needs a descriptor beside it** (*Weaving Shed Dental*, *Kiribi — brass lighters*), at least in the nav lockup or the headline.
+   - **The hero image must read as the category at thumbnail size.** If a stranger could mistake it for something else, recrop or reshoot.
+   - **No jargon above the fold.** Insider terms (bond names, color spaces, file formats, model numbers) go below the fold, each explained in plain words the first time. Controls in the hero use visitor words first, trade terms second ("Pattern: Flemish bond").
+   - **Show the deal plainly:** what the button gets you, and the price if it matters, at a readable size and contrast. Not in 12 px grey.
+   - **Write for a smart 12-year-old:** short sentences, common words, one idea each. Distinctive is not the same as cryptic.
+
 1. **Headlines:** 3–8 words (median 5). Say what it is, who it's for, or what changes, using concrete nouns and active verbs. **Swap test:** if a competitor could use it verbatim, rewrite it.
    - *Good:* "Remember everything. Organize nothing." · "Hail. Exhale." · "Time is money. Save both." · "Email for developers" · "Solve all disease" · "We remove CO₂ from the air for good" · "The computer, de-invented"
    - *Slop:* "Build on solid ground" · "A gold standard for the modern connoisseur" · "We design and build innovative digital products" · "Elevate your workflow"
    - A two-part aphorism is a voice once; four times, it's a formula.
-2. **Support line:** 1–2 sentences, ≤ 25 words, adding the *how* or the *proof*. Write like an insider talking to a peer, using the native language.
+2. **Support line:** 1–2 sentences, ≤ 25 words, in the visitor's words. It names what this is if the headline didn't, then adds the *how* or the *proof*. Save insider language for below the fold, where it builds trust instead of blocking entry.
 3. **Banned phrases:** unlock · unleash · elevate · empower · supercharge · revolutionize · transform the way you · reimagine(d) · redefine · seamless · effortless · cutting-edge · next-gen · state-of-the-art · game-changer · best-in-class · world-class · robust · leverage · harness · streamline · synergy · holistic · bespoke/tailored solutions · innovative · all-in-one platform · at the intersection of · in today's fast-paced world · take X to the next level · we're on a mission to · crafted with care · designed for the modern X · connoisseur · timeless elegance · where X meets Y · not just X, it's Y · built for X, designed for Y · the X you deserve · say goodbye to X · trusted by the best · loved by teams everywhere · and so much more
 4. **Never fabricate proof.** No invented customers, logos, testimonials, ratings, press, awards, user counts, or statistics. Round vanity stats ("50+ · 98% · 10x") are the loudest tell. Real numbers are specific, sourced, and comparative. If proof doesn't exist, omit the section or use an explicit placeholder: `[Customer quote: needs real source]`. Invented facts in a concept must be labeled as concept data.
 5. **CTAs:** verb + object ("Order a sample box," "Book a table," "Download for Mac"). One primary action per viewport. The button label matches the next screen's title.
@@ -313,6 +326,8 @@ Score **+1 per tell**. The hero must score **0**. The page must score **≤ 3**,
 - [ ] No moment of desire: nothing on the page anyone would screenshot
 - [ ] The idea lives only in the hero; below the fold is a sequence of standard sections
 - [ ] No identity: the logo is the name typed in a font, with no drawn mark or owned device
+- [ ] **Riddle hero:** the first screen doesn't say what it is in plain words; the category appears only in small print
+- [ ] Trade jargon in the hero headline, support line, or primary controls
 
 **Typography**
 - [ ] An overused default face (§5) for display without a written reason
@@ -369,7 +384,7 @@ Score **+1 per tell**. The hero must score **0**. The page must score **≤ 3**,
 - [ ] A custom cursor, magnetic buttons, or hover-tilt cards with no purpose
 - [ ] Animated gradient borders or rotating glows
 
-**Second-order slop** (the "tasteful AI" house style that rule-following creates)
+**Second-order slop** (the "tasteful AI" house style that rule-following creates). This file's own moves become defaults if you apply all of them every time. For each project, choose which levers you *won't* pull: no spec table, no diagram, no tweaked glyph, no fact line, a different ending.
 - [ ] Every hero is "headline left, object right, control strip below"
 - [ ] Every section shares one skeleton (a headline column on the left, content on the right)
 - [ ] Every headline is a two-part aphorism
@@ -378,6 +393,12 @@ Score **+1 per tell**. The hero must score **0**. The page must score **≤ 3**,
 - [ ] **Infographic brand:** most sections are tables, ledgers, charts, or diagrams, with no image of desire
 - [ ] Invented hyper-specific facts presented as real (frequencies, dates, test results) without a concept label
 - [ ] The "tasteful" palette by reflex: warm off-white or near-black, one muted earthy accent, zero radius, small grotesk labels
+- [ ] A giant wordmark filling the footer as the default ending
+- [ ] The house hero: headline, one paragraph, one button, and a small grey fact line beside it
+- [ ] Every section headline is a short declarative sentence with a full stop
+- [ ] A hairline-ruled spec table (label, description, right-aligned value) as the default way to present anything
+- [ ] Hands holding the product, shallow depth of field, warm light, as the default photograph
+- [ ] Hyper-specific numbers in every line of microcopy (times, chamber numbers, minutes) until specificity becomes a tic
 - [ ] **Costume:** the native material as theme-park decoration (grunge textures, ghost signs, stencils, period pastiche, a texture of the product behind the headline) instead of structure
 
 ---
@@ -386,19 +407,20 @@ Score **+1 per tell**. The hero must score **0**. The page must score **≤ 3**,
 
 Screenshot at 1440 × 900 and 390 × 844, look, and fix. A screenshot is worth a thousand tokens of self-assessment. If the repo's `tools/slop-check.mjs` is available, run it on the page (`node tools/slop-check.mjs page.html`); it catches the mechanical tells, and you check the rest.
 
-1. **Swap test:** put a competitor's logo on it. If it still works, specify more.
-2. **Screenshot test:** what would a stranger screenshot? If nothing, add the moment of desire (§4).
-3. **Thumbnail test:** at 300 px wide, the hero is recognizable, has one focal point, and isn't template-like.
-4. **Squint test:** blur the page; one element dominates each viewport.
-5. **Default test:** imagine the obvious version, then list three ways yours differs.
-6. **Native-material test:** point to three decisions that came from Step 2, used as structure rather than costume.
-7. **Skeleton test:** write each section's structure in three words. If more than half match, or the hero shares the body's structure, recompose.
-8. **Read-aloud test:** every headline and button sounds like a smart insider. No banned phrases.
-9. **Real-content test:** the longest name, 3 items vs. 9, a missing image, and +30% text length all survive.
-10. **390 px test:** the headline, support line, and action are visible; no horizontal scroll; tap targets ≥ 44 px.
-11. **Accessibility pass:** contrast, keyboard, and reduced motion.
-12. **Side-by-side test:** put your page next to three real references, two from this industry and one gallery pick (Reference R7), at the same size. Compare both the hero and the whole page. If the repo's `tools/side-by-side.mjs` is available, use it (`node tools/side-by-side.mjs page.html <url> <url> <url>`). Assume yours is weaker until you can say where it isn't. Name **three concrete gaps** (type setting, image quality, spacing, detail, identity, what happens below the fold), fix them, and compare again.
-13. **Accessory test:** remove the element you're least sure about. Keep it removed unless the page gets worse.
+1. **Stranger test (run first):** show only the first screen, for five seconds, to someone with no context, or to a fresh agent given just the screenshot and no files. They must say what it is, who it's for, and what they'd click, and rate clarity 1–5. Below 4, fix the headline, support line, or image (§11.0) before anything else. Quote what confused them in the critique.
+2. **Swap test:** put a competitor's logo on it. If it still works, specify more.
+3. **Screenshot test:** what would a stranger screenshot? If nothing, add the moment of desire (§4).
+4. **Thumbnail test:** at 300 px wide, the hero is recognizable, has one focal point, and isn't template-like.
+5. **Squint test:** blur the page; one element dominates each viewport.
+6. **Default test:** imagine the obvious version, then list three ways yours differs.
+7. **Native-material test:** point to three decisions that came from Step 2, used as structure rather than costume.
+8. **Skeleton test:** write each section's structure in three words. If more than half match, or the hero shares the body's structure, recompose.
+9. **Read-aloud test:** every headline and button sounds like a smart insider. No banned phrases.
+10. **Real-content test:** the longest name, 3 items vs. 9, a missing image, and +30% text length all survive.
+11. **390 px test:** the headline, support line, and action are visible; no horizontal scroll; tap targets ≥ 44 px.
+12. **Accessibility pass:** contrast, keyboard, and reduced motion.
+13. **Side-by-side test:** put your page next to three real references, two from this industry and one gallery pick (Reference R7), at the same size. Compare both the hero and the whole page. If the repo's `tools/side-by-side.mjs` is available, use it (`node tools/side-by-side.mjs page.html <url> <url> <url>`). Assume yours is weaker until you can say where it isn't. Name **three concrete gaps** (type setting, image quality, spacing, detail, identity, what happens below the fold), fix them, and compare again.
+14. **Accessory test:** remove the element you're least sure about. Keep it removed unless the page gets worse.
 
 ---
 
@@ -426,7 +448,7 @@ Sections:           <each section's skeleton in 3 words; show variety>
 Shape & depth:      <radius family; borders vs. shadows>
 Imagery:            <what's shown and at what level of §9; art-direction brief if generating>
 Motion:             <the one orchestrated moment; feedback timing>
-Copy:               <headline, support line, primary CTA>
+Copy:               <headline, support line, primary CTA; which words name the category in plain language>
 Defaults rejected:  <≥ 3 obvious choices and what replaced each>
 ```
 
@@ -438,6 +460,7 @@ Defaults rejected:  <≥ 3 obvious choices and what replaced each>
 CRITIQUE
 Slop Index:          <score, with each tell and its justification>
 Screenshot moment:   <what a stranger would screenshot>
+Stranger test:       <what a stranger said it is, who it's for, what they'd click; clarity 1–5>
 Tests failed/fixed:  <from §16>
 Reference gaps:      <the 3 gaps found side by side, which references, and what changed>
 Removed accessory:   <what you cut>

@@ -6,16 +6,17 @@ Every AI-generated landing page looks the same: cream background, serif headline
 
 `ANTI-SLOP.md` is a design operating manual for Claude, Cursor, Codex, or any coding agent. It doesn't hand the model a style to copy. It makes the model **design from the subject**, **make one thing beautiful**, and **refuse the defaults** that make AI pages look AI.
 
-![Four landing pages built by an agent following ANTI-SLOP.md](examples/grid.jpg)
+![Five landing pages built by agents following ANTI-SLOP.md](examples/grid.jpg)
 
-*Four one-line prompts. Only `ANTI-SLOP.md` as design guidance. No hand edits to the code; one generated photo was regenerated to remove an AI tell, noted in that example's Design Plan.*
+*Five one-line prompts. Each page was built by an agent using only `ANTI-SLOP.md` as design guidance, then revised by the same agent after a blind stranger test and an independent design-director critique. No hand edits.*
 
 ---
 
 ## Without the file vs. with it
 
-Same one-line brief, same model, same screenshot-and-critique loop. The only difference is the file.
+Same one-line brief, same model. The only difference is the file.
 
+![AI sales SaaS, without vs. with ANTI-SLOP.md](examples/compare/saas.jpg)
 ![Dental clinic, without vs. with ANTI-SLOP.md](examples/compare/dental.jpg)
 ![Brick, without vs. with ANTI-SLOP.md](examples/compare/brick.jpg)
 ![Luxury lighter, without vs. with ANTI-SLOP.md](examples/compare/lighter.jpg)
@@ -23,20 +24,30 @@ Same one-line brief, same model, same screenshot-and-critique loop. The only dif
 
 Without the file, a strong model still makes pages that look polished. It also makes the **same** page every time, and it fabricates trust:
 
-- An italic "accent" word in the headline in three of four pages ("Fire, with *manners*", "The dentist you'll stop *putting off*", "Eighty gradients, mixed *slowly*"), then again in nearly every section title.
+- An italic, highlighted, or recolored "accent" in all five headlines ("The CRM is *already* up to date", "Made of mud. *Built for centuries.*", "Fire, with *manners*", "The dentist you'll stop *putting off*", "Eighty gradients, mixed *slowly*"), then again in nearly every section title.
 - Tracked-caps eyebrows with middle dots ("MAISON TISON · PARIS · SINCE 1931"), a four-stat strip under the hero, "→" on the buttons.
-- **Invented proof:** "4.9 ★ from 1,240 Google reviews," five-star testimonials, and AI-generated faces presented as the clinic's real dentists.
+- **Invented proof:** "4.9 ★ from 1,240 Google reviews," "91% approved without edits," five-star testimonials, and AI-generated faces presented as the clinic's real dentists.
 
 | Brief | Mechanical tells without the file | With the file |
 |---|---|---|
+| "landing page for an AI SaaS that turns sales calls into CRM updates" | 4 | **0** |
 | "landing page for a dental clinic" | 4 | **0** |
 | "brick landing page, color red, 3d" | 4 | **0** |
 | "design a landing page for a luxury lighter brand" | 3 | **0** |
-| "build a landing page for a gradient pack" | 7 | **1** (the 48 gradients it sells) |
+| "build a landing page for a gradient pack" | 7 | **0** |
 
 *Counted by [`tools/slop-check.mjs`](tools/slop-check.mjs). For calibration: Aesop and Teenage Engineering score 0; Linear, Stripe, and Apple score 6–7. The checker measures defaultness, not quality. Those brands invented the patterns AI now copies, and they have the equity to carry them. Your new product doesn't.*
 
-How the test was run: each build was done by a fresh agent with no other context. Both arms got the verbatim brief, permission to use image tools, and at least two rounds of screenshot critique. The "with" arm also got the file and was told the client wants art-directed imagery. Everything is in [`examples/`](examples/) and [`examples/without-the-file/`](examples/without-the-file/), including each agent's Design Plan and self-critique.
+**Blind five-second test.** A fresh agent with no context saw all ten first screens, shuffled and unlabeled, and rated each for clarity and desire (1–5):
+
+| | Clarity | Desire |
+|---|---|---|
+| Without the file | 4.6 | 4.2 |
+| With the file | 4.6 | 3.6 |
+
+The three pages it called "generic templates" ("cream background, a big serif headline with one italic or highlighted word, small monospace labels, pill-shaped buttons and a row of stats. I've seen that page a hundred times") were all made without the file. Its "top studio" picks were mixed: one with the file (the dentist), two without (the lighter and the brick). Two of the with-file pages scored lower on desire because their hero visuals look rendered (the brick) or plain (the gradient pack). One rater is a signal, not a study.
+
+How the test was run: each build was done by a fresh agent with no other context. Both arms got the verbatim brief, permission to use image tools, and at least two rounds of screenshot self-critique. The "with" arm also got the file, was told the client wants art-directed imagery, and was then revised after the stranger test the file calls for, plus an independent design-director critique that the baselines did not get. Everything is in [`examples/`](examples/) and [`examples/without-the-file/`](examples/without-the-file/), including each agent's Design Plan and self-critique.
 
 ---
 
@@ -58,7 +69,9 @@ Some things the data says that AI tools get wrong:
 
 And the finding that ties it together: **the more design-celebrated a site is, the more restrained it is.**
 
-**It's a process, not a mood board.** The agent must interrogate the brief, mine the subject's native material (its artifacts, materials, typography, structures, language), pick one signature move and carry it through the whole page, choose the one moment someone would screenshot, draw an identity, and write a Design Plan listing **the defaults it rejected**. Only then does it build, screenshot, put its page **side by side with real reference sites**, and critique against a 59-point **Slop Index**.
+**It's a process, not a mood board.** The agent must interrogate the brief, mine the subject's native material (its artifacts, materials, typography, structures, language), pick one signature move and carry it through the whole page, choose the one moment someone would screenshot, draw an identity, and write a Design Plan listing **the defaults it rejected**. Only then does it build, screenshot, run a **five-second stranger test**, put its page **side by side with real reference sites**, and critique against a 67-point **Slop Index**.
+
+**Clarity comes first.** Distinctive is worthless if visitors can't tell what it is. The first screen must name the category in plain words, in large type; creative headlines are allowed only when the line under them explains; jargon stays below the fold.
 
 **It asks for desire, not just correctness.** Removing slop isn't enough; a page can be specific, honest, and cold. The file requires one moment of pure desire per page, calibrates image vs. information by category (luxury is ~70% sensory), and sets a craft bar for photography, generated images, and real 3D.
 
@@ -117,8 +130,8 @@ node tools/side-by-side.mjs path/to/index.html https://linear.app https://www.le
 | **Through-line and identity** | The idea must shape at least three sections, not just the hero. A drawn wordmark, one owned graphic device, and one image rule. |
 | **Make it desirable** | The moment of desire, sense vs. information by category, the screenshot test. |
 | **Type, color, layout, shape, imagery, motion, copy** | Concrete rules with numbers, a craft bar for 3D and generated images, a banned-phrase list, and "never fabricate proof." |
-| **The Slop Index** | 59 tells, including second-order ones. The hero must score 0. |
-| **Critique protocol** | 13 tests: swap, screenshot, thumbnail, squint, default, native material, skeleton, read aloud, real content, 390 px, accessibility, side by side with real references, accessory. |
+| **The Slop Index** | 67 tells, including second-order ones. The hero must score 0. |
+| **Critique protocol** | 14 tests: the five-second stranger test, swap, screenshot, thumbnail, squint, default, native material, skeleton, read aloud, real content, 390 px, accessibility, side by side with real references, accessory. |
 | **Output contract** | The Design Plan and Critique blocks the agent must produce. |
 
 **`ANTI-SLOP-REFERENCE.md`** (looked up as needed): full benchmark tables, each signature move in depth, **24 industry playbooks**, free typefaces with character (and the overused ones), **180+ reference sites** by category, starter CSS tokens, and the methodology.
@@ -135,12 +148,13 @@ Each folder has the page (`index.html`), the agent's Design Plan and self-critiq
 
 | Prompt | What the agent made |
 |---|---|
-| "landing page for a dental clinic" | **Adeyemi & Hart.** Both chairs face the garden, so instead of a ceiling you look at a pear tree. The first hour is mostly talking, every price is listed, and if you raise your left hand, they stop. |
-| "brick landing page, color red, 3d" | **Hulme & Pyatt.** The whole page is kiln red. The hero is a real three.js sample panel, and the order is a sentence: "Lay me a panel in *Flemish* bond, *kiln-run* reds, with *lime* mortar." Change a word and the panel re-lays itself. |
-| "design a landing page for a luxury lighter brand" | **Kiribi.** A lighter hammered from one sheet of brass in Tsubame. Every photo is lit only by its own flame; the wordmark's i-dots are three hammer marks, and you can type your initials to see them cut into the base. |
-| "build a landing page for a gradient pack" | **Midpoint.** "No grey in the middle." 48 gradients mixed in OKLCH. The hero is a live specimen: drag the midpoints, or flip to sRGB and watch the same two colours go grey. |
+| "landing page for an AI SaaS that turns sales calls into CRM updates" | **Ditto.** "CRM updates that cite the call." The hero is the working product: a call transcript where each highlighted sentence is threaded to the Salesforce field it filled, with a receipt (″ + timestamp) on every value. If nobody said it, the field stays empty. |
+| "landing page for a dental clinic" | **Weaving Shed.** A family dentist in an old cotton mill where every chair sits under its own skylight: "You'll spend most of your check-up looking up." The sawtooth roof is the logo, the first visit is told minute by minute from the chair, and "raise your left hand and we stop." |
+| "brick landing page, color red, 3d" | **Orrin Brickworks.** "Red bricks from a fire that never goes out." The page is fired red; the hero is one real-time 3D brick with ORRIN raised in its frog; a live kiln plan shows which chamber is firing; and the order form re-lays a 3D sample wall in the bond you pick. |
+| "design a landing page for a luxury lighter brand" | **Kiribi.** "A brass lighter, hammered by hand." One object, made from a single sheet of brass in Tsubame. Every photo is lit only by its own flame, and you can type your initials to see them cut into the base. |
+| "build a landing page for a gradient pack" | **Falloff.** "48 gradient backgrounds that stay smooth." The headline sits on the live gradient, a strip under it shows a typical export going grey next to theirs, the wordmark loses one weight per letter, and whatever you pick recolors a slide, an app screen, and a print under a loupe. |
 
-All brands, people, prices, and facts in the examples are invented for the demo and labeled as such, and every photograph is generated and labeled illustrative. The file forbids fabricated proof, so there are no fake reviews, logos, or stats.
+All brands, people, prices, and facts in the examples are invented for the demo and labeled as such, and every photograph is generated and labeled illustrative. A real company would supply real photography (and, for the dentist, real faces). The file forbids fabricated proof, so there are no fake reviews, logos, or stats.
 
 ---
 

@@ -68,7 +68,8 @@ function audit({ BANNED, DEFAULT_FACES_SRC }) {
     if (!vis(el)) continue;
     const s = getComputedStyle(el);
     const r = el.getBoundingClientRect();
-    if (s.backgroundImage.includes('gradient') && r.width * r.height > 20000) grad++;
+    const stops = new Set((s.backgroundImage.match(/rgba?\([^)]*\)/g) || []).filter((c) => !/,\s*0\)$/.test(c)));
+    if (s.backgroundImage.includes('gradient') && stops.size > 1 && r.width * r.height > 20000) grad++;
     if (s.backdropFilter && s.backdropFilter !== 'none') blur++;
     if (s.backgroundImage.includes('gradient') && (s.webkitBackgroundClip === 'text' || s.backgroundClip === 'text')) gradText++;
     if (s.boxShadow !== 'none' && /rgba?\((?!0, 0, 0)/.test(s.boxShadow) && /\d{2,}px/.test(s.boxShadow)) glow++;

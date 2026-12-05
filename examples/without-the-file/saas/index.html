@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debrief — The call ends. The CRM is already up to date.</title>
+<meta name="description" content="Debrief listens to your sales calls and writes stage, amount, close date, contacts and next steps back to Salesforce or HubSpot — with the quote behind every change.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317160F'/%3E%3Crect x='7' y='9' width='18' height='3' rx='1.5' fill='%23F3F0E8' opacity='.45'/%3E%3Crect x='6' y='14.5' width='20' height='5' rx='1' fill='%23F4D64E'/%3E%3Crect x='7' y='22' width='12' height='3' rx='1.5' fill='%23F3F0E8' opacity='.45'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3F0E8;
+    --paper-2:#EAE5D8;
+    --card:#FBFAF6;
+    --ink:#17160F;
+    --ink-2:#4B483E;
+    --ink-3:#8C8676;
+    --rule:#D8D1C0;
+    --rule-2:#E4DED0;
+    --mark:#F4D64E;
+    --mark-soft:rgba(244,214,78,.55);
+    --go:#2E6A43;
+    --serif:"Newsreader", "Iowan Old Style", Georgia, serif;
+    --sans:"Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --mono:"Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --wrap:1240px;
+    --gut:40px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+  .mono{font-family:var(--mono);font-size:12px;letter-spacing:.02em}
+  .serif{font-family:var(--serif)}
+  ::selection{background:var(--mark)}
+
+  /* ---------- nav ---------- */
+  .nav{position:sticky;top:0;z-index:20;background:rgba(243,240,232,.86);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+  .nav.scrolled{border-bottom-color:var(--rule)}
+  .nav .wrap{display:flex;align-items:center;height:68px;gap:40px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:24px;letter-spacing:-.01em;font-weight:500}
+  .brand svg{width:22px;height:22px}
+  .nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:14.5px;color:var(--ink-2)}
+  .nav ul a:hover{color:var(--ink)}
+  .nav .right{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:14.5px}
+  .btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:999px;font-weight:500;font-size:15px;border:1px solid var(--ink);transition:transform .15s ease, background .15s, color .15s}
+  .btn-ink{background:var(--ink);color:var(--paper)}
+  .btn-ink:hover{background:#2a281f}
+  .btn-line{background:transparent;color:var(--ink);border-color:var(--rule)}
+  .btn-line:hover{border-color:var(--ink)}
+  .btn-sm{height:36px;padding:0 16px;font-size:14px}
+  .btn .arr{transition:transform .2s}
+  .btn:hover .arr{transform:translateX(3px)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:52px 0 0}
+  .hero-top{display:grid;grid-template-columns:minmax(0,7.6fr) minmax(0,4.4fr);gap:56px;align-items:end}
+  .eyebrow{display:flex;align-items:center;gap:10px;color:var(--ink-2);margin-bottom:26px}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#C8452B;box-shadow:0 0 0 0 rgba(200,69,43,.5);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(200,69,43,.45)}70%{box-shadow:0 0 0 8px rgba(200,69,43,0)}100%{box-shadow:0 0 0 0 rgba(200,69,43,0)}}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,5.6vw,82px);line-height:.98;letter-spacing:-.028em;margin:0}
+  h1 em{font-style:italic;position:relative;white-space:nowrap}
+  h1 em::after{content:"";position:absolute;left:-.04em;right:-.06em;bottom:.08em;height:.3em;background:var(--mark);z-index:-1;transform-origin:left;transform:scaleX(0);animation:swipe .7s .35s cubic-bezier(.6,.05,.2,1) forwards}
+  @keyframes swipe{to{transform:scaleX(1)}}
+  .lede{font-size:17.5px;line-height:1.55;color:var(--ink-2);margin:0 0 26px;max-width:30em}
+  .lede b{color:var(--ink);font-weight:500}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap}
+
+  /* ---------- the artifact ---------- */
+  .stage{margin-top:52px;position:relative}
+  .panel{background:var(--card);border:1px solid var(--rule);border-radius:14px;box-shadow:0 1px 0 rgba(23,22,15,.03),0 24px 60px -24px rgba(23,22,15,.18),0 60px 120px -60px rgba(23,22,15,.18);overflow:hidden}
+  .panel-head{display:flex;align-items:center;gap:14px;height:50px;padding:0 20px;border-bottom:1px solid var(--rule-2);color:var(--ink-2)}
+  .panel-head .rec{display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
+  .panel-head .rec i{width:7px;height:7px;border-radius:50%;background:var(--ink-3)}
+  .panel-head .sep{color:var(--rule)}
+  .panel-head .r{margin-left:auto;display:flex;gap:14px;align-items:center}
+  .wave{display:flex;gap:2px;align-items:center;height:16px}
+  .wave span{display:block;width:2px;border-radius:2px;background:var(--ink-3);opacity:.6}
+  .panel-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}
+
+  .transcript{padding:26px 28px 24px;border-right:1px solid var(--rule-2);background:#F6F4EE;position:relative}
+  .nw{white-space:nowrap}
+  .col-label{display:flex;justify-content:space-between;color:var(--ink-3);margin-bottom:18px;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+  .line{display:grid;grid-template-columns:44px 1fr;gap:6px 12px;padding:9px 0;font-size:15px;line-height:1.6}
+  .line .t{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);padding-top:3px}
+  .line .who{display:block;font-size:11.5px;font-family:var(--mono);color:var(--ink-3);letter-spacing:.04em;text-transform:uppercase;margin-bottom:1px}
+  .line .who b{color:var(--ink-2);font-weight:500}
+  .line.rep p{color:var(--ink-2)}
+  .line p{margin:0}
+  mark{color:inherit;background:linear-gradient(transparent 14%,var(--mark-soft) 14%,var(--mark-soft) 90%,transparent 90%);padding:0 .12em;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background .2s}
+  mark sup,.ix{font-family:var(--mono);font-size:10px;font-weight:500;line-height:1}
+  mark sup{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:var(--ink);color:var(--card);vertical-align:2px;margin-left:4px}
+  mark.on{background:linear-gradient(transparent 14%,var(--mark) 14%,var(--mark) 90%,transparent 90%)}
+  .fade-bottom{position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(rgba(246,244,238,0),#F6F4EE);pointer-events:none}
+
+  .diff{padding:26px 28px 0;display:flex;flex-direction:column}
+  .record{display:flex;align-items:flex-start;gap:14px;padding-bottom:18px;border-bottom:1px solid var(--rule-2)}
+  .record .logo{width:36px;height:36px;border-radius:8px;background:#1F3B57;color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:19px;flex:none}
+  .record h3{margin:0;font-size:16px;font-weight:500;letter-spacing:-.005em}
+  .record .sub{color:var(--ink-3);font-size:13px}
+  .record .count{margin-left:auto;text-align:right;color:var(--ink-2);white-space:nowrap}
+  .rows{list-style:none;margin:0;padding:0}
+  .row{display:grid;grid-template-columns:22px 132px minmax(0,1fr);gap:4px 10px;padding:13px 0;border-bottom:1px dashed var(--rule-2);align-items:baseline;cursor:default;transition:background .2s, opacity .45s ease, transform .45s ease}
+  .row .ix{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;border:1px solid var(--ink);color:var(--ink);transform:translateY(-1px);transition:background .2s,color .2s}
+  .row .f{font-size:13.5px;color:var(--ink-2)}
+  .row .v{font-size:15px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+  .row .v s{color:var(--ink-3);text-decoration-thickness:1px}
+  .row .v .to{color:var(--ink-3);font-family:var(--mono);font-size:12px}
+  .row .v b{font-weight:500}
+  .row .v .add{font-family:var(--mono);font-size:11px;color:var(--go);border:1px solid rgba(46,106,67,.35);border-radius:4px;padding:1px 5px;transform:translateY(-1px)}
+  .row .q{grid-column:2 / -1;font-family:var(--serif);font-style:italic;font-size:14.5px;color:var(--ink-2);display:flex;gap:10px;align-items:baseline}
+  .row .q .ts{font-family:var(--mono);font-style:normal;font-size:11px;color:var(--ink-3);white-space:nowrap}
+  .row:hover .ix,.row.on .ix{background:var(--ink);color:var(--card)}
+  .row.on{background:linear-gradient(90deg,rgba(244,214,78,.18),rgba(244,214,78,0) 70%)}
+  .row .ok{display:none;color:var(--go);font-family:var(--mono);font-size:11px;margin-left:auto}
+  .applied .row .ok{display:inline}
+  .js .row{opacity:0;transform:translateY(6px)}
+  .js .row.in{opacity:1;transform:none}
+
+  .also{display:grid;grid-template-columns:154px 1fr;gap:10px;padding:16px 0 0;color:var(--ink-2);font-size:13.5px}
+  .also .mono{color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;font-size:10.5px;padding-top:3px}
+  .also ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+  .also li{display:flex;align-items:center;gap:8px}
+  .also li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--go);opacity:.8}
+  .panel-foot{display:flex;align-items:center;gap:12px;padding:16px 0 20px;margin-top:auto}
+  .panel-foot .note{color:var(--ink-3);font-size:13px;display:flex;align-items:center;gap:8px}
+  .panel-foot .note svg{flex:none}
+  .panel-foot .acts{margin-left:auto;display:flex;gap:8px}
+  .approve{position:relative;overflow:hidden}
+  .approve .done{display:none}
+  .applied .approve{background:var(--go);border-color:var(--go)}
+  .applied .approve .todo{display:none}
+  .applied .approve .done{display:inline}
+
+  .callouts{display:flex;justify-content:space-between;gap:24px;margin-top:22px;color:var(--ink-3)}
+  .callouts span b{color:var(--ink-2);font-weight:500}
+
+  /* ---------- integrations sentence ---------- */
+  .stack{padding:120px 0 0}
+  .stack p{font-family:var(--serif);font-size:clamp(26px,3vw,40px);line-height:1.22;letter-spacing:-.015em;margin:0;max-width:22em;color:var(--ink-3)}
+  .stack p b{font-weight:400;color:var(--ink)}
+
+  /* ---------- section scaffolding ---------- */
+  section.block{padding:140px 0 0}
+  .kicker{display:flex;align-items:center;gap:12px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.1em;font-size:11.5px;margin-bottom:28px}
+  .kicker::before{content:"";width:28px;height:1px;background:var(--ink-3)}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.4vw,62px);line-height:1.02;letter-spacing:-.025em;margin:0}
+  h2 em{font-style:italic}
+  .intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:end;margin-bottom:64px}
+  .intro p{margin:0;color:var(--ink-2);font-size:17.5px;max-width:30em}
+
+  /* ---------- after you hang up ---------- */
+  .tl{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink)}
+  .tl > div{padding:28px 0 0;display:flex;flex-direction:column}
+  .tl ol{flex:1}
+  .tl > div:first-child{padding-right:48px;border-right:1px solid var(--rule)}
+  .tl > div:last-child{padding-left:48px}
+  .tl h4{margin:0 0 22px;font-weight:500;font-size:15px;display:flex;justify-content:space-between;align-items:baseline}
+  .tl h4 .mono{color:var(--ink-3);font-weight:400}
+  .tl ol{list-style:none;margin:0;padding:0}
+  .tl li{display:grid;grid-template-columns:76px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--rule-2);font-size:15.5px}
+  .tl li .mono{color:var(--ink-3);padding-top:3px}
+  .tl .without li{color:var(--ink-2)}
+  .tl .without li:last-child p{color:#9B3A24}
+  .tl li p{margin:0}
+  .tl li small{display:block;color:var(--ink-3);font-size:13.5px;margin-top:2px}
+  .tl .with li:last-child{border-bottom:0}
+  .tl .total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ink);margin-top:0;padding:18px 0 0}
+  .tl .total .big{font-family:var(--serif);font-size:44px;letter-spacing:-.02em;line-height:1}
+  .tl .without .total .big{color:var(--ink-3)}
+
+  /* ---------- receipts ---------- */
+  .receipts{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:80px;align-items:start}
+  .receipts .copy h2{margin-bottom:28px}
+  .receipts .copy > p{color:var(--ink-2);font-size:17.5px;margin:0 0 36px;max-width:28em}
+  .rules{list-style:none;padding:0;margin:0;border-top:1px solid var(--rule)}
+  .rules li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--rule)}
+  .rules li .mono{color:var(--ink-3);padding-top:3px}
+  .rules li b{display:block;font-weight:500;margin-bottom:2px}
+  .rules li span{color:var(--ink-2);font-size:15px}
+
+  .specimen{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:44px 48px 40px}
+  .specimen .src{font-family:var(--serif);font-size:clamp(24px,2.4vw,34px);line-height:1.3;letter-spacing:-.012em;margin:0 0 6px}
+  .specimen .src mark{background:linear-gradient(transparent 12%,var(--mark) 12%,var(--mark) 92%,transparent 92%)}
+  .specimen .by{color:var(--ink-3);margin-bottom:36px}
+  .specimen .link{display:flex;align-items:center;gap:12px;color:var(--ink-3);margin-bottom:22px}
+  .specimen .link::before,.specimen .link::after{content:"";flex:1;height:1px;background:repeating-linear-gradient(90deg,var(--rule) 0 4px,transparent 4px 8px)}
+  .fieldcard{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--paper)}
+  .fieldcard > div{padding:16px 18px}
+  .fieldcard > div + div{border-left:1px solid var(--rule)}
+  .fieldcard .lbl{color:var(--ink-3);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.08em;font-size:10.5px}
+  .fieldcard .val{font-size:19px;font-weight:500;letter-spacing:-.01em}
+  .fieldcard .val s{color:var(--ink-3);font-weight:400;margin-right:6px}
+  .fieldcard .wide{grid-column:1 / -1;border-left:0 !important;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--ink-2);font-size:13.5px}
+  .fieldcard .wide span{display:inline-flex;gap:6px;align-items:center}
+  .meter{display:inline-block;width:44px;height:4px;border-radius:4px;background:var(--rule);position:relative;overflow:hidden;vertical-align:middle}
+  .meter::after{content:"";position:absolute;inset:0;width:96%;background:var(--go)}
+
+  /* ---------- fields spec ---------- */
+  .spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+  .spec > div{padding:26px 32px 8px 0}
+  .spec > div + div{padding-left:32px;border-left:1px solid var(--rule)}
+  .spec h4{margin:0 0 4px;font-weight:500;font-size:16px}
+  .spec .desc{color:var(--ink-3);font-size:14px;margin:0 0 18px}
+  .spec ul{list-style:none;margin:0;padding:0}
+  .spec li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--rule-2);font-size:15px}
+  .spec li .mono{color:var(--ink-3);text-align:right}
+  .spec li.custom{color:var(--ink-2)}
+  .spec li.custom .mono{color:var(--go)}
+
+  /* ---------- testimonial ---------- */
+  .quote{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:64px;align-items:end;border-top:1px solid var(--rule);padding-top:56px}
+  .quote blockquote{margin:0;font-family:var(--serif);font-size:clamp(30px,3.5vw,50px);line-height:1.14;letter-spacing:-.02em}
+  .quote blockquote{text-indent:-.42em}
+  .quote blockquote::before{content:"“";color:var(--ink-3)}
+  .quote blockquote::after{content:"”";color:var(--ink-3)}
+  .quote .who{display:flex;align-items:center;gap:14px;margin-top:36px}
+  .quote .av{width:44px;height:44px;border-radius:50%;background:#C9BFA8;display:grid;place-items:center;font-family:var(--serif);font-size:18px;color:var(--ink)}
+  .quote .who b{display:block;font-weight:500}
+  .quote .who span{color:var(--ink-3);font-size:14px}
+  .figs{border-left:1px solid var(--rule);padding-left:40px}
+  .fig{padding:18px 0;border-bottom:1px solid var(--rule-2)}
+  .fig:first-child{padding-top:0}
+  .fig:last-child{border-bottom:0}
+  .fig .n{font-family:var(--serif);font-size:48px;line-height:1;letter-spacing:-.025em}
+  .fig .n small{font-size:.5em;color:var(--ink-3);margin-left:2px}
+  .fig p{margin:6px 0 0;color:var(--ink-2);font-size:14.5px}
+  .figs .fine{color:var(--ink-3);margin-top:10px;font-size:11px}
+
+  /* ---------- security (dark) ---------- */
+  .dark{background:var(--ink);color:var(--paper);margin-top:140px;padding:120px 0}
+  .dark .kicker{color:#9D9786}
+  .dark .kicker::before{background:#9D9786}
+  .dark h2{color:var(--paper)}
+  .dark .intro p{color:#B9B3A3}
+  .sec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid #3A382F}
+  .sec div{padding:26px 32px 30px 0;border-bottom:1px solid #3A382F}
+  .sec div:not(:nth-child(3n+1)){padding-left:32px;border-left:1px solid #3A382F}
+  .sec .mono{color:#9D9786;display:block;margin-bottom:14px}
+  .sec b{display:block;font-weight:500;font-size:17px;margin-bottom:6px}
+  .sec p{margin:0;color:#B9B3A3;font-size:15px}
+
+  /* ---------- pricing ---------- */
+  .price{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);border:1px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--card)}
+  .price > div{padding:44px 48px}
+  .price > div + div{border-left:1px solid var(--rule);background:var(--paper)}
+  .price .tier{display:flex;justify-content:space-between;align-items:baseline;color:var(--ink-3);margin-bottom:20px}
+  .price .amt{font-family:var(--serif);font-size:88px;line-height:.9;letter-spacing:-.04em;display:flex;align-items:flex-start;gap:6px}
+  .price .amt sup{font-size:.36em;margin-top:.2em;color:var(--ink-2)}
+  .price .per{color:var(--ink-2);margin:12px 0 30px}
+  .price ul{list-style:none;padding:0;margin:0 0 34px;columns:2;column-gap:32px}
+  .price li{padding:7px 0 7px 22px;position:relative;font-size:15px;break-inside:avoid}
+  .price li::before{content:"";position:absolute;left:0;top:15px;width:11px;height:6px;border-left:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(-45deg) translateY(-3px)}
+  .price .ent h3{font-family:var(--serif);font-weight:400;font-size:40px;letter-spacing:-.02em;margin:0 0 12px;line-height:1}
+  .price .ent p{color:var(--ink-2);margin:0 0 28px;font-size:15.5px}
+  .price .ent ul{columns:1}
+
+  /* ---------- final ---------- */
+  .final{padding:160px 0 120px;text-align:left}
+  .final h2{font-size:clamp(44px,7.2vw,108px);line-height:.98;letter-spacing:-.035em}
+  .final .hl{position:relative;z-index:0;white-space:nowrap}
+  .final .hl::after{content:"";position:absolute;left:-.04em;right:-.02em;bottom:.1em;height:.3em;background:var(--mark);z-index:-1}
+  .final .kicker{margin-bottom:32px}
+  .final .row2{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-top:44px;flex-wrap:wrap}
+  .final .row2 p{margin:0;color:var(--ink-2);font-size:17.5px;max-width:28em}
+
+  footer{border-top:1px solid var(--rule);padding:28px 0 40px;color:var(--ink-3);font-size:13.5px}
+  footer .wrap{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+  footer .brand{font-size:19px;color:var(--ink)}
+  footer nav{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+  footer a:hover{color:var(--ink)}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1100px){
+    .row{grid-template-columns:22px 112px minmax(0,1fr)}
+    .receipts{gap:48px}
+  }
+  @media (max-width:900px){
+    :root{--gut:22px}
+    .nav ul{display:none}
+    .nav .right .signin{display:none}
+    .nav .wrap{height:60px}
+    .hero{padding-top:36px}
+    .hero-top{grid-template-columns:1fr;gap:26px}
+    h1{font-size:clamp(44px,12.4vw,64px);line-height:1}
+    .eyebrow{margin-bottom:20px}
+    .lede{font-size:17px;margin-bottom:24px}
+    br.d{display:none}
+    .ctas{flex-direction:column}
+    .ctas .btn{justify-content:center;height:50px}
+    .stage{margin-top:40px;margin-left:-8px;margin-right:-8px}
+    .panel-body{grid-template-columns:1fr}
+    .transcript{display:none}
+    .panel-head{padding:0 16px;font-size:11px}
+    .panel-head .hide-m{display:none}
+    .diff{padding:20px 18px 0}
+    .row{grid-template-columns:20px minmax(0,1fr);gap:3px 10px;padding:13px 0}
+    .row .f{grid-column:2}
+    .row .v{grid-column:2}
+    .row .q{grid-column:2;display:block;font-size:14px}
+    .row .q .ts{margin-left:6px}
+    .record .count{display:none}
+    .also{grid-template-columns:1fr;gap:8px}
+    .panel-foot{flex-direction:column;align-items:stretch;gap:14px}
+    .panel-foot .acts{margin-left:0}
+    .panel-foot .acts .btn{flex:1;justify-content:center}
+    .callouts{flex-direction:column;gap:6px;padding:0 8px}
+    .stack{padding-top:88px}
+    section.block{padding-top:100px}
+    .intro{grid-template-columns:1fr;gap:20px;margin-bottom:40px}
+    .tl{grid-template-columns:1fr}
+    .tl > div:first-child{padding-right:0;border-right:0;padding-bottom:36px}
+    .tl > div:last-child{padding-left:0;border-top:1px solid var(--ink)}
+    .tl li{grid-template-columns:64px 1fr;font-size:15px}
+    .receipts{grid-template-columns:1fr;gap:44px}
+    .specimen{padding:28px 22px 24px}
+    .fieldcard .val{font-size:17px}
+    .spec{grid-template-columns:1fr}
+    .spec > div,.spec > div + div{padding:24px 0 8px;border-left:0}
+    .spec > div + div{border-top:1px solid var(--rule)}
+    .quote{grid-template-columns:1fr;gap:40px;padding-top:40px}
+    .figs{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:24px}
+    .dark{margin-top:100px;padding:88px 0}
+    .sec{grid-template-columns:1fr}
+    .sec div,.sec div:not(:nth-child(3n+1)){padding:22px 0;border-left:0}
+    .price{grid-template-columns:1fr}
+    .price > div{padding:30px 22px}
+    .price > div + div{border-left:0;border-top:1px solid var(--rule)}
+    .price .amt{font-size:72px}
+    .price ul{columns:1}
+    .final{padding:110px 0 80px}
+    .final .row2 .btn{width:100%;justify-content:center}
+    footer nav{margin-left:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    h1 em::after{transform:none}
+    .js .row{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Debrief home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#17160F"/><rect x="7" y="9" width="18" height="3" rx="1.5" fill="#F3F0E8" opacity=".45"/><rect x="6" y="14.5" width="20" height="5" rx="1" fill="#F4D64E"/><rect x="7" y="22" width="12" height="3" rx="1.5" fill="#F3F0E8" opacity=".45"/></svg>
+      Debrief
+    </a>
+    <ul>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#fields">Fields</a></li>
+      <li><a href="#security">Security</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <div class="right">
+      <a class="signin" href="#">Sign in</a>
+      <a class="btn btn-ink btn-sm" href="#start">Connect your CRM</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <div>
+          <div class="eyebrow mono"><span class="dot"></span>For sales teams on Salesforce &amp; HubSpot</div>
+          <h1>The call ends.<br>The CRM is <em>already</em><br class="d"> up&nbsp;to&nbsp;date.</h1>
+        </div>
+        <div>
+          <p class="lede">Debrief listens to your sales calls and writes the stage, amount, close date, contacts and next steps back to the deal. <b>Every change cites the sentence behind it</b>, so reps approve in one click instead of typing for twenty minutes.</p>
+          <div class="ctas">
+            <a class="btn btn-ink" href="#start">Connect your CRM <span class="arr">→</span></a>
+            <a class="btn btn-line" href="#how">See a real debrief</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="panel" id="panel">
+          <div class="panel-head mono">
+            <span class="rec"><i></i>Northwind Freight — Expansion call</span>
+            <span class="sep hide-m">/</span>
+            <span class="hide-m">Zoom · Tue 4:00 pm</span>
+            <span class="r">
+              <span class="wave hide-m" aria-hidden="true" id="wave"></span>
+              <span>34:12</span>
+            </span>
+          </div>
+          <div class="panel-body">
+            <div class="transcript">
+              <div class="col-label mono"><span>Transcript</span><span>12:02 – 14:26</span></div>
+              <div class="line"><span class="t">12:02</span><div><span class="who"><b>Tom Hale</b> · Northwind</span><p>Honestly the Midlands pilot went fine. The real question is whether we go wide this year.</p></div></div>
+              <div class="line rep"><span class="t">12:11</span><div><span class="who"><b>Dana Okafor</b> · You</span><p>When you say wide, what are we talking?</p></div></div>
+              <div class="line"><span class="t">12:14</span><div><span class="who"><b>Tom Hale</b></span><p>The whole lot. <mark data-k="1">All 220 trucks, not just the Midlands fleet<sup>1</sup></mark>. But <mark data-k="2">we'd want two more depots on it first<sup>2</sup></mark> — Leeds and Bristol.</p></div></div>
+              <div class="line rep"><span class="t">13:05</span><div><span class="who"><b>Dana Okafor</b></span><p>Makes sense. Who else has to be in that decision?</p></div></div>
+              <div class="line"><span class="t">13:09</span><div><span class="who"><b>Tom Hale</b></span><p><mark data-k="3">Priya signs anything over a hundred k<sup>3</sup></mark>. She'll want the numbers. And to be straight with you, <mark data-k="4">we're also talking to Samsara<sup>4</sup></mark>.</p></div></div>
+              <div class="line"><span class="t">14:02</span><div><span class="who"><b>Tom Hale</b></span><p>Timing-wise, <mark data-k="5">budget has to be committed before our year closes in April<sup>5</sup></mark>.</p></div></div>
+              <div class="line rep"><span class="t">14:20</span><div><span class="who"><b>Dana Okafor</b></span><p><mark data-k="6">I'll send the security questionnaire and a pilot SOW by Friday<sup>6</sup></mark>.</p></div></div>
+              <div class="fade-bottom"></div>
+            </div>
+
+            <div class="diff">
+              <div class="record">
+                <div class="logo">N</div>
+                <div>
+                  <h3>Northwind Freight — Fleet rollout</h3>
+                  <div class="sub">Salesforce · Opportunity · Owner Dana Okafor</div>
+                </div>
+                <div class="count mono">6 proposed changes</div>
+              </div>
+              <ol class="rows">
+                <li class="row" data-k="1"><span class="ix">1</span><span class="f">Amount</span><span class="v"><s>$48,000</s><span class="to">→</span><b>$132,000</b><span class="ok">✓ written</span></span><span class="q">“All 220 trucks, not just the Midlands fleet” <span class="ts">12:14</span></span></li>
+                <li class="row" data-k="2"><span class="ix">2</span><span class="f">Stage</span><span class="v"><s>Discovery</s><span class="to">→</span><b>Pilot</b><span class="ok">✓ written</span></span><span class="q">“We'd want two more depots on it first” <span class="ts">12:14</span></span></li>
+                <li class="row" data-k="3"><span class="ix">3</span><span class="f">Economic buyer</span><span class="v"><span class="add">+ new</span><b>Priya Raman, CFO</b><span class="ok">✓ written</span></span><span class="q">“Priya signs anything over a hundred k” <span class="ts">13:09</span></span></li>
+                <li class="row" data-k="4"><span class="ix">4</span><span class="f">Competitor</span><span class="v"><span class="add">+ new</span><b>Samsara</b><span class="ok">✓ written</span></span><span class="q">“We're also talking to Samsara” <span class="ts">13:09</span></span></li>
+                <li class="row" data-k="5"><span class="ix">5</span><span class="f">Close date</span><span class="v"><s>Jun 30</s><span class="to">→</span><b>Apr 15</b><span class="ok">✓ written</span></span><span class="q">“Committed before our year closes in April” <span class="ts">14:02</span></span></li>
+                <li class="row" data-k="6"><span class="ix">6</span><span class="f">Next step</span><span class="v"><b>Security questionnaire + pilot SOW by&nbsp;Fri</b><span class="ok">✓ written</span></span><span class="q">“By Friday” <span class="ts">14:20</span></span></li>
+              </ol>
+              <div class="also">
+                <span class="mono">Also logged</span>
+                <ul>
+                  <li>Call summary → Activity</li>
+                  <li>Tom Hale · title → Head of Operations</li>
+                  <li>Pilot depots → Leeds, Bristol</li>
+                </ul>
+              </div>
+              <div class="panel-foot">
+                <span class="note"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="currentColor"/><path d="M7 4v3.5l2 1.2" stroke="currentColor" stroke-linecap="round"/></svg>Ready 41 seconds after hang-up</span>
+                <div class="acts">
+                  <button class="btn btn-line btn-sm" type="button">Edit</button>
+                  <button class="btn btn-ink btn-sm approve" type="button" id="approve"><span class="todo">Approve all 6</span><span class="done">✓ Written to Salesforce</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="callouts mono">
+          <span>Hover a change to see where it came from.</span>
+          <span><b>Nothing is written</b> until a rep approves it, unless you say otherwise.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section class="stack">
+    <div class="wrap">
+      <p>Joins calls on <b>Zoom</b>, <b>Google Meet</b> and <b>Teams</b>, or reads recordings from <b>Gong</b> and your dialer. Writes to <b>Salesforce</b>, <b>HubSpot</b>, <b>Attio</b> and <b>Pipedrive</b>. Asks you to change nothing about how you sell.</p>
+    </div>
+  </section>
+
+  <!-- HOW: AFTER YOU HANG UP -->
+  <section class="block" id="how">
+    <div class="wrap">
+      <div class="intro">
+        <div>
+          <div class="kicker mono">After the call</div>
+          <h2>4:34 pm. The call ends.<br><em>Then what?</em></h2>
+        </div>
+        <p>The worst part of a good call is the twenty minutes after it. Most of it never gets done, which is why your forecast is a guess by Thursday.</p>
+      </div>
+
+      <div class="tl">
+        <div class="without">
+          <h4>Without Debrief <span class="mono">a typical Tuesday</span></h4>
+          <ol>
+            <li><span class="mono">4:34 pm</span><p>Call ends. Straight into the next one.<small>Notes live in a notebook and two Slack DMs.</small></p></li>
+            <li><span class="mono">6:50 pm</span><p>Rep opens Salesforce, updates the amount.<small>Forgets the CFO, the competitor, the close date.</small></p></li>
+            <li><span class="mono">Thu 9:00</span><p>Pipeline review. Deal still says “Discovery”.<small>Manager asks; rep scrolls back through Zoom.</small></p></li>
+            <li><span class="mono">Apr 16</span><p>Budget window closed. Nobody knew it was April.</p></li>
+          </ol>
+          <div class="total"><span class="mono">Admin per call</span><span class="big">23 min</span></div>
+        </div>
+        <div class="with">
+          <h4>With Debrief <span class="mono">same call</span></h4>
+          <ol>
+            <li><span class="mono">4:34 pm</span><p>Call ends. Debrief already has the transcript.<small>It was listening as a silent participant.</small></p></li>
+            <li><span class="mono">4:35 pm</span><p>Six proposed changes land in Slack.<small>Each one quoted, timestamped, linked to the moment.</small></p></li>
+            <li><span class="mono">4:36 pm</span><p>Rep taps approve between calls.<small>Amount, stage, CFO, Samsara, Apr 15, next step. Done.</small></p></li>
+            <li><span class="mono">Thu 9:00</span><p>Pipeline review runs off the CRM. Nobody asks “where are we with Northwind?”</p></li>
+          </ol>
+          <div class="total"><span class="mono">Admin per call</span><span class="big">40 sec</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECEIPTS -->
+  <section class="block" id="receipts">
+    <div class="wrap receipts">
+      <div class="copy">
+        <div class="kicker mono">Receipts</div>
+        <h2>If nobody said it, <em>we don't write it.</em></h2>
+        <p>Debrief never fills a field from a hunch. Every value points to the words that produced it, and anything it isn't sure about waits for a person.</p>
+        <ul class="rules">
+          <li><span class="mono">01</span><div><b>Quoted, not summarised</b><span>Each change links to the exact sentence and second of the recording.</span></div></li>
+          <li><span class="mono">02</span><div><b>You set what's automatic</b><span>Let call notes and contacts write themselves; keep amount and stage behind a click.</span></div></li>
+          <li><span class="mono">03</span><div><b>Low confidence stays a question</b><span>“Did Tom mean Q2 or fiscal Q2?” goes to the rep, not the record.</span></div></li>
+        </ul>
+      </div>
+      <div class="specimen">
+        <div class="by mono">Tom Hale, Head of Operations · 14:02</div>
+        <p class="src">“Timing-wise, <mark>budget has to be committed before our year closes in April</mark>, otherwise it rolls to next year and I lose it.”</p>
+        <div class="link mono" style="margin-top:34px">becomes</div>
+        <div class="fieldcard">
+          <div><span class="lbl mono">Close date</span><span class="val"><s>Jun 30</s>Apr 15</span></div>
+          <div><span class="lbl mono">Decision criteria</span><span class="val">Fiscal-year budget</span></div>
+          <div class="wide mono"><span><span class="meter"></span> 96% confident</span><span>Rule: requires approval</span><span>Approved by Dana · 4:36 pm</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIELDS -->
+  <section class="block" id="fields">
+    <div class="wrap">
+      <div class="intro">
+        <div>
+          <div class="kicker mono">What it fills</div>
+          <h2>The fields your managers <em>actually</em> check.</h2>
+        </div>
+        <p>Out of the box it understands standard deal fields and the qualification framework you already coach to. Map anything custom in a few minutes, no admin ticket required.</p>
+      </div>
+      <div class="spec">
+        <div>
+          <h4>The deal</h4>
+          <p class="desc">Standard opportunity fields</p>
+          <ul>
+            <li>Stage<span class="mono">picklist</span></li>
+            <li>Amount<span class="mono">currency</span></li>
+            <li>Close date<span class="mono">date</span></li>
+            <li>Next step &amp; due date<span class="mono">text · task</span></li>
+            <li>Contacts &amp; roles<span class="mono">lookup</span></li>
+            <li>Call summary<span class="mono">activity</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4>The qualification</h4>
+          <p class="desc">MEDDICC, BANT or SPICED</p>
+          <ul>
+            <li>Metrics<span class="mono">text</span></li>
+            <li>Economic buyer<span class="mono">contact</span></li>
+            <li>Decision criteria &amp; process<span class="mono">text</span></li>
+            <li>Identified pain<span class="mono">text</span></li>
+            <li>Champion<span class="mono">contact</span></li>
+            <li>Competition<span class="mono">multi-select</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Yours</h4>
+          <p class="desc">Anything on the record, mapped once</p>
+          <ul>
+            <li class="custom">Fleet size<span class="mono">number</span></li>
+            <li class="custom">Current provider<span class="mono">picklist</span></li>
+            <li class="custom">Contract renewal<span class="mono">date</span></li>
+            <li class="custom">Security review needed<span class="mono">checkbox</span></li>
+            <li class="custom">Pilot depots<span class="mono">multi-select</span></li>
+            <li class="custom">+ any field you add<span class="mono">custom</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="block">
+    <div class="wrap">
+      <div class="quote">
+        <div>
+          <blockquote>Our forecast call used to be forty minutes of “let me check my notes.” Now we put the CRM on the screen and nobody argues with it.</blockquote>
+          <div class="who"><div class="av">M</div><div><b>Marisol Vance</b><span>VP Sales, Halden Logistics · 140 reps</span></div></div>
+        </div>
+        <div class="figs">
+          <div class="fig"><div class="n">91<small>%</small></div><p>of proposed changes approved without edits</p></div>
+          <div class="fig"><div class="n">3.4<small>×</small></div><p>more fields filled in per opportunity</p></div>
+          <div class="fig"><div class="n">6<small> hrs</small></div><p>handed back to each rep, every week</p></div>
+          <div class="fine mono">Halden Logistics, first 90 days</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECURITY -->
+  <section class="dark" id="security">
+    <div class="wrap">
+      <div class="intro">
+        <div>
+          <div class="kicker mono">Security</div>
+          <h2>Your calls are the most sensitive thing you own. <em>We act like it.</em></h2>
+        </div>
+        <p>Customer names, pricing, the competitor they're leaning toward. We built Debrief for the security review you're going to run on it.</p>
+      </div>
+      <div class="sec">
+        <div><span class="mono">SOC 2 TYPE II</span><b>Audited annually</b><p>Report and pen-test summary available under NDA on request.</p></div>
+        <div><span class="mono">NO TRAINING</span><b>Your data trains nothing</b><p>Not our models, not a vendor's. Contractually, with zero-retention model providers.</p></div>
+        <div><span class="mono">REDACTION</span><b>PII removed before storage</b><p>Card numbers, bank details and health info are stripped from transcripts automatically.</p></div>
+        <div><span class="mono">RESIDENCY</span><b>EU or US, your choice</b><p>Recordings and transcripts never leave the region you pick.</p></div>
+        <div><span class="mono">RETENTION</span><b>Audio deleted in 30 days</b><p>Or 7, or 0. The CRM keeps the facts; we don't need to keep the call.</p></div>
+        <div><span class="mono">ACCESS</span><b>SSO, SCIM, audit log</b><p>Okta and Azure AD. Every write to the CRM is logged with who approved it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="block" id="pricing">
+    <div class="wrap">
+      <div class="intro">
+        <div>
+          <div class="kicker mono">Pricing</div>
+          <h2>One price per rep. <em>Managers are free.</em></h2>
+        </div>
+        <p>No platform fee, no minimum seats, no per-minute meter. If a rep doesn't sell on calls, they don't need a seat.</p>
+      </div>
+      <div class="price">
+        <div>
+          <div class="tier mono"><span>TEAM</span><span>14-day trial, no card</span></div>
+          <div class="amt"><sup>$</sup>45</div>
+          <div class="per">per rep, per month, billed annually</div>
+          <ul>
+            <li>Unlimited calls &amp; recordings</li>
+            <li>Salesforce, HubSpot, Attio, Pipedrive</li>
+            <li>Approve in Slack or the web</li>
+            <li>MEDDICC, BANT, SPICED templates</li>
+            <li>Custom field mapping</li>
+            <li>Free seats for managers &amp; admins</li>
+          </ul>
+          <a class="btn btn-ink" href="#start">Start with your CRM <span class="arr">→</span></a>
+        </div>
+        <div class="ent">
+          <div class="tier mono"><span>ENTERPRISE</span><span>150+ reps</span></div>
+          <h3>Let's talk.</h3>
+          <p>For teams with a procurement process and a security questionnaire of their own.</p>
+          <ul>
+            <li>SSO, SCIM &amp; audit export</li>
+            <li>EU data residency</li>
+            <li>Custom retention &amp; redaction</li>
+            <li>Sandbox org testing</li>
+          </ul>
+          <a class="btn btn-line" href="#">Talk to sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="final" id="start">
+    <div class="wrap">
+      <div class="kicker mono">Four-minute setup</div>
+      <h2>Your reps sell.<br><em>Debrief does the <span class="hl">typing.</span></em></h2>
+      <div class="row2">
+        <p>Connect Salesforce or HubSpot, invite Debrief to tomorrow's calls, and see your first proposed changes before lunch.</p>
+        <a class="btn btn-ink" href="#" style="height:54px;padding:0 28px;font-size:16px">Connect your CRM <span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true" style="width:18px;height:18px"><rect width="32" height="32" rx="7" fill="#17160F"/><rect x="6" y="14.5" width="20" height="5" rx="1" fill="#F4D64E"/></svg>Debrief</span>
+    <span>© 2026 Debrief Labs, Inc.</span>
+    <nav><a href="#security">Security</a><a href="#">Trust center</a><a href="#">Privacy</a><a href="#">Changelog</a><a href="#">Careers</a></nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>8)},{passive:true});
+
+  var wave=document.getElementById('wave');
+  if(wave){for(var i=0;i<28;i++){var s=document.createElement('span');s.style.height=(3+Math.round(Math.abs(Math.sin(i*1.7)*Math.cos(i*.6))*13))+'px';wave.appendChild(s)}}
+
+  document.querySelectorAll('.transcript mark').forEach(function(m){
+    var sup=m.querySelector('sup'),t=sup&&sup.previousSibling;
+    if(!t||t.nodeType!==3)return;
+    var i=t.data.lastIndexOf(' ');
+    var w=document.createElement('span');w.className='nw';
+    w.textContent=t.data.slice(i+1);t.data=t.data.slice(0,i+1);
+    m.insertBefore(w,sup);w.appendChild(sup);
+  });
+
+  var rows=[].slice.call(document.querySelectorAll('.row'));
+  rows.forEach(function(r,i){setTimeout(function(){r.classList.add('in')},450+i*170)});
+
+  function link(k,on){
+    document.querySelectorAll('[data-k="'+k+'"]').forEach(function(el){el.classList.toggle('on',on)});
+  }
+  document.querySelectorAll('[data-k]').forEach(function(el){
+    el.addEventListener('mouseenter',function(){link(el.dataset.k,true)});
+    el.addEventListener('mouseleave',function(){link(el.dataset.k,false)});
+  });
+
+  var panel=document.getElementById('panel');
+  document.getElementById('approve').addEventListener('click',function(){panel.classList.toggle('applied')});
+})();
+</script>
+</body>
+</html>
