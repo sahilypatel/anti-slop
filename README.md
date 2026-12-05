@@ -80,26 +80,7 @@ And the finding that ties it together: **the more design-celebrated a site is, t
 
 ## Quick start
 
-**Any agent.** Put `ANTI-SLOP.md`, `ANTI-SLOP-REFERENCE.md`, and the `tools/` folder in your repo, then paste:
-
-```
-Build: <your page, in one line>
-
-Read ANTI-SLOP.md in full and follow its process exactly. Open ANTI-SLOP-REFERENCE.md
-for my industry.
-1. Write the Design Plan (§17) before any code. If my brief is vague, propose specifics
-   and mark them (assumed).
-2. Build it. Never invent logos, reviews, ratings, or stats.
-3. Screenshot it (node tools/shot.mjs index.html shot), look at desktop and mobile,
-   and run §16: the stranger test first, then node tools/slop-check.mjs index.html,
-   then node tools/side-by-side.mjs against three real references. Fix what fails.
-   Repeat at least twice.
-4. Finish with the Critique block and the Slop Index.
-```
-
-The screenshot loop is where most of the quality comes from; don't skip it. For a second opinion, hand the screenshots to a fresh agent with [`tools/stranger-test.md`](tools/stranger-test.md) or [`tools/director-review.md`](tools/director-review.md).
-
-The short version, if your agent can't run scripts:
+**Any agent.** Put `ANTI-SLOP.md` and `ANTI-SLOP-REFERENCE.md` in your repo root and say:
 
 ```
 Read ANTI-SLOP.md and follow its process exactly. Output the Design Plan before writing code.
@@ -111,7 +92,7 @@ Read ANTI-SLOP.md and follow its process exactly. Output the Design Plan before 
 
 ```bash
 mkdir -p ~/.claude/skills/anti-slop
-cp integrations/skill/SKILL.md ANTI-SLOP.md ANTI-SLOP-REFERENCE.md tools/director-review.md tools/stranger-test.md ~/.claude/skills/anti-slop/
+cp integrations/skill/SKILL.md ANTI-SLOP.md ANTI-SLOP-REFERENCE.md ~/.claude/skills/anti-slop/
 ```
 
 **AGENTS.md / CLAUDE.md.** Add one line:
@@ -155,10 +136,6 @@ node tools/side-by-side.mjs path/to/index.html https://linear.app https://www.le
 **`ANTI-SLOP-REFERENCE.md`** (looked up as needed): full benchmark tables, each signature move in depth, **24 industry playbooks**, free typefaces with character (and the overused ones), **180+ reference sites** by category, starter CSS tokens, and the methodology.
 
 **`tools/slop-check.mjs`**: loads a page in a headless browser and counts the mechanically detectable tells.
-
-**`tools/shot.mjs`**: desktop and mobile screenshots, first screen and full page.
-
-**`tools/stranger-test.md`** and **`tools/director-review.md`**: prompts for a fresh reviewer.
 
 **`tools/side-by-side.mjs`**: screenshots your page next to reference sites, hero and full page, so the agent (or you) can see where it's weaker.
 

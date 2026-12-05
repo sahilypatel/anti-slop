@@ -9,21 +9,6 @@ This file is the **core**: read all of it, every time. [ANTI-SLOP-REFERENCE.md](
 
 **Precedence.** The brief's explicit words always win. This file governs every axis the brief leaves open, which is usually most of them.
 
-### Start here: the ten rules that matter most
-
-1. **Clear first.** In five seconds a stranger knows what it is, who it's for, and what to click. Name the category in plain words, in large type (§11.0).
-2. **Design from the subject.** Mine its real artifacts, materials, words, and structures. If a choice would fit a competitor too, it's a default (§2).
-3. **One signature move,** carried through at least three sections, not just the hero (§3).
-4. **One moment of desire:** something a stranger would screenshot (§4).
-5. **Never fabricate proof.** No invented logos, reviews, ratings, or stats (§11.4).
-6. **Refuse the AI defaults:** the accent word in the headline, tracked-caps eyebrows, purple gradients, glassmorphism, rounded card grids, stat strips, "→" everywhere, overused faces (§15).
-7. **Be restrained.** Display weight ~400, one accent color, few gradients, no emoji. The best sites are the quietest (§1).
-8. **Light one thing.** One focal point per screen; a dense product hero highlights one moment (§4, §7).
-9. **Craft the imagery.** Art-directed, consistent, no AI tells, no fake 3D (§9).
-10. **Look, then fix.** Screenshot desktop and mobile, run the stranger test, compare side by side with real references, and fix at least twice (§16).
-
-And don't let this file become your template: choose which of its moves you *won't* use on each project (§15, second-order slop).
-
 ---
 
 ## 0. The one law
