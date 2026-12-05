@@ -1,592 +1,529 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pell No. 4 — a sterling silver lighter, Sheffield</title>
-<meta name="description" content="The Pell No. 4: a soft-flame flint lighter folded from sterling silver in Sheffield. Open it and it lights; shut it and the lid rings an A.">
-<meta property="og:title" content="Pell No. 4 — the lid closes on an A">
-<meta property="og:description" content="A soft-flame flint lighter in sterling silver, made to order in Sheffield.">
+<title>Kiribi Nº 1 — a lighter hammered from one sheet of brass</title>
+<meta name="description" content="The Kiribi Nº 1 is a soft-flame lighter raised by hand from a single sheet of brass in Tsubame, Niigata. Made to order in six weeks.">
+<meta name="theme-color" content="#090705">
+<meta property="og:title" content="Kiribi Nº 1">
+<meta property="og:description" content="A soft-flame lighter hammered from one sheet of brass in Tsubame, Niigata.">
 <meta property="og:image" content="hero.jpg">
-<meta name="theme-color" content="#14110e">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314110e'/%3E%3Cpath d='M16 6c2.6 3.4 4 6.2 4 8.6a4 4 0 0 1-8 0C12 12.2 13.4 9.4 16 6z' fill='%23eea64a'/%3E%3Crect x='11' y='20' width='10' height='7' fill='%23dfe2e6'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23090705'/%3E%3Cpath d='M16 14V27' stroke='%23D9B97F' stroke-width='3.6' stroke-linecap='round'/%3E%3Cpath d='M12.6 7.2 16.4 4.4 20 6.2 19.8 10 16 12.2 12.4 10.4Z' fill='%23D9B97F' stroke='%23D9B97F' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <link rel="preload" as="image" href="hero.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <style>
 :root {
-  /* Colour, named after the room the No. 4 is used in */
-  --lampblack: oklch(0.15 0.008 60);
-  --soot:      oklch(0.19 0.009 60);
-  --sterling:  oklch(0.92 0.006 240);
-  --tarnish:   oklch(0.72 0.014 75);
-  --scratch:   oklch(0.30 0.010 60);
-  --flame:     oklch(0.80 0.14 72);
-  --flame-hot: oklch(0.86 0.12 80);
+  /* colour, named after what it was sampled from */
+  --soot: #090705;          /* the dark in every photograph */
+  --smoke: #14100c;         /* raised surfaces: inputs, the base plate */
+  --tarnish: #2b241d;       /* hairlines, oxidised brass in the recesses */
+  --brass: #bba27b;         /* secondary text, unlacquered brass in shadow */
+  --brass-lit: #d9b97f;     /* brass where the flame catches it */
+  --lamp: #ede4d4;          /* text, paper lit by a flame */
+  /* no UI blue: the only blue on the page is the root of the flame in each photograph */
 
-  /* Type: Caslon and a Victorian grotesque, both cast in Sheffield by Stephenson Blake */
-  --caslon-display: "Libre Caslon Display", "Big Caslon", Georgia, serif;
-  --caslon-text: "Libre Caslon Text", Georgia, serif;
-  --grotesque: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --text: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --wide: 118%;
 
-  --step--1: 0.875rem;
-  --step-0: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
-  --step-1: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
-  --step-2: clamp(1.75rem, 1.4rem + 1.3vw, 2.5rem);
-  --step-3: clamp(2.25rem, 1.6rem + 2.6vw, 4rem);
-  --step-hero: clamp(2.75rem, 1.4rem + 5vw, 6.25rem);
+  --t-hero: clamp(2.5rem, 1.25rem + 4.3vw, 5.125rem);
+  --t-h2: clamp(2rem, 1.35rem + 2.5vw, 3.6rem);
+  --t-say: clamp(1.55rem, 1.05rem + 2.1vw, 3rem);
+  --t-lead: clamp(1.125rem, 1.05rem + 0.3vw, 1.3rem);
+  --t-body: 1.0625rem;
+  --t-small: 0.875rem;
+  --t-label: 0.8125rem;
 
-  --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px;
-  --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 144px;
-  --section: clamp(88px, 7vw + 48px, 168px);
-  --gutter: 24px;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 144px;
+  --section: clamp(88px, 6vw + 48px, 152px);
+  --gutter: clamp(16px, 2.2vw, 32px);
   --margin: clamp(20px, 4.5vw, 64px);
-  --max: 1320px;
+  --max: 1440px;
 
-  --radius: 0;
-  --hair: 1px solid var(--scratch);
+  --radius: 4px;
+  --rule: 1px solid var(--tarnish);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
   --t-fast: 160ms;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { background: var(--lampblack); color: var(--sterling); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; scroll-behavior: smooth; }
-body { margin: 0; font: 400 var(--step-0)/1.6 var(--caslon-text); font-kerning: normal; }
+html { background: var(--soot); color: var(--lamp); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; scroll-behavior: smooth; }
+body { margin: 0; font: 400 var(--t-body)/1.55 var(--text); font-kerning: normal; overflow-x: hidden; }
 img { display: block; max-width: 100%; height: auto; }
-h1, h2, h3 { font-family: var(--caslon-display); font-weight: 400; margin: 0; text-wrap: balance; }
-p { margin: 0; max-width: 60ch; text-wrap: pretty; }
+h1, h2, h3 { margin: 0; font-family: var(--display); font-stretch: var(--wide); font-weight: 320; text-wrap: balance; }
+p { margin: 0; max-width: 62ch; text-wrap: pretty; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
-::selection { background: var(--flame); color: var(--lampblack); }
-:focus-visible { outline: 2px solid var(--flame); outline-offset: 4px; }
-.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-.wrap { max-width: calc(var(--max) + 2 * var(--margin)); margin: 0 auto; padding: 0 var(--margin); }
+a:hover { text-decoration-color: var(--brass-lit); }
+::selection { background: var(--brass-lit); color: var(--soot); }
+:focus-visible { outline: 2px solid var(--brass-lit); outline-offset: 3px; border-radius: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--margin); }
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
-.ui { font-family: var(--grotesque); font-size: var(--step--1); line-height: 1.45; letter-spacing: 0.005em; font-variation-settings: "opsz" 14; }
-.muted { color: var(--tarnish); }
-.num { font-variant-numeric: tabular-nums lining-nums; }
 
-/* Actions */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.6em;
-  min-height: 52px; padding: 0 26px; border: 0; border-radius: var(--radius);
-  background: var(--flame); color: var(--lampblack);
-  font: 500 1rem/1 var(--grotesque); font-variation-settings: "opsz" 16; letter-spacing: 0.005em;
-  text-decoration: none; cursor: pointer;
-  transition: background-color var(--t-fast) var(--ease-out);
-}
-.btn:hover { background: var(--flame-hot); }
-.btn:active { background: var(--flame); transform: translateY(1px); }
-.btn:disabled { background: var(--scratch); color: var(--tarnish); cursor: not-allowed; }
+/* ---------- wordmark ---------- */
+.mark { display: block; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.mark .facet { fill: currentColor; }
 
-.listen {
-  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0;
-  background: none; border: 0; color: var(--sterling); cursor: pointer;
-  font: 400 1rem/1 var(--grotesque); font-variation-settings: "opsz" 16;
-  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em;
-  text-decoration-color: var(--tarnish);
-  transition: text-decoration-color var(--t-fast) var(--ease-out);
-}
-.listen:hover { text-decoration-color: var(--sterling); }
-.listen svg { width: 18px; height: 18px; flex: none; }
-.listen .ring { opacity: 0; transition: opacity 200ms var(--ease-out); }
-.listen.is-ringing .ring { opacity: 1; }
-.listen.is-ringing { text-decoration-color: var(--flame); }
+/* ---------- nav ---------- */
+.nav { position: absolute; inset: 0 0 auto 0; z-index: 10; }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+.nav-home { display: inline-flex; padding: 10px 0; color: var(--lamp); }
+.nav-home .mark { width: 88px; height: auto; stroke-width: 7.5; }
+.nav ul { display: flex; gap: clamp(20px, 2.6vw, 40px); margin: 0; padding: 0; list-style: none; font-size: var(--t-small); }
+.nav ul a { display: inline-block; padding: 10px 0; text-decoration: none; color: var(--lamp); opacity: 0.78; transition: opacity var(--t-fast) var(--ease-out); }
+.nav ul a:hover { opacity: 1; }
+.nav ul a.nav-reserve { opacity: 1; text-decoration: underline; text-decoration-color: var(--brass); }
 
-/* Nav */
-.nav { position: absolute; inset: 0 0 auto 0; z-index: 5; }
-.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 88px; }
-.mark { font-family: var(--caslon-display); font-size: 2.125rem; line-height: 1; letter-spacing: -0.01em; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; padding-bottom: 4px; }
-.nav ul { display: flex; gap: 36px; list-style: none; margin: 0; padding: 0; align-items: center; }
-.nav a:not(.mark) { text-decoration: none; padding: 13px 0; display: inline-block; border-bottom: 1px solid transparent; transition: border-color var(--t-fast) var(--ease-out); }
-.nav a:not(.mark):hover { border-color: var(--tarnish); }
-.nav .order-link { border-color: var(--tarnish) !important; }
+/* ---------- hero ---------- */
+.hero { position: relative; height: min(100svh, 1040px); min-height: 640px; overflow: hidden; background: var(--soot); }
+.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 34% 50%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent); mask-image: linear-gradient(to bottom, #000 78%, transparent); }
+.motion .hero-photo { filter: brightness(0); }
+.hero-text { position: absolute; left: 0; right: 0; bottom: clamp(56px, 9vh, 112px); }
+.hero h1 { font-size: var(--t-hero); line-height: 0.98; letter-spacing: -0.03em; font-weight: 300; }
+.hero-lede { margin-top: var(--s-5); font-size: var(--t-lead); line-height: 1.5; max-width: 36ch; color: var(--lamp); opacity: 0.86; }
+.hero-act { display: flex; align-items: center; gap: var(--s-5); margin-top: var(--s-6); }
+.hero-price { font-size: var(--t-small); color: var(--brass); }
 
-/* Hero */
-.hero { position: relative; min-height: max(640px, 100svh); display: flex; align-items: flex-end; overflow: hidden; background: var(--lampblack); padding: 0; }
-.hero picture, .hero .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero picture { -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent); mask-image: linear-gradient(to bottom, #000 82%, transparent); }
-.hero .hero-img { object-fit: cover; object-position: 70% 50%; }
-.hero .copy { position: relative; z-index: 2; width: 100%; padding-bottom: clamp(56px, 9vh, 112px); }
-.hero h1 { font-size: var(--step-hero); line-height: 0.98; letter-spacing: -0.012em; max-width: 9ch; margin-left: -0.04em; }
-.hero p { margin-top: var(--s-5); max-width: 36ch; color: var(--sterling); font-size: var(--step-1); line-height: 1.5; }
-.hero .actions { margin-top: var(--s-6); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
-.hero p.terms { margin-top: var(--s-4); font-size: var(--step--1); color: var(--tarnish); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border: 0; border-radius: var(--radius);
+  background: var(--lamp); color: var(--soot); font: 500 1rem/1 var(--text); letter-spacing: 0.005em; text-decoration: none; cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease-out); }
+.btn:hover { background: var(--brass-lit); }
+.btn:active { background: var(--brass); }
+.btn:disabled { background: var(--tarnish); color: var(--brass); cursor: not-allowed; }
 
-/* The strike: the room is dark until the lid opens */
-@media (prefers-reduced-motion: no-preference) {
-  .js .hero-img { animation: strike 1500ms linear both; }
-  .js .hero .copy > * { animation: rise 700ms var(--ease-out) both; }
-  .js .hero h1 { animation-delay: 900ms; }
-  .js .hero p { animation-delay: 990ms; }
-  .js .hero .actions { animation-delay: 1080ms; }
-  .js .hero .terms { animation-delay: 1140ms; }
-  .js .nav { animation: rise 700ms 1100ms var(--ease-out) both; }
-}
-@keyframes strike {
-  0%, 22% { filter: brightness(0.02); }
-  25% { filter: brightness(0.7); }
-  29% { filter: brightness(0.18); }
-  37% { filter: brightness(0.9); }
-  44% { filter: brightness(0.66); }
-  100% { filter: brightness(1); }
-}
-@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
-/* Section rhythm */
-section { padding: var(--section) 0; }
-.h2 { font-size: var(--step-3); line-height: 1.04; letter-spacing: -0.01em; }
-.lede { margin-top: var(--s-5); }
-.lede + .lede { margin-top: var(--s-4); }
+/* ---------- 2. the case ---------- */
+.case { padding-top: var(--section); }
+.case-head { row-gap: var(--s-6); }
+.case h2 { grid-column: 1 / span 7; font-size: var(--t-h2); line-height: 1.02; letter-spacing: -0.025em; }
+.case-copy { grid-column: 6 / span 5; display: grid; gap: var(--s-4); color: var(--lamp); }
+.case-copy p:first-child { font-size: var(--t-lead); line-height: 1.5; }
+.case-copy p + p { color: var(--brass); }
+.case-fig { margin: var(--s-9) 0 0; }
+.case-fig .frame { margin-left: calc(max(0px, (100% - var(--max)) / 2) + var(--margin) + (min(100%, var(--max)) - 2 * var(--margin) + var(--gutter)) / 12 * 2); }
+.case-fig img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 45%; }
+.case-fig figcaption { margin-top: var(--s-4); font-size: var(--t-small); color: var(--brass); max-width: 40ch; }
 
-/* 2. The note */
-.note .grid { align-items: end; }
-.note figure { grid-column: 1 / span 5; margin: 0; }
-.note figure img { aspect-ratio: 3 / 4; width: 100%; object-fit: cover; }
-.note .text { grid-column: 7 / span 5; padding-bottom: var(--s-4); }
-.note .players { margin-top: var(--s-7); display: flex; gap: 12px 36px; flex-wrap: wrap; border-top: var(--hair); padding-top: var(--s-5); }
-.note .fine { margin-top: var(--s-4); }
+/* ---------- 3. the flame plate ---------- */
+.flame { padding-top: var(--section); text-align: center; }
+.flame h2 { font-size: var(--t-h2); line-height: 1.02; letter-spacing: -0.025em; }
+.flame-sub { margin: var(--s-5) auto 0; max-width: 44ch; color: var(--brass); }
+.plate { position: relative; width: min(600px, 76vw); margin: var(--s-7) auto 0; text-align: left; --g: clamp(40px, 5vw, 80px); }
+.plate img { width: 100%; aspect-ratio: 3 / 4;
+  -webkit-mask-image: radial-gradient(closest-side at 50% 50%, #000 66%, transparent 100%); mask-image: radial-gradient(closest-side at 50% 50%, #000 66%, transparent 100%); }
+.pin { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; }
+.pin-dot { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; fill: none; stroke: var(--lamp); stroke-width: 1.4; stroke-linejoin: round; overflow: visible; }
+.pin-line { position: absolute; top: 0; height: 1px; background: color-mix(in oklab, var(--lamp) 55%, transparent); }
+.pin-note { position: absolute; top: 0; width: clamp(180px, 16vw, 240px); transform: translateY(-0.7em); font-size: var(--t-small); line-height: 1.45; color: var(--brass); }
+.pin-note b { display: block; margin-bottom: 2px; font-weight: 500; font-size: var(--t-body); color: var(--lamp); }
+.pin[data-side="l"] .pin-line { right: 5px; width: calc(var(--x-px) + var(--g)); }
+.pin[data-side="l"] .pin-note { right: calc(var(--x-px) + var(--g) + 16px); text-align: right; }
+.pin[data-side="r"] .pin-line { left: 5px; width: calc(var(--rx-px) + var(--g)); }
+.pin[data-side="r"] .pin-note { left: calc(var(--rx-px) + var(--g) + 16px); }
+.pin-num { display: none; }
+.pin-list { display: none; }
 
-/* 3. The flame */
-.flame { position: relative; padding: 0; }
-.flame img { width: 100%; height: min(56.25vw, 92svh); object-fit: cover; object-position: 75% 50%; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 84%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 84%, transparent); }
-.flame .over { position: absolute; inset: 0; display: flex; align-items: center; }
-.flame .over .wrap { width: 100%; }
-.flame .over .text { max-width: 30rem; }
+/* ---------- 4. ritual ---------- */
+.ritual { padding-top: var(--section); }
+.ritual .grid { align-items: start; }
+.ritual-text { grid-column: 2 / span 10; }
+.ritual-word { font-size: var(--t-small); color: var(--brass); margin-bottom: var(--s-5); }
+.ritual-word span { font-size: 1.15em; margin-right: 0.5em; color: var(--lamp); }
+.ritual blockquote { margin: 0; font-family: var(--display); font-stretch: 108%; font-weight: 300; font-size: var(--t-say); line-height: 1.16; letter-spacing: -0.018em; text-wrap: balance; max-width: 30ch; }
+.ritual-note { margin-top: var(--s-6); color: var(--brass); max-width: 52ch; }
 
-/* 4. The marks */
-.marks .intro { grid-column: 1 / span 6; }
-.strip { margin-top: var(--s-9); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); margin-right: calc(-1 * var(--margin)); padding-right: 0; }
-.punch svg { height: clamp(100px, 13vw, 190px); width: auto; max-width: 100%; display: block; overflow: visible; }
-.punch svg > path { fill: none; stroke: var(--tarnish); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-.punch svg text { font-family: var(--caslon-display); fill: var(--sterling); }
-.punch .rose { fill: none; stroke: var(--sterling); stroke-width: 2.4; }
-.punch .rose circle { fill: var(--sterling); stroke: none; }
-.punch figcaption { margin-top: var(--s-5); padding-right: var(--s-6); }
-.punch figcaption strong { display: block; font-weight: 500; color: var(--sterling); margin-bottom: 4px; }
-.punch { margin: 0; }
+/* ---------- 5. engraving ---------- */
+.engrave { padding-top: var(--section); }
+.engrave .grid { align-items: end; }
+.engrave-copy { grid-column: 1 / span 4; }
+.engrave h2 { font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.75rem); line-height: 1.06; letter-spacing: -0.02em; }
+.engrave-copy p { margin-top: var(--s-5); color: var(--brass); }
+.field { margin-top: var(--s-6); display: grid; gap: var(--s-2); }
+.field label { font-size: var(--t-small); color: var(--lamp); }
+.field input { width: 100%; max-width: 260px; height: 52px; padding: 0 16px; border: 1px solid var(--tarnish); border-radius: var(--radius); background: var(--smoke); color: var(--lamp);
+  font: 400 1.25rem/1 var(--display); font-stretch: var(--wide); letter-spacing: 0.08em; text-transform: uppercase; transition: border-color var(--t-fast) var(--ease-out); }
+.field input:hover { border-color: #4a3f33; }
+.field input:focus-visible { outline-offset: 2px; border-color: var(--brass); }
+.field small { font-size: var(--t-label); color: var(--brass); }
+.engrave-view { grid-column: 6 / span 7; }
+.initials { font-family: var(--display); font-stretch: 125%; font-weight: 200; font-size: clamp(5.5rem, 2rem + 13vw, 15.5rem); line-height: 0.82; letter-spacing: 0.04em; color: var(--brass-lit); white-space: nowrap; overflow: hidden; }
+.base { display: flex; align-items: center; gap: var(--s-5); margin-top: var(--s-7); padding-top: var(--s-5); border-top: var(--rule); }
+.base-plate { flex: none; width: 38mm; height: 13mm; border: 1px solid var(--brass); border-radius: 2.4mm; display: grid; place-items: center; background: var(--smoke); }
+.base-plate span { font-family: var(--display); font-stretch: 125%; font-weight: 300; font-size: 3.6mm; letter-spacing: 0.12em; color: var(--brass-lit); }
+.base p { font-size: var(--t-small); color: var(--brass); }
 
-/* 5. Finishes */
-.finishes header { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
-.finishes header .h2 { grid-column: 1 / span 7; }
-.finishes header p { grid-column: 9 / span 4; }
-.finishes figure { margin: var(--s-8) 0 0; }
-.finishes figure img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-.list { margin-top: var(--s-6); border-top: var(--hair); }
-.row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding: var(--s-5) 0; border-bottom: var(--hair); align-items: baseline; }
-.row h3 { grid-column: 1 / span 3; font-size: var(--step-2); line-height: 1.1; }
-.row .pos { grid-column: 4 / span 2; }
-.row p { grid-column: 6 / span 5; }
-.row .price { grid-column: 11 / span 2; text-align: right; font-family: var(--grotesque); font-size: var(--step-1); font-variation-settings: "opsz" 24; }
+/* ---------- 6. care ---------- */
+.care { padding-top: var(--section); }
+.care h2 { font-size: var(--t-h2); line-height: 1.02; letter-spacing: -0.025em; }
+.ledger { margin: var(--s-8) 0 0; padding: 0; list-style: none; border-top: var(--rule); }
+.ledger li { padding: var(--s-6) 0; border-bottom: var(--rule); }
+.ledger h3 { grid-column: 1 / span 3; font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.01em; font-weight: 340; }
+.ledger .when { grid-column: 4 / span 3; color: var(--brass-lit); padding-top: 3px; }
+.ledger p { grid-column: 7 / span 5; color: var(--brass); padding-top: 3px; }
 
-/* 6. Workshop */
-.workshop { padding-bottom: 0; }
-.workshop .bleed { margin-left: calc(25% + var(--margin) / 2); }
-.workshop .bleed img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-.workshop .bleed figcaption { margin-top: var(--s-3); padding-right: var(--margin); text-align: right; }
-.workshop .card { margin-top: var(--s-5); width: min(100%, 540px); }
-.workshop .bleed figure { margin: 0; }
+/* ---------- finishes band ---------- */
+.finishes { position: relative; max-width: 1920px; margin: var(--section) auto 0; }
+.finishes img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 60%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent); }
+.finishes figcaption span { position: absolute; left: var(--x); top: 90%; transform: translateX(-50%); font-size: var(--t-small); color: var(--lamp); white-space: nowrap; }
 
-/* 7. Particulars */
-.particulars .head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-5); flex-wrap: wrap; border-bottom: var(--hair); padding-bottom: var(--s-5); }
-.particulars .head h2 { font-size: var(--step-2); line-height: 1.1; }
-.specs { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); }
-.specs div { padding: var(--s-5) var(--s-5) var(--s-5) 0; border-bottom: var(--hair); }
-.specs dt { color: var(--tarnish); margin-bottom: 6px; }
-.specs dd { margin: 0; font-family: var(--caslon-text); font-size: 1.0625rem; line-height: 1.5; max-width: 34ch; }
+/* ---------- 7. order ---------- */
+.order { padding-top: var(--section); }
+.order .grid { align-items: start; }
+.order-fig { grid-column: 1 / span 5; margin: 0; }
+.order-fig img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 88%, transparent);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 88%, transparent); mask-composite: intersect; }
+.order-fig figcaption { margin-top: var(--s-3); font-size: var(--t-label); color: var(--brass); }
+.order-form { grid-column: 7 / span 6; padding-top: var(--s-2); }
+.order h2 { font-size: var(--t-h2); line-height: 1.02; letter-spacing: -0.025em; }
+.order-intro { margin-top: var(--s-5); color: var(--brass); max-width: 46ch; }
+fieldset { margin: var(--s-7) 0 0; padding: 0; border: 0; }
+legend { padding: 0; margin-bottom: var(--s-3); font-size: var(--t-small); color: var(--lamp); }
+.finish { position: relative; display: grid; grid-template-columns: 22px 1fr auto; column-gap: var(--s-4); align-items: baseline; padding: var(--s-5) 0; border-top: var(--rule); cursor: pointer; }
+.finish:last-of-type { border-bottom: var(--rule); }
+.finish input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.finish .tick { width: 16px; height: 16px; overflow: visible; fill: transparent; stroke: var(--brass); stroke-width: 1.2; stroke-linejoin: round; transform: translateY(3px); transition: fill var(--t-fast) var(--ease-out), stroke var(--t-fast) var(--ease-out); }
+.finish input:checked ~ .tick { fill: var(--brass-lit); stroke: var(--brass-lit); }
+.finish input:focus-visible ~ .tick { outline: 2px solid var(--brass-lit); outline-offset: 4px; }
+.finish strong { display: block; font-weight: 500; font-size: 1.125rem; }
+.finish small { display: block; margin-top: 2px; font-size: var(--t-small); color: var(--brass); }
+.finish .price { font-size: 1.125rem; }
+.finish:hover .tick { stroke: var(--lamp); }
+.order-sum { display: flex; justify-content: space-between; gap: var(--s-4); margin-top: var(--s-5); font-size: var(--t-small); color: var(--brass); }
+.order-sum a { color: var(--lamp); }
+.email { margin-top: var(--s-6); display: grid; gap: var(--s-2); }
+.email label { font-size: var(--t-small); }
+.email input { height: 52px; padding: 0 16px; border: 1px solid var(--tarnish); border-radius: var(--radius); background: var(--smoke); color: var(--lamp); font: 400 1rem/1 var(--text); }
+.email input::placeholder { color: #8d7c62; }
+.order-go { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-5); margin-top: var(--s-5); }
+.order-go p { font-size: var(--t-small); color: var(--brass); max-width: 34ch; }
+.order-done { margin-top: var(--s-5); color: var(--lamp); }
 
-/* 8. Order */
-.order { background: var(--soot); }
-.order .grid { row-gap: var(--s-8); }
-.order .text { grid-column: 1 / span 5; }
-.order form { grid-column: 7 / span 6; }
-fieldset { border: 0; margin: 0; padding: 0; }
-legend { padding: 0; margin-bottom: var(--s-3); }
-.choice { display: grid; grid-template-columns: 22px 1fr auto; gap: 16px; align-items: center; min-height: 64px; padding: 0 4px 0 0; border-bottom: var(--hair); cursor: pointer; }
-.choice:first-of-type { border-top: var(--hair); }
-.choice input { appearance: none; width: 18px; height: 18px; margin: 0; border: 1px solid var(--tarnish); border-radius: 50%; display: grid; place-items: center; cursor: pointer; }
-.choice input::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--flame); transform: scale(0); transition: transform var(--t-fast) var(--ease-out); }
-.choice input:checked { border-color: var(--flame); }
-.choice input:checked::after { transform: scale(1); }
-.choice .name { font-family: var(--caslon-display); font-size: 1.625rem; line-height: 1.1; }
-.choice .price { font-family: var(--grotesque); }
-.choice:hover .name { color: #fff; }
-.initials { margin-top: var(--s-6); display: grid; gap: var(--s-2); }
-.initials input { width: 8.5ch; min-height: 52px; padding: 0 14px; background: transparent; border: 1px solid var(--scratch); border-radius: 0; color: var(--sterling); font: 400 1.5rem/1 var(--caslon-display); letter-spacing: 0.18em; text-transform: uppercase; }
-.initials input:hover { border-color: var(--tarnish); }
-.initials input:focus-visible { outline-offset: 2px; border-color: var(--flame); }
-.submit { margin-top: var(--s-6); display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; }
-.order .status { min-height: 1.5em; margin-top: var(--s-4); }
+/* ---------- footer ---------- */
+footer.wrap { margin-top: var(--section); padding-bottom: var(--s-7); }
+.foot-mark { color: var(--brass-lit); padding-top: var(--s-9); border-top: var(--rule); }
+.foot-mark .mark { width: 100%; height: auto; stroke-width: 2.6; }
+.foot-row { margin-top: var(--s-8); row-gap: var(--s-5); font-size: var(--t-small); color: var(--brass); }
+.foot-row address { grid-column: 1 / span 4; font-style: normal; }
+.foot-row ul { grid-column: 6 / span 3; margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.foot-row ul a { color: var(--lamp); }
+.foot-row .legal { grid-column: 9 / span 4; }
 
-/* Footer */
-footer { padding: var(--s-8) 0 var(--s-7); border-top: var(--hair); }
-footer .grid { row-gap: var(--s-6); }
-footer .mark { grid-column: 1 / span 3; font-size: 2.75rem; }
-footer address { grid-column: 4 / span 3; font-style: normal; }
-footer nav { grid-column: 7 / span 2; }
-footer nav ul { list-style: none; margin: -12px 0 0; padding: 0; display: grid; }
-footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
-footer .concept { grid-column: 9 / span 4; }
-
-/* ---------- Tablet ---------- */
-@media (max-width: 1080px) {
-  .note figure { grid-column: 1 / span 6; }
-  .note .text { grid-column: 7 / span 6; }
-  .row h3 { grid-column: 1 / span 4; }
-  .row .pos { display: none; }
-  .row p { grid-column: 5 / span 6; }
-  .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-/* ---------- Mobile ---------- */
-@media (max-width: 760px) {
-  :root { --gutter: 16px; }
+/* ---------- mobile ---------- */
+@media (max-width: 900px) {
+  .nav ul li:not(:last-child) { display: none; }
   .nav .wrap { height: 68px; }
-  .nav .links { display: none; }
-  .mark { font-size: 1.875rem; }
+  .nav-home .mark { width: 76px; }
+  .hero { height: auto; min-height: 0; display: flex; flex-direction: column; }
+  .hero-photo { position: relative; inset: auto; height: 60svh; min-height: 420px; object-position: 63% 42%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 98%); mask-image: linear-gradient(to bottom, #000 62%, transparent 98%); }
+  .hero-text { position: relative; bottom: auto; margin-top: -84px; padding-bottom: var(--s-8); }
+  .hero h1 br { display: none; }
+  .hero h1 { max-width: 11ch; }
+  .hero-lede { margin-top: var(--s-4); }
+  .hero-act { margin-top: var(--s-5); flex-wrap: wrap; gap: var(--s-4); }
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .case h2, .case-copy, .ritual-text, .engrave-copy, .engrave-view, .order-fig, .order-form, .foot-row address, .foot-row ul, .foot-row .legal { grid-column: 1 / -1; }
+  .case-fig { margin-top: var(--s-8); display: block; }
+  .case-fig .frame { margin: 0; }
+  .case-fig img { aspect-ratio: 4 / 3; }
+  .case-fig figcaption { padding: 0 var(--margin); }
+  .flame { text-align: left; }
+  .flame-sub { margin-left: 0; }
+  .plate { width: 100%; margin-top: var(--s-7); }
+  .pin-line, .pin-note { display: none; }
+  .pin-dot { left: -14px; top: -14px; width: 28px; height: 28px; fill: color-mix(in oklab, var(--soot) 60%, transparent); stroke-width: 0.7; }
+  .pin-num { display: block; position: absolute; left: -14px; top: -14px; width: 28px; line-height: 28px; text-align: center; font-size: 12px; font-weight: 500; }
+  .pin-list { display: grid; gap: var(--s-4); margin: var(--s-6) 0 0; padding: 0; list-style: none; counter-reset: pin; }
+  .pin-list li { display: grid; grid-template-columns: 28px 1fr; font-size: var(--t-small); color: var(--brass); counter-increment: pin; }
+  .pin-list li::before { content: counter(pin); color: var(--lamp); font-weight: 500; }
+  .pin-list b { display: block; font-weight: 500; color: var(--lamp); font-size: var(--t-body); }
+  .ritual-text { grid-column: 1 / -1; }
+  .engrave-view { margin-top: var(--s-7); }
+  .base { flex-direction: column; align-items: flex-start; }
+  .ledger h3, .ledger .when, .ledger p { grid-column: 1 / -1; }
+  .ledger .when { padding-top: var(--s-1); }
+  .ledger p { padding-top: var(--s-2); }
+  .order-form { margin-top: var(--s-7); }
+  .finishes img { aspect-ratio: 4 / 3; object-position: 70% 55%; }
+  .finishes figcaption span { white-space: normal; width: 64px; text-align: center; font-size: 12px; line-height: 1.25; top: 86%; }
+  .finishes figcaption span:nth-child(1) { left: 43.7%; }
+  .finishes figcaption span:nth-child(2) { left: 62%; }
+  .finishes figcaption span:nth-child(3) { left: 81.4%; }
+  .order-fig img { aspect-ratio: 4 / 5; }
+}
 
-  .hero { display: block; min-height: 0; background: var(--lampblack); }
-  .hero picture { position: relative; display: block; height: auto; }
-  .hero .hero-img { position: relative; height: auto; aspect-ratio: 5 / 6; object-position: 73% 30%; }
-  .hero picture { -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
-  .hero .copy { margin-top: -72px; padding-bottom: var(--s-8); }
-  .hero h1 { max-width: none; }
-  .hero p { font-size: 1.0625rem; margin-top: var(--s-4); }
-  .hero .actions { margin-top: var(--s-5); gap: 4px 24px; }
-  .hero .actions .btn { flex: 1 1 100%; }
-
-  .note .grid { row-gap: var(--s-7); }
-  .note figure { grid-column: 1 / -1; margin-right: calc(-1 * var(--margin)); }
-  .note .text { grid-column: 1 / -1; }
-
-  .flame { display: flex; flex-direction: column; }
-  .flame img { height: auto; aspect-ratio: 4 / 5; object-position: 82% 50%; }
-  .flame .over { position: relative; inset: auto; display: block; padding-top: var(--s-6); }
-
-  .marks .intro { grid-column: 1 / -1; }
-  .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-7); margin-right: 0; margin-top: var(--s-8); }
-  .punch figcaption { padding-right: 0; }
-
-  .finishes header { display: block; }
-  .finishes header p { margin-top: var(--s-4); }
-  .finishes figure { margin-left: calc(-1 * var(--margin)); margin-right: calc(-1 * var(--margin)); }
-  .finishes figure img { aspect-ratio: 4 / 3; }
-  .row { grid-template-columns: 1fr auto; row-gap: 6px; }
-  .row h3 { grid-column: 1; }
-  .row .price { grid-column: 2; grid-row: 1; }
-  .row p { grid-column: 1 / -1; }
-
-  .workshop .bleed { margin-left: 0; }
-  .workshop .bleed figcaption { padding: 0 var(--margin); text-align: left; }
-  .workshop .card { margin-top: var(--s-5); padding: var(--s-5) 0 0; }
-
-  .specs { grid-template-columns: 1fr; }
-
-  .order .text, .order form { grid-column: 1 / -1; }
-  .submit .btn { flex: 1 1 100%; }
-
-  footer .mark, footer address, footer nav, footer .concept { grid-column: 1 / -1; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
 </style>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="kiribi" viewBox="0 0 212 100">
+    <path d="M8 8V92M8 72 38 48M19 63 40 92"/>
+    <path d="M58 48V92"/><path fill="currentColor" stroke="none" d="M53.4 26.2 58.2 23.4 63 25.2 63.8 30.4 60.6 34.6 55.4 34.4 52.4 30.6Z"/>
+    <path d="M78 92V48M78 67C78 55 86 48 100 48"/>
+    <path d="M118 48V92"/><path fill="currentColor" stroke="none" d="M112.6 27.6 116.4 23.8 121.8 24.4 124 29 121.6 33.8 116.6 34.8 113.2 32.4Z"/>
+    <path d="M138 8V92"/><circle cx="160" cy="70" r="22"/>
+    <path d="M200 48V92"/><path fill="currentColor" stroke="none" d="M195.8 24.8 202.6 23.6 205.8 27.8 204.6 33 200.2 35 195.4 33.2 194.2 28.6Z"/>
+  </symbol>
+  <symbol id="facet" viewBox="-7 -7 14 14"><path d="M-5 -4 1 -6.2 6 -2.5 5.2 3.6-.8 6-6 2.2Z"/></symbol>
+</svg>
+
 <header class="nav">
   <div class="wrap">
-    <a class="mark" href="#top" aria-label="Pell, home">pell</a>
-    <ul class="ui">
-      <li class="links"><a href="#note">The No. 4</a></li>
-      <li class="links"><a href="#finishes">Finishes</a></li>
-      <li class="links"><a href="#workshop">Workshop</a></li>
-      <li class="links"><a href="#particulars">Particulars</a></li>
-      <li><a class="order-link" href="#order">Order</a></li>
-    </ul>
+    <a class="nav-home" href="#top" aria-label="Kiribi, home"><svg class="mark" viewBox="0 0 212 100" aria-hidden="true"><use href="#kiribi"/></svg></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#case">The case</a></li>
+        <li><a href="#flame">The flame</a></li>
+        <li><a href="#engrave">Engraving</a></li>
+        <li><a href="#care">Care</a></li>
+        <li><a class="nav-reserve" href="#reserve">Reserve</a></li>
+      </ul>
+    </nav>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero" aria-labelledby="hero-title">
-    <picture>
-      <img class="hero-img" src="hero.jpg" width="1280" height="720" alt="The Pell No. 4, a slim sterling silver lighter, standing open on a walnut table in a dark room, its own small flame the only light." fetchpriority="high">
-    </picture>
-    <div class="copy">
+  <section class="hero" aria-labelledby="h1">
+    <img class="hero-photo" src="hero.jpg" width="1280" height="720" fetchpriority="high"
+      alt="A hand in a dark room holds the Kiribi Nº 1 with its lid open; the small flame lights the fingers and glints across the hammered brass case.">
+    <div class="hero-text">
       <div class="wrap">
-        <h1 id="hero-title">The lid closes <br>on&nbsp;an&nbsp;A.</h1>
-        <p>Open it and the No.&nbsp;4 lights itself. Shut it and the sterling lid rings, tuned by hand in our Sheffield workshop.</p>
-        <div class="actions">
-          <a class="btn" href="#order">Order the No.&nbsp;4</a>
-          <button class="listen" type="button" data-sound="lid">
-            <svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 7h3l4-3v10l-4-3H2z"/><path class="ring" d="M12 6.5a3.5 3.5 0 0 1 0 5M14.2 4.4a6.5 6.5 0 0 1 0 9.2"/></svg>
-            Hear the lid close
-          </button>
+        <h1 id="h1">Hammered from<br> one sheet<br> of brass.</h1>
+        <p class="hero-lede">The Kiribi Nº&nbsp;1 is a soft-flame lighter, raised by hand over iron stakes in Tsubame, Niigata. Every mark on the case is a hammer&nbsp;blow.</p>
+        <div class="hero-act">
+          <a class="btn" href="#reserve">Reserve a Nº&nbsp;1</a>
+          <span class="hero-price num">From ¥168,000, made to order</span>
         </div>
-        <p class="terms ui muted">From <span class="num">£1,460</span>. Made to order in Sheffield in seven weeks.</p>
       </div>
     </div>
   </section>
 
-  <section class="note" id="note" aria-labelledby="note-title">
+  <section id="case" class="case" aria-labelledby="case-h">
+    <div class="wrap grid case-head">
+      <h2 id="case-h">Raised, not cast.</h2>
+      <div class="case-copy">
+        <p>Most lighter cases are pressed or cast in halves and soldered shut. The Nº&nbsp;1 starts as a flat sheet of brass 0.8&nbsp;mm thick.</p>
+        <p>Over four days it is hammered around iron stakes, softened in the forge each time it stiffens, and closed without a seam. What you see is the record of that work: about 3,400 blows, none of them filed away.</p>
+      </div>
+    </div>
+    <figure class="case-fig">
+      <div class="frame">
+        <img src="case.jpg" width="1280" height="720" loading="lazy"
+          alt="Macro of the brass case: hundreds of irregular hammer facets, their rims catching the light of a flame just outside the frame.">
+        <figcaption>The side of a case under a single flame, about three times life size.</figcaption>
+      </div>
+    </figure>
+  </section>
+
+  <section class="ritual" aria-label="The name">
     <div class="wrap grid">
-      <figure>
-        <img src="note.jpg" width="768" height="1024" loading="lazy" alt="A thumb pressing the No. 4's lid shut; a thread of smoke rises from the brass burner.">
-      </figure>
-      <div class="text">
-        <h2 class="h2" id="note-title">Every lid is filed to&nbsp;pitch.</h2>
-        <p class="lede">A lighter lid makes a sound whether anyone plans it or not. We decided ours should make a note.</p>
-        <p class="lede">Once the hinge is pinned, Anna Pell shuts each lid beside a 440&nbsp;Hz tuning fork and files the inner lip until the two agree. It takes about forty minutes. Most people never notice. You will, every time you put it away.</p>
-        <div class="players">
-          <button class="listen" type="button" data-sound="lid">
-            <svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 7h3l4-3v10l-4-3H2z"/><path class="ring" d="M12 6.5a3.5 3.5 0 0 1 0 5M14.2 4.4a6.5 6.5 0 0 1 0 9.2"/></svg>
-            Play the lid
-          </button>
-          <button class="listen" type="button" data-sound="fork">
-            <svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 7h3l4-3v10l-4-3H2z"/><path class="ring" d="M12 6.5a3.5 3.5 0 0 1 0 5M14.2 4.4a6.5 6.5 0 0 1 0 9.2"/></svg>
-            Play the fork
-          </button>
-        </div>
-        <p class="fine ui muted">Both are synthesised in your browser at A4, 440&nbsp;Hz. The real lid is brighter and shorter.</p>
+      <div class="ritual-text">
+        <p class="ritual-word"><span lang="ja">切り火</span>kiribi</p>
+        <blockquote>In Edo, when someone left the house for the day, a family member struck flint against steel over their shoulder. Two sparks, for a safe return.</blockquote>
+        <p class="ritual-note">Some Tokyo households and trades still do it at the door. We named the lighter after it, and we strike every finished case twice before it is boxed.</p>
       </div>
     </div>
   </section>
 
-  <section class="flame" aria-labelledby="flame-title">
-    <img src="flame.jpg" width="1280" height="720" loading="lazy" alt="Close-up of the No. 4's flame: a small blue base and a soft yellow body rising from the brass burner.">
-    <div class="over">
-      <div class="wrap">
-        <div class="text">
-          <h2 class="h2" id="flame-title">A soft flame, not a&nbsp;torch.</h2>
-          <p class="lede">Jet lighters roar. The No.&nbsp;4 burns quiet and yellow, like a match that doesn’t run out. Set its height once, with a coin in the screw under the base: 8&nbsp;mm for a cigarette, up to 30&nbsp;mm for a pipe or a candle wick.</p>
-        </div>
-      </div>
-    </div>
+  <section id="flame" class="flame wrap" aria-labelledby="flame-h">
+    <h2 id="flame-h">A soft flame, 18 to 32&nbsp;mm.</h2>
+    <p class="flame-sub">Butane, so nothing reaches your fingers or the cigar but heat. Set the height with the screw in the base; the lid puts it out.</p>
+    <figure class="plate" id="plate">
+      <img src="flame.jpg" width="864" height="1152" loading="lazy"
+        alt="The Nº 1 standing on a walnut table, lid open, its flame lighting the drilled chimney, the striking wheel and the hammered case.">
+      <div class="pin" data-side="l" style="--x:48%; --y:27%"><span class="pin-line"></span><svg class="pin-dot" viewBox="0 0 14 14" aria-hidden="true"><use href="#facet"/></svg><span class="pin-num" aria-hidden="true">1</span>
+        <p class="pin-note"><b>Flame</b>Yellow, with a blue root. Leans in a draught and holds.</p></div>
+      <div class="pin" data-side="l" style="--x:45%; --y:41%"><span class="pin-line"></span><svg class="pin-dot" viewBox="0 0 14 14" aria-hidden="true"><use href="#facet"/></svg><span class="pin-num" aria-hidden="true">2</span>
+        <p class="pin-note"><b>Chimney</b>Drilled steel. Feeds air to the root of the flame and shields it.</p></div>
+      <div class="pin" data-side="r" style="--x:58%; --y:41%"><span class="pin-line"></span><svg class="pin-dot" viewBox="0 0 14 14" aria-hidden="true"><use href="#facet"/></svg><span class="pin-num" aria-hidden="true">3</span>
+        <p class="pin-note"><b>Wheel</b>Knurled steel on a ferrocerium flint. One firm roll of the thumb.</p></div>
+      <div class="pin" data-side="r" style="--x:79%; --y:53%"><span class="pin-line"></span><svg class="pin-dot" viewBox="0 0 14 14" aria-hidden="true"><use href="#facet"/></svg><span class="pin-num" aria-hidden="true">4</span>
+        <p class="pin-note"><b>Lid</b>Hammered with the case, on a five-knuckle hinge. Closing it cuts the gas.</p></div>
+    </figure>
+    <ol class="pin-list">
+      <li><span><b>Flame</b>Yellow, with a blue root. Leans in a draught and holds.</span></li>
+      <li><span><b>Chimney</b>Drilled steel. Feeds air to the root of the flame and shields it.</span></li>
+      <li><span><b>Wheel</b>Knurled steel on a ferrocerium flint. One firm roll of the thumb.</span></li>
+      <li><span><b>Lid</b>Hammered with the case, on a five-knuckle hinge. Closing it cuts the gas.</span></li>
+    </ol>
   </section>
 
-  <section class="marks" aria-labelledby="marks-title">
-    <div class="wrap">
-      <div class="grid">
-        <div class="intro">
-          <h2 class="h2" id="marks-title">Four marks under the&nbsp;base.</h2>
-          <p class="lede">They aren’t ours to give. In the UK, silver can only be sold as sterling once an independent assay office has tested it and struck it. Ours goes across the city to Sheffield’s, which has used the rose since 1975.</p>
-        </div>
-      </div>
-      <div class="strip" role="list">
-        <figure class="punch" role="listitem">
-          <svg viewBox="0 0 196 160" aria-hidden="true">
-            <path d="M12 2h172l10 10v136l-10 10H12L2 148V12z"/>
-            <text x="98" y="114" text-anchor="middle" font-size="98" letter-spacing="1">AP</text>
-          </svg>
-          <figcaption class="ui muted"><strong>Sponsor’s mark</strong>Anna Pell’s initials, registered to the workshop. It says who made it.</figcaption>
-        </figure>
-        <figure class="punch" role="listitem">
-          <svg viewBox="0 0 236 160" aria-hidden="true">
-            <path d="M40 2h156c22 0 38 34 38 78s-16 78-38 78H40C18 158 2 124 2 80S18 2 40 2z"/>
-            <text x="118" y="114" text-anchor="middle" font-size="96">925</text>
-          </svg>
-          <figcaption class="ui muted"><strong>Fineness</strong>925 parts in a thousand are pure silver. That is what sterling means.</figcaption>
-        </figure>
-        <figure class="punch" role="listitem">
-          <svg viewBox="0 0 136 160" aria-hidden="true">
-            <path d="M2 2h132v78c0 44-32 66-66 78C34 146 2 124 2 80z"/>
-            <g transform="translate(68 72)" class="rose">
-              <path id="petal" d="M0 -9C-15 -15 -19 -34 0 -45C19 -34 15 -15 0 -9z"/>
-              <use href="#petal" transform="rotate(72)"/>
-              <use href="#petal" transform="rotate(144)"/>
-              <use href="#petal" transform="rotate(216)"/>
-              <use href="#petal" transform="rotate(288)"/>
-              <circle r="7"/>
-            </g>
-          </svg>
-          <figcaption class="ui muted"><strong>Assay office</strong>The rose of the Sheffield Assay Office, where it was tested.</figcaption>
-        </figure>
-        <figure class="punch" role="listitem">
-          <svg viewBox="0 0 116 160" aria-hidden="true">
-            <path d="M2 2h112v90c0 34-24 56-56 66C26 148 2 126 2 92z"/>
-            <text x="58" y="112" text-anchor="middle" font-size="96">B</text>
-          </svg>
-          <figcaption class="ui muted"><strong>Date letter</strong>A letter for the year it was struck, so it can be dated long after we’re gone.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="finishes" id="finishes" aria-labelledby="finishes-title">
-    <div class="wrap">
-      <header>
-        <h2 class="h2" id="finishes-title">Polished, turned or&nbsp;hammered.</h2>
-        <p class="ui muted">The same No.&nbsp;4 in three surfaces. Each is finished by the person who folded it.</p>
-      </header>
-      <figure>
-        <img src="finishes.jpg" width="1280" height="720" loading="lazy" alt="Three No. 4 lighters on walnut: a plain polished one, one engine-turned in a fine barleycorn lattice, and one covered in small hammer facets.">
-      </figure>
-      <div class="list">
-        <div class="row">
-          <h3>Plain</h3>
-          <span class="pos ui muted">Left</span>
-          <p>Polished with rouge. Shows fingerprints at first, then settles into a soft grey patina within the year.</p>
-          <span class="price num">£1,460</span>
-        </div>
-        <div class="row">
-          <h3>Barleycorn</h3>
-          <span class="pos ui muted">Middle</span>
-          <p>Engine-turned on a rose-engine lathe into a lattice of tiny cut facets. Hides scratches best.</p>
-          <span class="price num">£1,780</span>
-        </div>
-        <div class="row">
-          <h3>Planished</h3>
-          <span class="pos ui muted">Right</span>
-          <p>Struck all over with a planishing hammer, one blow at a time. No two are the same.</p>
-          <span class="price num">£1,640</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="workshop" id="workshop" aria-labelledby="workshop-title">
-    <div class="bleed">
-      <figure>
-        <img src="bench.jpg" width="1280" height="720" loading="lazy" alt="Illustrative image: a silversmith's hands filing a silver lid at a worn wooden bench, lit by a single candle.">
-        <figcaption class="ui muted">Filing a lid blank at the bench. Illustrative image, not a member of the workshop.</figcaption>
-      </figure>
-    </div>
-    <div class="wrap">
-      <div class="card">
-        <h2 class="h2" id="workshop-title">Four people on Arundel&nbsp;Street.</h2>
-        <p class="lede">Pell makes one lighter, in one room above a cutler’s. Sterling arrives from the refiner as 1.2&nbsp;mm sheet. About seven weeks later it leaves as a No.&nbsp;4, after cutting, folding, soldering, the fork and the assay office. We make around 310 a year.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="particulars" id="particulars" aria-labelledby="particulars-title">
-    <div class="wrap">
-      <div class="head">
-        <h2 id="particulars-title">Particulars</h2>
-        <p class="ui muted">Concept data for a fictional brand.</p>
-      </div>
-      <dl class="specs ui">
-        <div><dt>Case</dt><dd>Sterling silver, 925, folded from 1.2&nbsp;mm sheet</dd></div>
-        <div><dt>Size and weight</dt><dd class="num">60 × 35 × 12&nbsp;mm, 98&nbsp;g</dd></div>
-        <div><dt>Ignition</dt><dd>Flint and steel wheel, struck as the lid opens</dd></div>
-        <div><dt>Fuel</dt><dd>Butane, filled through the base. About 300 lights a fill.</dd></div>
-        <div><dt>Flame</dt><dd>Soft, adjustable from 8 to 30&nbsp;mm</dd></div>
-        <div><dt>Flints</dt><dd>About 1,000 lights each. Six spares in the box.</dd></div>
-        <div><dt>Engraving</dt><dd>Up to three initials inside the lid, at no charge</dd></div>
-        <div><dt>Care</dt><dd>A dry cloth. Never a silver dip; it dulls the hallmark.</dd></div>
-        <div><dt>Service</dt><dd>Post it back for life. We re-flint, re-tune and re-polish.</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="order" id="order" aria-labelledby="order-title">
+  <section id="engrave" class="engrave" aria-labelledby="engrave-h">
     <div class="wrap grid">
-      <div class="text">
-        <h2 class="h2" id="order-title">Order the No.&nbsp;4</h2>
-        <p class="lede">Choose a surface and up to three initials for inside the lid. We send one photograph from the bench before it goes to assay, and it reaches you about seven weeks after you order.</p>
+      <div class="engrave-copy">
+        <h2 id="engrave-h">Your initials, cut into the base.</h2>
+        <p>Up to four letters, cut by hand with a single-point graver before the case is closed. It adds two days and nothing to the price.</p>
+        <div class="field">
+          <label for="initials">Initials</label>
+          <input id="initials" name="initials" value="H.T." maxlength="8" autocomplete="off" spellcheck="false" aria-describedby="initials-help">
+          <small id="initials-help">Letters only, up to four. Leave empty for a plain base.</small>
+        </div>
       </div>
-      <form id="order-form" novalidate>
+      <div class="engrave-view" aria-live="polite">
+        <div class="initials" id="initials-big" aria-label="Preview">H.T.</div>
+        <div class="base">
+          <div class="base-plate"><span id="initials-real">H.T.</span></div>
+          <p>The base of the Nº&nbsp;1 at about actual size: 38&nbsp;×&nbsp;13&nbsp;mm, letters 3.6&nbsp;mm tall.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="care" class="care wrap" aria-labelledby="care-h">
+    <h2 id="care-h">What it asks of you.</h2>
+    <ul class="ledger">
+      <li class="grid"><h3>Butane</h3><span class="when">Every six to eight weeks of daily use</span><p>Any triple-refined butane. The valve is in the base; hold the can upright and press for five seconds.</p></li>
+      <li class="grid"><h3>Flint</h3><span class="when num">About 1,800 strikes</span><p>Unscrew the cap in the base and drop in a new one. A spare travels in the box.</p></li>
+      <li class="grid"><h3>Patina</h3><span class="when">Over the first winter</span><p>Unlacquered brass darkens where your hand holds it. Polish it back with the cloth, or leave it.</p></li>
+      <li class="grid"><h3>Repair</h3><span class="when">For as long as the workshop stands</span><p>Send it to Tsubame. We replace the mechanism free and post it back within three weeks.</p></li>
+    </ul>
+  </section>
+
+  <figure class="finishes" aria-labelledby="finishes-cap">
+    <img src="finishes.jpg" width="1280" height="720" loading="lazy"
+      alt="Three closed Nº 1 lighters on walnut, lit from one side by a flame out of frame: raw brass, brass patinated deep brown, and sterling silver.">
+    <figcaption id="finishes-cap"><span style="--x:50.3%">Raw brass</span><span style="--x:64.2%">Niiro brass</span><span style="--x:79%">Sterling silver</span></figcaption>
+  </figure>
+
+  <section id="reserve" class="order wrap" aria-labelledby="order-h">
+    <div class="grid">
+      <figure class="order-fig">
+        <img src="candle.jpg" width="864" height="1152" loading="lazy"
+          alt="The Nº 1, lid closed, standing beside a beeswax candle it has just lit; the candle is the only light.">
+        <figcaption>Lid closed. The flame goes on somewhere else.</figcaption>
+      </figure>
+      <form class="order-form" id="order-form" novalidate>
+        <h2 id="order-h">Made to order, in six weeks.</h2>
+        <p class="order-intro">We raise twelve cases a month. Reserve one and we write when your sheet goes on the stake. You pay then, not before.</p>
         <fieldset>
-          <legend class="ui muted">Surface</legend>
-          <label class="choice"><input type="radio" name="finish" value="Plain" data-price="1460" checked><span class="name">Plain</span><span class="price num">£1,460</span></label>
-          <label class="choice"><input type="radio" name="finish" value="Barleycorn" data-price="1780"><span class="name">Barleycorn</span><span class="price num">£1,780</span></label>
-          <label class="choice"><input type="radio" name="finish" value="Planished" data-price="1640"><span class="name">Planished</span><span class="price num">£1,640</span></label>
+          <legend>Finish</legend>
+          <label class="finish"><input type="radio" name="finish" value="Raw brass" checked><svg class="tick" viewBox="0 0 14 14" aria-hidden="true"><use href="#facet"/></svg><span><strong>Raw brass</strong><small>Unlacquered. Darkens with your hand.</small></span><span class="price num">¥168,000</span></label>
+          <label class="finish"><input type="radio" name="finish" value="Niiro brass"><svg class="tick" viewBox="0 0 14 14" aria-hidden="true"><use href="#facet"/></svg><span><strong>Niiro brass</strong><small>Boiled in rokushō to a deep brown. Holds its colour.</small></span><span class="price num">¥184,000</span></label>
+          <label class="finish"><input type="radio" name="finish" value="Sterling silver"><svg class="tick" viewBox="0 0 14 14" aria-hidden="true"><use href="#facet"/></svg><span><strong>Sterling silver</strong><small>Raised the same way from 0.8&nbsp;mm silver. Cooler in the hand.</small></span><span class="price num">¥312,000</span></label>
         </fieldset>
-        <div class="initials">
-          <label class="ui muted" for="initials">Initials inside the lid (optional)</label>
-          <input id="initials" name="initials" maxlength="3" autocomplete="off" spellcheck="false" placeholder="—">
+        <p class="order-sum"><span>Base: <span id="sum-initials">H.T.</span>, engraved free</span><a href="#engrave">Change</a></p>
+        <div class="email">
+          <label for="email">Email, for the letter when your case starts</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
         </div>
-        <div class="submit">
-          <button class="btn" type="submit">Order the No.&nbsp;4, <span class="num" id="total">£1,460</span></button>
-          <p class="ui muted">Delivered insured, UK and EU.</p>
+        <div class="order-go">
+          <button class="btn" type="submit">Reserve a Nº&nbsp;1</button>
+          <p>Shipped insured from Tsubame, duties paid. Raw brass is about US$1,120.</p>
         </div>
-        <p class="status ui" id="status" role="status" aria-live="polite"></p>
+        <p class="order-done" id="order-done" role="status" hidden></p>
       </form>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap grid ui">
-    <a class="mark" href="#top" aria-label="Pell, back to top">pell</a>
-    <address class="muted">Pell Silversmiths Ltd<br>61 Arundel Street<br>Sheffield, England</address>
-    <nav aria-label="Footer">
-      <ul>
-        <li><a href="#particulars">Care and service</a></li>
-        <li><a href="#order">Delivery</a></li>
-        <li><a href="mailto:bench@pell.example">bench@pell.example</a></li>
-      </ul>
-    </nav>
-    <p class="concept muted">Pell is a fictional brand made for a design study. Product details, prices and the workshop are concept data. Photographs are generated illustrations.</p>
+<footer class="wrap">
+  <div class="foot-mark"><svg class="mark" viewBox="0 0 212 100" role="img" aria-label="Kiribi"><use href="#kiribi"/></svg></div>
+  <div class="grid foot-row">
+    <address>Kiribi workshop<br>2-7-14 Chūō, Tsubame<br>Niigata 959-1244, Japan<br><a href="mailto:workshop@kiribi.jp">workshop@kiribi.jp</a></address>
+    <ul>
+      <li><a href="#care">Care and refills</a></li>
+      <li><a href="#care">Repairs</a></li>
+      <li><a href="#reserve">Shipping and duties</a></li>
+    </ul>
+    <p class="legal">Kiribi is a concept brand. Prices, figures, the custom’s present-day practice at the workshop, and the address are illustrative; the photographs are generated.</p>
   </div>
 </footer>
 
 <script>
-document.documentElement.classList.add('js');
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const photo = document.querySelector('.hero-photo');
+  /* the strike: dark, a spark, a dip, the flame catches */
+  let flickerOn = false, raf = 0;
+  const strike = () => {
+    const k = (b, o) => ({ filter: `brightness(${b})`, offset: o });
+    const a = photo.animate([k(0, 0), k(0, 0.22), k(1.7, 0.25), k(0.08, 0.31), k(0.5, 0.42), k(0.34, 0.5), k(0.92, 0.66), k(0.8, 0.76), k(1, 1)],
+      { duration: 1700, easing: 'linear', fill: 'forwards' });
+    a.onfinish = () => { photo.style.filter = 'brightness(1)'; a.cancel(); startFlicker(); };
+  };
+  /* a live flame never holds perfectly still */
+  let level = 1, target = 1, next = 0, visible = true;
+  const tick = (t) => {
+    if (!flickerOn) return;
+    if (t > next) { target = 0.955 + Math.random() * 0.07; next = t + 90 + Math.random() * 260; }
+    level += (target - level) * 0.12;
+    if (visible) photo.style.filter = `brightness(${level.toFixed(3)})`;
+    raf = requestAnimationFrame(tick);
+  };
+  const startFlicker = () => { flickerOn = true; raf = requestAnimationFrame(tick); };
 
-let ctx;
-function audio() {
-  ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-  if (ctx.state === 'suspended') ctx.resume();
-  return ctx;
-}
+  if (!reduce) {
+    document.documentElement.classList.add('motion');
+    const go = () => setTimeout(strike, 250);
+    photo.complete ? go() : photo.addEventListener('load', go, { once: true });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(photo);
+  }
 
-function lid() {
-  const a = audio(), t = a.currentTime + 0.01, out = a.createGain();
-  out.gain.value = 0.5;
-  out.connect(a.destination);
+  /* annotation geometry: leader lines run from the pin to just past the photo edge */
+  const plate = document.getElementById('plate');
+  const layoutPins = () => {
+    const w = plate.clientWidth;
+    plate.querySelectorAll('.pin').forEach((p) => {
+      const x = parseFloat(p.style.getPropertyValue('--x')) / 100 * w;
+      p.style.setProperty('--x-px', x + 'px');
+      p.style.setProperty('--rx-px', (w - x) + 'px');
+    });
+  };
+  layoutPins(); addEventListener('resize', layoutPins);
 
-  const n = a.createBuffer(1, a.sampleRate * 0.03, a.sampleRate), d = n.getChannelData(0);
-  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 4);
-  const click = a.createBufferSource(), bp = a.createBiquadFilter(), cg = a.createGain();
-  click.buffer = n; bp.type = 'bandpass'; bp.frequency.value = 3200; bp.Q.value = 0.8; cg.gain.value = 0.9;
-  click.connect(bp).connect(cg).connect(out); click.start(t);
+  /* initials */
+  const input = document.getElementById('initials');
+  const outs = ['initials-big', 'initials-real', 'sum-initials'].map((id) => document.getElementById(id));
+  const clean = (v) => {
+    const letters = (v.toUpperCase().match(/\p{L}/gu) || []).slice(0, 4);
+    return letters.length ? letters.join('.') + '.' : '';
+  };
+  const fit = () => {
+    const big = outs[0];
+    big.style.fontSize = '';
+    const over = big.scrollWidth / big.clientWidth;
+    if (over > 1) big.style.fontSize = parseFloat(getComputedStyle(big).fontSize) / over + 'px';
+  };
+  const sync = () => {
+    const v = clean(input.value);
+    outs[0].textContent = v || '—';
+    fit();
+    outs[1].textContent = v || '';
+    outs[2].textContent = v || 'plain';
+  };
+  input.addEventListener('input', sync);
+  addEventListener('resize', fit);
+  document.fonts.ready.then(fit);
+  input.addEventListener('blur', () => { input.value = clean(input.value); });
+  sync();
 
-  [[1, 0.42, 1.9], [2.76, 0.2, 0.8], [5.4, 0.1, 0.38], [8.93, 0.05, 0.18]].forEach(([ratio, gain, decay]) => {
-    const o = a.createOscillator(), g = a.createGain();
-    o.frequency.value = 440 * ratio;
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(gain, t + 0.003);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + decay);
-    o.connect(g).connect(out); o.start(t); o.stop(t + decay + 0.05);
+  /* reserve */
+  const form = document.getElementById('order-form');
+  const done = document.getElementById('order-done');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = form.email;
+    if (!email.value || !email.checkValidity()) { email.focus(); email.setCustomValidity(''); done.hidden = false; done.textContent = 'Add an email address so we can write when your case starts.'; return; }
+    const f = form.querySelector('input[name=finish]:checked').value;
+    done.hidden = false;
+    done.textContent = `Reserved: one Nº 1 in ${f.toLowerCase()}, base ${clean(input.value) || 'plain'}. We will write to ${email.value} when your sheet goes on the stake. (Concept: nothing was sent.)`;
   });
-  return 1900;
-}
-
-function fork() {
-  const a = audio(), t = a.currentTime + 0.01;
-  const o = a.createOscillator(), g = a.createGain();
-  o.frequency.value = 440;
-  g.gain.setValueAtTime(0, t);
-  g.gain.linearRampToValueAtTime(0.32, t + 0.02);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + 3.2);
-  o.connect(g).connect(a.destination); o.start(t); o.stop(t + 3.3);
-  return 3200;
-}
-
-document.querySelectorAll('[data-sound]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const ms = btn.dataset.sound === 'fork' ? fork() : lid();
-    btn.classList.add('is-ringing');
-    clearTimeout(btn._t);
-    btn._t = setTimeout(() => btn.classList.remove('is-ringing'), ms);
-  });
-});
-
-const form = document.getElementById('order-form');
-const total = document.getElementById('total');
-const status = document.getElementById('status');
-const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
-form.addEventListener('change', () => {
-  total.textContent = gbp.format(form.querySelector('input[name=finish]:checked').dataset.price);
-});
-form.initials.addEventListener('input', e => { e.target.value = e.target.value.replace(/[^a-z&.]/gi, '').toUpperCase(); });
-form.addEventListener('submit', e => {
-  e.preventDefault();
-  const f = form.querySelector('input[name=finish]:checked').value;
-  const i = form.initials.value;
-  status.textContent = `This is a concept page, so nothing was ordered. You chose ${f}${i ? `, engraved ${i}` : ''}.`;
-});
+})();
 </script>
 </body>
 </html>

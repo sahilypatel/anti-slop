@@ -58,7 +58,7 @@ Some things the data says that AI tools get wrong:
 
 And the finding that ties it together: **the more design-celebrated a site is, the more restrained it is.**
 
-**It's a process, not a mood board.** The agent must interrogate the brief, mine the subject's native material (its artifacts, materials, typography, structures, language), pick one signature move, choose the one moment someone would screenshot, and write a Design Plan listing **the defaults it rejected**. Only then does it build, screenshot, and critique against a 57-point **Slop Index**.
+**It's a process, not a mood board.** The agent must interrogate the brief, mine the subject's native material (its artifacts, materials, typography, structures, language), pick one signature move and carry it through the whole page, choose the one moment someone would screenshot, draw an identity, and write a Design Plan listing **the defaults it rejected**. Only then does it build, screenshot, put its page **side by side with real reference sites**, and critique against a 59-point **Slop Index**.
 
 **It asks for desire, not just correctness.** Removing slop isn't enough; a page can be specific, honest, and cold. The file requires one moment of pure desire per page, calibrates image vs. information by category (luxury is ~70% sensory), and sets a craft bar for photography, generated images, and real 3D.
 
@@ -96,27 +96,36 @@ npm i playwright && npx playwright install chromium
 node tools/slop-check.mjs path/to/index.html https://example.com
 ```
 
+**Compare against the best** (your page next to real references, hero and full page):
+
+```bash
+node tools/side-by-side.mjs path/to/index.html https://linear.app https://www.leica-camera.com https://www.teenage.engineering
+```
+
 ---
 
 ## What's inside
 
-**`ANTI-SLOP.md`** (the core, ~420 lines; the agent reads all of it):
+**`ANTI-SLOP.md`** (the core, ~450 lines; the agent reads all of it):
 
 | Section | What it does |
 |---|---|
 | **The one law** | *Slop is a default. Specificity is the opposite of slop. Beauty is what makes specificity land.* |
 | **Benchmarks** | The numbers from 519 sites that matter most. |
-| **The process** | Seven mandatory steps from brief to critique. |
+| **The process** | Eight mandatory steps from brief to critique. |
 | **10 signature moves** | Product as hero, type as image, the photograph, the object system, the live demo, the document, the index, real data, the manifesto, the color field. |
+| **Through-line and identity** | The idea must shape at least three sections, not just the hero. A drawn wordmark, one owned graphic device, and one image rule. |
 | **Make it desirable** | The moment of desire, sense vs. information by category, the screenshot test. |
 | **Type, color, layout, shape, imagery, motion, copy** | Concrete rules with numbers, a craft bar for 3D and generated images, a banned-phrase list, and "never fabricate proof." |
-| **The Slop Index** | 57 tells, including second-order ones. The hero must score 0. |
-| **Critique protocol** | 13 tests: swap, screenshot, thumbnail, squint, default, native material, skeleton, read aloud, real content, 390 px, accessibility, reference, accessory. |
+| **The Slop Index** | 59 tells, including second-order ones. The hero must score 0. |
+| **Critique protocol** | 13 tests: swap, screenshot, thumbnail, squint, default, native material, skeleton, read aloud, real content, 390 px, accessibility, side by side with real references, accessory. |
 | **Output contract** | The Design Plan and Critique blocks the agent must produce. |
 
 **`ANTI-SLOP-REFERENCE.md`** (looked up as needed): full benchmark tables, each signature move in depth, **24 industry playbooks**, free typefaces with character (and the overused ones), **180+ reference sites** by category, starter CSS tokens, and the methodology.
 
 **`tools/slop-check.mjs`**: loads a page in a headless browser and counts the mechanically detectable tells.
+
+**`tools/side-by-side.mjs`**: screenshots your page next to reference sites, hero and full page, so the agent (or you) can see where it's weaker.
 
 ---
 
@@ -128,7 +137,7 @@ Each folder has the page (`index.html`), the agent's Design Plan and self-critiq
 |---|---|
 | "landing page for a dental clinic" | **Adeyemi & Hart.** Both chairs face the garden, so instead of a ceiling you look at a pear tree. The first hour is mostly talking, every price is listed, and if you raise your left hand, they stop. |
 | "brick landing page, color red, 3d" | **Hulme & Pyatt.** The whole page is kiln red. The hero is a real three.js sample panel, and the order is a sentence: "Lay me a panel in *Flemish* bond, *kiln-run* reds, with *lime* mortar." Change a word and the panel re-lays itself. |
-| "design a landing page for a luxury lighter brand" | **pell.** One steel lighter, the No. 4: open it and it lights itself; shut it and the lid rings on an A, tuned by hand in Sheffield. |
+| "design a landing page for a luxury lighter brand" | **Kiribi.** A lighter hammered from one sheet of brass in Tsubame. Every photo is lit only by its own flame; the wordmark's i-dots are three hammer marks, and you can type your initials to see them cut into the base. |
 | "build a landing page for a gradient pack" | **Midpoint.** "No grey in the middle." 48 gradients mixed in OKLCH. The hero is a live specimen: drag the midpoints, or flip to sRGB and watch the same two colours go grey. |
 
 All brands, people, prices, and facts in the examples are invented for the demo and labeled as such, and every photograph is generated and labeled illustrative. The file forbids fabricated proof, so there are no fake reviews, logos, or stats.

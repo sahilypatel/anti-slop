@@ -50,7 +50,7 @@ Central tendencies across 519 sites (full tables in Reference R1). Deviate on pu
 
 ## 2. The process (mandatory)
 
-Do not write code until steps 1–5 are written down.
+Do not write code until steps 1–6 are written down.
 
 1. **Interrogate the brief.** One line each. If the brief doesn't say, propose a specific answer and mark it *(assumed)*. Never design for an unnamed, generic company.
    - What is it, concretely? (A noun a ten-year-old would understand.)
@@ -60,11 +60,12 @@ Do not write code until steps 1–5 are written down.
    - Voice: three adjectives and one anti-adjective.
    - **Desire: what should the visitor *feel* in the first three seconds?** (Hunger, calm, envy, trust, curiosity, awe.)
 2. **Mine the native material.** List at least eight concrete nouns from the subject's real world: its **artifacts** (spec sheets, menus, tickets, charts), **materials**, **native typography** (signage, packaging, manuals), **native color** (sampled from reality, not Dribbble), **native structures** (timetables, bonds, scores, recipes), **native motion**, and **native language** (the words insiders use).
-3. **Choose one signature move** (§3) that the native material makes inevitable, and write it as one sentence. If you have two signature moves, you have zero.
+3. **Choose one signature move** (§3) that the native material makes inevitable, and write it as one sentence. If you have two signature moves, you have zero. Then write how it **carries through at least three sections** (§3.1).
 4. **Choose the moment of desire** (§4): the one image, object, or typographic moment people would screenshot.
-5. **Write the token system** (type, color, space, shape, motion), then run the **default check**: for each decision ask, *"Would I choose this for a competitor too?"* If yes, replace it. **List at least three obvious choices you rejected** and what replaced them.
-6. **Build with real content**: real names, odd specific numbers (2,347, not 2,000), the longest likely strings. Honest placeholders only (§11.4).
-7. **Critique** (§16) with real screenshots at 1440 × 900 and 390 × 844. Fix what fails. Then remove one accessory.
+5. **Make the identity** (§3.2): a drawn wordmark, one owned graphic device, and one rule every image follows.
+6. **Write the token system** (type, color, space, shape, motion), then run the **default check**: for each decision ask, *"Would I choose this for a competitor too?"* If yes, replace it. **List at least three obvious choices you rejected** and what replaced them.
+7. **Build with real content**: real names, odd specific numbers (2,347, not 2,000), the longest likely strings. Honest placeholders only (§11.4).
+8. **Critique** (§16) with real screenshots at 1440 × 900 and 390 × 844, side by side with real references. Fix what fails. Then remove one accessory.
 
 ---
 
@@ -84,6 +85,25 @@ The ten moves that recur across the best sites. Pick one; it decides the hero an
 | **Real data** | One true, surprising number with unit, comparison, and source | Waymo, Retro, Wise |
 | **The manifesto** | A point of view in plain, specific, sometimes funny words | mymind, Oatly, Liquid Death, Ramp |
 | **The color field** | One owned color flooded across whole sections | Wise, Muuto, Waymo, Mistral |
+
+### 3.1 Carry the idea through
+
+AI pages put the idea in the hero and then fall back to standard sections: a table, two columns of text, a form. A great designer's last section is still recognizably the same idea.
+
+- **The signature move must shape at least three sections**, not just the hero. For each section, write one line: *how does this section express the idea?* If the answer is "it doesn't," redesign it or cut it.
+- **Translate the idea into structure, not decoration.** If the idea is a view through a window, the window's grid can frame the prices. If it's a bond pattern, the page can be laid in courses. If it's a sound, the timeline can be a score. Repeating the hero image is not carrying it through.
+- **Pace it.** Loud in the hero, quiet in the middle, back once near the end. The idea should return, not shout every time.
+- **The scroll test:** screenshot any section below the fold with the logo hidden. You should still be able to tell which brand it belongs to.
+
+### 3.2 Make an identity, not just a page
+
+A page with a typed name for a logo is a template with a name filled in. The best sites are one surface of a brand system.
+
+- **Draw a wordmark** as inline SVG, never the name typed in the body face. Options: a letterform modified from the display face (a cut, a join, a ligature, a swapped glyph), a monogram, a lockup with one device from the native material, or lettering taken from native typography (a stamp, an engraving, a sign, a label). It must hold up at 16 px as a favicon and at 400 px in a footer or hero.
+- **Own one graphic device** derived from the native material, such as a rule, a crop, a frame, a unit, a pattern, or a mark. Use it at least three times with the same meaning. It should identify the brand in a crop with no logo.
+- **Write one image rule** that every picture obeys (for example, "lit only by the product's own flame," "always at the height of a reclined chair," "shot in the yard at 6 p.m."). Consistency is what makes generated or mixed imagery feel like one brand.
+- **Show the system working:** the wordmark in the nav, a favicon, the device in at least three places, and the wordmark at large scale once.
+- **Avoid:** a letter in a rounded square, a geometric monogram in a circle, sparkles, a clip-art drawing of the product beside the name, and lowercase name + period as the whole identity.
 
 ---
 
@@ -231,7 +251,7 @@ Removing slop isn't enough. A page that is specific, honest, and restrained can 
 
 | Section | Slop default | World-class move |
 |---|---|---|
-| Nav | Glass capsule, five links, gradient "Get started" | Logo, 3–6 plain links, one action; part of the composition |
+| Nav | Glass capsule, five links, gradient "Get started" | A drawn wordmark, 3–6 plain links, one action; part of the composition |
 | Hero | Centered H1 with an accented word, two buttons, floating 3D object or glowing dashboard | The signature move plus the moment of desire; one headline, one support line, one action |
 | Logos | "Trusted by the best" marquee with fade masks | Only real customers, static, with a specific line. Or skip it. |
 | Features | 3 or 6 equal icon cards | Annotated product shots, a real table, short demos, varied by importance |
@@ -291,6 +311,8 @@ Score **+1 per tell**. The hero must score **0**. The page must score **≤ 3**,
 - [ ] No signature move; the page is a sequence of standard sections
 - [ ] The logo could be swapped with a competitor's and nothing else would need to change
 - [ ] No moment of desire: nothing on the page anyone would screenshot
+- [ ] The idea lives only in the hero; below the fold is a sequence of standard sections
+- [ ] No identity: the logo is the name typed in a font, with no drawn mark or owned device
 
 **Typography**
 - [ ] An overused default face (§5) for display without a written reason
@@ -375,7 +397,7 @@ Screenshot at 1440 × 900 and 390 × 844, look, and fix. A screenshot is worth a
 9. **Real-content test:** the longest name, 3 items vs. 9, a missing image, and +30% text length all survive.
 10. **390 px test:** the headline, support line, and action are visible; no horizontal scroll; tap targets ≥ 44 px.
 11. **Accessibility pass:** contrast, keyboard, and reduced motion.
-12. **Reference test:** put your hero next to two references for this industry (Reference R7). Fix where yours is weaker.
+12. **Side-by-side test:** put your page next to three real references, two from this industry and one gallery pick (Reference R7), at the same size. Compare both the hero and the whole page. If the repo's `tools/side-by-side.mjs` is available, use it (`node tools/side-by-side.mjs page.html <url> <url> <url>`). Assume yours is weaker until you can say where it isn't. Name **three concrete gaps** (type setting, image quality, spacing, detail, identity, what happens below the fold), fix them, and compare again.
 13. **Accessory test:** remove the element you're least sure about. Keep it removed unless the page gets worse.
 
 ---
@@ -393,6 +415,8 @@ Voice:              <3 adjectives + 1 anti-adjective>
 Desire:             <what the visitor should feel in 3 seconds; the moment of desire>
 Native material:    <≥ 8 nouns from the subject's world>
 Signature move:     <one sentence>
+Through-line:       <how the idea shapes ≥ 3 sections, one line each>
+Identity:           <wordmark approach; the owned device and where it appears; the image rule>
 Hero composition:   <one of §7, and why>
 References:         <2–3 from Reference R7 + the principle borrowed from each>
 Type:               <families and roles; display size/weight/tracking/leading; body>
@@ -415,6 +439,7 @@ CRITIQUE
 Slop Index:          <score, with each tell and its justification>
 Screenshot moment:   <what a stranger would screenshot>
 Tests failed/fixed:  <from §16>
+Reference gaps:      <the 3 gaps found side by side, which references, and what changed>
 Removed accessory:   <what you cut>
 Human must supply:   <real photos, real proof, brand fonts, real facts replacing concept data>
 ```

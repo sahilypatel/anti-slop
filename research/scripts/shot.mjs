@@ -12,7 +12,12 @@ for (const [name, vp] of [['desktop', { width: 1440, height: 900 }], ['mobile', 
   await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => {});
   await page.waitForTimeout(2500);
   await page.screenshot({ path: `${prefix}-${name}.jpg`, type: 'jpeg', quality: 80 });
-  await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 120)); } window.scrollTo(0, 0); });
+  await page.evaluate(async () => {
+    document.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; });
+    for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 120)); }
+    await Promise.all([...document.images].map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 8000); }))));
+    window.scrollTo(0, 0);
+  });
   await page.waitForTimeout(800);
   await page.screenshot({ path: `${prefix}-${name}-full.jpg`, type: 'jpeg', quality: 70, fullPage: true });
   await ctx.close();
