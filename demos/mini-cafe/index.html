@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanna: filter coffee from a window on 8th Cross, Malleswaram</title>
+<meta name="description" content="Sanna is a standing-only filter coffee counter on 8th Cross, Malleswaram, Bengaluru. Choose how strong you take it, get a token, and skip the queue. A concept café.">
+<meta property="og:title" content="Sanna: filter coffee from a window on 8th Cross">
+<meta property="og:description" content="Choose your strength, get a token, collect at the window. A concept café in Malleswaram.">
+<meta property="og:image" content="sanna-counter.jpg">
+<meta name="theme-color" content="#191614">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-60 -1580 1760 1760'%3E%3Ccircle cx='820' cy='-700' r='860' fill='%23EEF0F1'/%3E%3Ccircle cx='820' cy='-700' r='740' fill='none' stroke='%232D1C14' stroke-width='130'/%3E%3Ccircle cx='656' cy='-864' r='420' fill='none' stroke='%232D1C14' stroke-width='150'/%3E%3Ccircle cx='656' cy='-864' r='270' fill='%23A8744A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="sanna-counter.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wdth,wght@75..125,300..700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Colour, named after what it was sampled from */
+  --granite: oklch(0.18 0.008 60);        /* the black counter */
+  --granite-2: oklch(0.23 0.008 60);
+  --granite-rule: oklch(0.34 0.008 60);
+  --steel: oklch(0.955 0.004 230);        /* stainless: tumbler, counter edge */
+  --steel-2: oklch(0.915 0.005 230);
+  --steel-rule: oklch(0.86 0.006 230);
+  --decoction: oklch(0.25 0.035 45);      /* ink */
+  --decoction-soft: oklch(0.43 0.03 45);  /* secondary ink, 6:1 on steel */
+  --kaapi: #A8744A;                       /* coffee with milk */
+  --froth: #E8D7C0;
+  --badam: #E2C27A;
+  --thermal: oklch(0.985 0.004 85);       /* token paper */
+  --marigold: oklch(0.79 0.155 72);       /* the strings over the shutters: the one accent */
+  --marigold-press: oklch(0.72 0.15 68);
+  --on-granite: oklch(0.93 0.006 80);
+  --on-granite-soft: oklch(0.76 0.01 70);
+
+  --f: "Anek Kannada", "Noto Sans Kannada", ui-sans-serif, system-ui, sans-serif;
+  --step--1: 0.875rem;
+  --step-0: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+  --step-1: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem);
+  --step-2: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+  --step-3: clamp(2.125rem, 1.5rem + 2.6vw, 3.75rem);
+  --step-hero: clamp(2.75rem, 1.05rem + 5.1vw, 6rem);
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 136px;
+  --section: clamp(72px, 7vw + 32px, 152px);
+  --gutter: clamp(16px, 2vw, 28px);
+  --margin: clamp(20px, 5vw, 72px);
+  --max: 1296px;
+
+  --pill: 999px;
+  --hair: 1px solid var(--steel-rule);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 160ms; --t-med: 280ms; --t-slow: 600ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--steel); color: var(--decoction); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; scroll-behavior: smooth; }
+body { margin: 0; font: 400 var(--step-0)/1.5 var(--f); font-stretch: 100%; font-kerning: normal; }
+img { display: block; max-width: 100%; height: auto; }
+figure { margin: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 600; }
+p { margin: 0; text-wrap: pretty; max-width: 62ch; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+a:hover { text-decoration-thickness: 2px; }
+::selection { background: var(--marigold); color: var(--decoction); }
+:focus-visible { outline: 2px solid var(--decoction); outline-offset: 3px; border-radius: 2px; }
+.window :focus-visible, .dock :focus-visible, .counter__photo :focus-visible { outline-color: var(--marigold); }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+.sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.wrap { max-width: calc(var(--max) + 2 * var(--margin)); margin: 0 auto; padding: 0 var(--margin); }
+.kn { font-family: var(--f); }
+
+/* ---------- Nav ---------- */
+.nav { display: flex; align-items: center; gap: var(--s-5); height: 76px; }
+.nav__home { display: flex; align-items: center; gap: var(--s-4); min-height: 48px; text-decoration: none; color: var(--decoction); }
+.nav__mark { height: 46px; width: 141px; display: block; overflow: visible; }
+.nav__what { font-size: var(--step--1); line-height: 1.25; color: var(--decoction-soft); padding-left: var(--s-4); border-left: var(--hair); }
+.nav__links { margin-left: auto; display: flex; align-items: center; gap: var(--s-6); font-size: 1rem; }
+.nav__links a { text-decoration: none; padding: 12px 0; }
+.nav__links a:hover { text-decoration: underline; }
+.nav__open { color: var(--decoction-soft); font-size: var(--step--1); }
+.nav__open b { font-weight: 600; color: var(--decoction); }
+.nav__links a, .nav__open { white-space: nowrap; }
+@media (max-width: 380px) { .nav__till { display: none; } }
+
+/* ---------- Hero ---------- */
+.intro { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); align-items: end; padding-block: clamp(20px, 3vw, 44px) clamp(28px, 3vw, 44px); }
+.intro h1 { grid-column: 1 / span 9; font-size: var(--step-hero); font-stretch: 78%; font-weight: 600; line-height: 0.94; letter-spacing: -0.02em; }
+.intro h1 span { display: block; }
+.intro p { grid-column: 10 / span 3; font-size: var(--step-1); line-height: 1.38; padding-bottom: 0.35em; }
+
+.counter { position: relative; background: var(--granite); color: var(--on-granite); overflow: hidden; }
+.counter__photo { position: absolute; top: 0; bottom: 0; left: 50%; width: min(100%, 1280px); transform: translateX(-50%); }
+@media (min-width: 1281px) {
+  .counter__photo { -webkit-mask: linear-gradient(90deg, #0000, #000 96px calc(100% - 96px), #0000); mask: linear-gradient(90deg, #0000, #000 96px calc(100% - 96px), #0000); }
+}
+.scene { position: absolute; inset: 0; transition: opacity 420ms var(--ease-move); }
+.scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.scene .tint { pointer-events: none; transition: clip-path 760ms var(--ease-out); will-change: clip-path; }
+.scene[hidden] { display: block; opacity: 0; visibility: hidden; transition: opacity 420ms var(--ease-move), visibility 0s 420ms; }
+.ripple { position: absolute; border-radius: 50%; border: 1.5px solid oklch(0.98 0.02 80 / 0.55); pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(0.15); }
+.ripple.go { animation: ripple 900ms var(--ease-out); }
+@keyframes ripple { 0% { opacity: 0.9; transform: translate(-50%, -50%) scale(0.12); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1); } }
+
+.counter__inner { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); min-height: 620px; padding-top: 40px; padding-bottom: 40px; }
+
+/* ---------- The token slip ---------- */
+.slip { grid-column: 7 / span 6; justify-self: end; align-self: start; width: min(100%, 476px); background: var(--thermal); color: var(--decoction); position: relative; padding: 22px 26px 28px;
+  box-shadow: 1px 1px 0 oklch(0 0 0 / 0.25), 10px 12px 18px -6px oklch(0.1 0.02 50 / 0.55);
+  --zig: 9px;
+  -webkit-mask: conic-gradient(from 135deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(2 * var(--zig)) var(--zig) repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - var(--zig) + 0.5px) no-repeat;
+          mask: conic-gradient(from 135deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(2 * var(--zig)) var(--zig) repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - var(--zig) + 0.5px) no-repeat;
+}
+.slip__head { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 14px; border-bottom: 1.5px dashed oklch(0.25 0.035 45 / 0.35); }
+.slip__title { font-size: var(--step-1); font-weight: 600; font-stretch: 85%; line-height: 1.1; }
+.slip__mark { display: block; flex: none; color: var(--decoction); }
+.slip fieldset { border: 0; padding: 0; margin: 14px 0 0; min-width: 0; }
+.slip fieldset::after { content: ""; display: block; clear: both; }
+.slip legend { font-size: 1rem; font-weight: 600; padding: 0; margin-bottom: 8px; }
+@media (min-width: 821px) {
+  .slip legend { float: left; width: 96px; margin: 0; padding-top: 12px; line-height: 1.2; }
+  .slip .choices, .slip .hint { margin-left: 96px; }
+}
+.choices { display: flex; flex-wrap: wrap; gap: 6px; }
+.choice { position: relative; }
+.choice input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.choice span { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 14px; border-radius: var(--pill); border: 1px solid oklch(0.25 0.035 45 / 0.22); font-size: 1rem; line-height: 1; transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast); white-space: nowrap; }
+.choice span svg { width: 20px; height: 20px; flex: none; }
+.choice:hover span { border-color: var(--decoction); }
+.choice input:checked + span { background: var(--decoction); color: var(--thermal); border-color: var(--decoction); }
+.choice input:checked + span .ring-line { stroke: var(--thermal); }
+.choice input:focus-visible + span { outline: 2px solid var(--decoction); outline-offset: 3px; }
+.choice input:active + span { transform: translateY(1px); }
+.hint { margin-top: 6px; font-size: var(--step--1); color: var(--decoction-soft); }
+.slip__total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 18px; padding-top: 14px; border-top: 1.5px dashed oklch(0.25 0.035 45 / 0.35); }
+.slip__extras { font-size: var(--step--1); color: var(--decoction-soft); margin-top: 10px; }
+.slip__extras:empty { display: none; }
+.slip__extras li { display: flex; justify-content: space-between; }
+.slip__extras ul { list-style: none; margin: 0; padding: 0; }
+.slip__sum { font-size: var(--step-2); font-weight: 600; font-stretch: 85%; line-height: 1; }
+.btn { appearance: none; border: 0; font: inherit; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: var(--pill); background: var(--marigold); color: var(--decoction); font-weight: 600; font-size: 1.0625rem; text-decoration: none; transition: background-color var(--t-fast), transform 120ms; }
+.btn:hover { background: var(--marigold-press); }
+.btn:active { transform: translateY(1px); }
+.btn--wide { width: 100%; margin-top: 16px; }
+.btn--quiet { background: transparent; color: inherit; border: 1px solid currentColor; min-height: 44px; padding: 0 18px; font-weight: 500; }
+.btn--quiet:hover { background: oklch(0.25 0.035 45 / 0.06); }
+
+/* Printed token */
+.token { display: none; text-align: left; }
+.slip.is-printed .token { display: block; }
+.slip.is-printed .form { display: none; }
+.token__stamp { position: relative; width: 168px; height: 168px; margin: 18px 0 10px; color: var(--decoction); }
+.token__stamp svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.token__no { position: absolute; left: 40%; top: 40%; transform: translate(-50%, -46%); font-size: 3.5rem; font-weight: 600; font-stretch: 78%; letter-spacing: -0.02em; line-height: 1; color: var(--decoction); }
+.token__order { margin-top: 10px; font-size: 1.0625rem; }
+.token__when { margin-top: 14px; padding: 12px 0; border-top: 1.5px dashed oklch(0.25 0.035 45 / 0.35); border-bottom: 1.5px dashed oklch(0.25 0.035 45 / 0.35); font-size: var(--step-1); font-weight: 600; }
+.token__small { margin-top: 12px; font-size: var(--step--1); color: var(--decoction-soft); }
+.token__actions { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
+.slip.just-printed .token { animation: print 520ms var(--ease-out); }
+@keyframes print { from { clip-path: inset(0 0 100% 0); transform: translateY(-14px); } to { clip-path: inset(0 0 0 0); transform: none; } }
+
+/* ---------- Strength ---------- */
+section { scroll-margin-top: 16px; }
+.strength { padding-block: var(--section) calc(var(--section) * 0.75); }
+.strength__head { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); align-items: end; }
+.strength__head h2 { grid-column: 1 / span 6; font-size: var(--step-3); font-stretch: 80%; line-height: 1; letter-spacing: -0.015em; }
+.strength__head p { grid-column: 8 / span 5; }
+.cups { list-style: none; margin: var(--s-8) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gutter); position: relative; }
+.cup { appearance: none; border: 0; background: none; font: inherit; color: inherit; text-align: left; padding: 0; cursor: pointer; width: 100%; display: grid; gap: var(--s-4); }
+.cup__crop { position: relative; width: min(100%, 300px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--granite); transition: transform var(--t-med) var(--ease-out); }
+.cup__crop i { position: absolute; inset: 0; background: url(sanna-counter.jpg) 23.6% 38.9% / 376.5% auto no-repeat; }
+.cup__crop i + i { clip-path: circle(39.6% at 49.6% 48%); }
+.cup[data-strength="light"] .cup__crop i + i { filter: brightness(1.3) saturate(0.62) contrast(0.84); }
+.cup[data-strength="strong"] .cup__crop i + i { filter: brightness(0.47) saturate(1.35) contrast(1.22); }
+.cup:hover .cup__crop { transform: scale(1.02); }
+.cup__name { display: flex; align-items: baseline; gap: var(--s-3); font-size: var(--step-2); font-weight: 600; font-stretch: 85%; line-height: 1.05; }
+.cup__ratio { font-size: 1rem; font-weight: 500; color: var(--decoction-soft); font-stretch: 100%; }
+.cup__say { max-width: 30ch; }
+.cup__state { font-size: var(--step--1); font-weight: 600; min-height: 1.5em; display: inline-flex; align-items: center; gap: 6px; }
+.cup[aria-pressed="false"] .cup__state .on { display: none; }
+.cup[aria-pressed="true"] .cup__state .off { display: none; }
+.cup[aria-pressed="true"] .cup__crop { box-shadow: 0 0 0 3px var(--steel), 0 0 0 5px var(--decoction); }
+.cup:focus-visible { outline: none; }
+.cup:focus-visible .cup__crop { box-shadow: 0 0 0 3px var(--steel), 0 0 0 6px var(--marigold), 0 0 0 8px var(--decoction); }
+.cup__state .off { text-decoration: underline; text-underline-offset: 0.22em; font-weight: 500; }
+.bytwo { margin-top: var(--s-8); padding-top: var(--s-5); border-top: var(--hair); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); }
+.bytwo h3 { grid-column: 1 / span 4; font-size: var(--step-1); font-stretch: 90%; }
+.bytwo p { grid-column: 5 / span 7; }
+
+/* ---------- Menu ---------- */
+.menu { padding-block: calc(var(--section) * 0.5) var(--section); }
+.menu__grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); align-items: start; }
+.menu__photo { grid-column: 1 / span 5; position: sticky; top: 24px; }
+.menu__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 38% 50%; }
+.decoction figcaption { text-align: right; }
+.menu__photo figcaption, .decoction figcaption { margin-top: 10px; font-size: var(--step--1); color: var(--decoction-soft); }
+.menu__list { grid-column: 7 / span 6; }
+.menu__list h2 { font-size: var(--step-3); font-stretch: 80%; line-height: 1; letter-spacing: -0.015em; }
+.menu__intro { margin-top: var(--s-4); }
+.board { list-style: none; margin: var(--s-7) 0 0; padding: 0; }
+.board__group { font-size: 1rem; font-weight: 600; margin-top: var(--s-6); padding-bottom: 8px; color: var(--decoction-soft); }
+.item { display: grid; grid-template-columns: 34px 1fr auto; column-gap: var(--s-4); row-gap: 2px; align-items: baseline; padding: 16px 0 18px; border-top: var(--hair); }
+.item__ring { width: 30px; height: 30px; align-self: center; grid-row: 1 / span 2; }
+.item__ring--none { width: 30px; }
+.item__name { font-size: var(--step-1); font-weight: 600; line-height: 1.2; }
+.item__name .kn { font-weight: 400; font-size: 0.85em; color: var(--decoction-soft); margin-left: 6px; }
+.item__price { font-size: var(--step-1); font-weight: 600; text-align: right; }
+.item__desc { grid-column: 2; color: var(--decoction-soft); font-size: 1rem; max-width: 46ch; }
+.item__act { grid-column: 3; grid-row: 2; justify-self: end; display: flex; align-items: center; gap: 2px; }
+.add { appearance: none; font: inherit; font-size: 0.9375rem; font-weight: 500; cursor: pointer; color: var(--decoction); background: transparent; border: 1px solid oklch(0.25 0.035 45 / 0.3); min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: var(--pill); transition: background-color var(--t-fast), border-color var(--t-fast); }
+.add:hover { border-color: var(--decoction); background: oklch(0.25 0.035 45 / 0.05); }
+.add--round { padding: 0; width: 44px; font-size: 1.25rem; line-height: 1; }
+.qty { min-width: 2ch; text-align: center; font-weight: 600; }
+.item__on { font-size: 0.9375rem; display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ---------- Decoction ---------- */
+.decoction { padding-block: 0 var(--section); }
+.decoction__grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); align-items: end; }
+.decoction figure { grid-column: 4 / span 9; margin: 0; grid-row: 1; }
+.decoction figure img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 55%; }
+.decoction__text { grid-column: 1 / span 4; grid-row: 1; position: relative; z-index: 1; background: var(--steel); padding: 28px 32px 0 0; align-self: end; margin-bottom: -1px; }
+.decoction__text h2 { font-size: var(--step-2); font-stretch: 85%; line-height: 1.08; }
+.decoction__text p { margin-top: var(--s-4); }
+
+/* ---------- Window ---------- */
+.window { background: var(--granite); color: var(--on-granite); padding: var(--section) 0 var(--s-8); }
+.window__grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: var(--s-7); }
+.window__text { grid-column: 1 / span 5; }
+.window__text h2 { font-size: var(--step-3); font-stretch: 80%; line-height: 1; letter-spacing: -0.015em; }
+.window__text p { margin-top: var(--s-5); color: var(--on-granite-soft); }
+.window__text p strong { color: var(--on-granite); font-weight: 600; }
+.hours { margin: var(--s-6) 0 0; display: grid; grid-template-columns: auto 1fr; gap: 6px var(--s-6); font-size: var(--step-1); }
+.hours dt { color: var(--on-granite-soft); }
+.hours dd { margin: 0; }
+.window__map { grid-column: 7 / span 6; }
+.window__map svg { width: 100%; height: auto; display: block; }
+.window__map figcaption { margin-top: 10px; font-size: var(--step--1); color: var(--on-granite-soft); }
+.mine { margin-top: var(--s-6); padding: 16px 18px; border: 1px solid var(--granite-rule); display: none; gap: 14px; align-items: center; }
+.mine.on { display: flex; }
+.mine svg { width: 44px; height: 44px; flex: none; color: var(--marigold); }
+.window a { color: var(--on-granite); }
+.window--foot { padding: 0 0 var(--s-7); }
+.foot { padding-top: var(--s-5); border-top: 1px solid var(--granite-rule); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: var(--s-4); font-size: var(--step--1); color: var(--on-granite-soft); }
+.foot__mark { grid-column: 1 / span 3; color: var(--on-granite); }
+.foot__mark svg { height: 30px; width: 92px; overflow: visible; }
+.foot__mean { grid-column: 4 / span 3; }
+.foot__concept { grid-column: 7 / span 6; max-width: 60ch; }
+
+/* ---------- Dock (order bar when the slip is off-screen) ---------- */
+.dock { position: fixed; left: 50%; bottom: 14px; z-index: 20; transform: translate(-50%, 140%); transition: transform var(--t-med) var(--ease-out); width: min(560px, calc(100% - 20px)); display: flex; align-items: center; gap: 14px; padding: 8px 8px 8px 18px; background: var(--granite); color: var(--on-granite); border-radius: var(--pill); box-shadow: 0 10px 24px -10px oklch(0.1 0.02 50 / 0.6); }
+.dock { visibility: hidden; transition: transform var(--t-med) var(--ease-out), visibility 0s var(--t-med); }
+.dock.show { transform: translate(-50%, 0); visibility: visible; transition: transform var(--t-med) var(--ease-out); }
+.dock__sum { flex: 1; min-width: 0; font-size: 0.9375rem; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dock .btn { min-height: 48px; padding: 0 20px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .intro h1 { grid-column: 1 / -1; }
+  .intro p { grid-column: 1 / span 8; margin-top: var(--s-5); }
+  .nav__links a:not(.keep) { display: none; }
+}
+@media (max-width: 820px) {
+  .nav { height: 64px; gap: var(--s-4); }
+  .nav__mark { height: 34px; width: 105px; }
+  .nav__what { display: none; }
+  .nav__links { gap: var(--s-4); }
+  .intro { padding: 14px 0 22px; }
+  .intro h1 { line-height: 0.95; }
+  .intro p { grid-column: 1 / -1; font-size: 1.125rem; margin-top: 14px; }
+  .counter__photo { position: relative; left: 0; width: 100%; transform: none; height: 340px; }
+  .window--foot { padding-bottom: calc(var(--s-7) + 80px); }
+  .counter__inner { display: flex; flex-direction: column; min-height: 0; padding-top: 0; padding-bottom: 28px; }
+  .slip { width: 100%; margin-top: -22px; padding: 20px 20px 26px; }
+  .choice span { padding: 0 12px; gap: 6px; }
+  .choice span svg { width: 18px; height: 18px; }
+  .strength__head h2, .strength__head p { grid-column: 1 / -1; }
+  .strength__head p { margin-top: var(--s-4); }
+  .cups { grid-template-columns: 1fr; row-gap: var(--s-7); margin-top: var(--s-7); }
+  .cup { grid-template-columns: 132px 1fr; column-gap: var(--s-5); align-items: center; }
+  .cup__crop { width: 132px; grid-row: 1 / span 3; }
+  .cup__name { font-size: var(--step-1); }
+  .bytwo h3, .bytwo p { grid-column: 1 / -1; }
+  .bytwo p { margin-top: 8px; }
+  .menu__photo, .menu__list { grid-column: 1 / -1; }
+  .menu__photo { position: static; order: -1; margin: 0 calc(-1 * var(--margin)) var(--s-7); }
+  .menu__photo img { aspect-ratio: 4 / 3; object-position: 50% 50%; }
+  .menu__photo figcaption { padding: 0 var(--margin); }
+  .item { grid-template-columns: 30px 1fr auto; column-gap: 14px; }
+  .item__name .kn { display: block; margin: 2px 0 0; }
+  .item__desc { grid-column: 2 / span 2; grid-row: 2; }
+  .item__act { grid-column: 2 / span 2; grid-row: 3; justify-self: start; margin-top: 8px; }
+  .decoction figcaption { text-align: left; }
+  .decoction figure, .decoction__text { grid-column: 1 / -1; }
+  .decoction__text { grid-row: 2; padding: var(--s-5) 0 0; }
+  .window__text, .window__map { grid-column: 1 / -1; }
+  .foot > * { grid-column: 1 / -1 !important; }
+}
+@media (min-width: 821px) { .dock[data-mobile-only="true"] { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ring" viewBox="0 -1520 1640 1640">
+      <circle cx="820" cy="-700" r="780" fill="none" stroke="currentColor" stroke-width="80"/>
+      <circle cx="656" cy="-864" r="437" fill="none" stroke="currentColor" stroke-width="110"/>
+      <circle cx="656" cy="-864" r="302" fill="var(--fill, currentColor)"/>
+    </symbol>
+    <symbol id="mark" viewBox="0 -1560 7186 2339">
+      <circle cx="820" cy="-700" r="780" fill="none" stroke="currentColor" stroke-width="80"/>
+      <circle cx="656" cy="-864" r="437" fill="none" stroke="currentColor" stroke-width="110"/>
+      <circle cx="656" cy="-864" r="302" fill="currentColor"/>
+      <path fill="currentColor" transform="translate(1880 0)" d="M846 -992H84V-1196H846ZM568 -662Q508 -662 477.0 -699.5Q446 -737 446 -811V-858Q446 -933 477.0 -970.0Q508 -1007 568 -1007Q628 -1007 658.5 -970.0Q689 -933 689 -858V-810Q689 -735 658.5 -698.5Q628 -662 568 -662ZM1099 -333Q1099 -156 1019.0 -65.5Q939 25 780 25Q636 25 561.5 -44.5Q487 -114 459 -254L445 -332Q437 -370 427.0 -393.0Q417 -416 402.5 -427.0Q388 -438 365 -438Q331 -438 314.5 -412.0Q298 -386 298 -328V-294Q298 -209 315.0 -127.5Q332 -46 359 12H118Q90 -36 75.0 -114.0Q60 -192 60 -294V-333Q60 -495 134.0 -576.0Q208 -657 354 -657Q445 -657 505.5 -627.0Q566 -597 603.0 -536.0Q640 -475 660 -385L675 -310Q688 -252 709.0 -225.5Q730 -199 769 -199Q812 -199 832.0 -232.0Q852 -265 852 -332V-484Q852 -598 832.0 -687.0Q812 -776 775 -843H1014Q1056 -772 1077.5 -685.0Q1099 -598 1099 -476ZM840 -1517H1031Q1064 -1453 1080.0 -1384.0Q1096 -1315 1096 -1245Q1096 -992 883 -992H785L747 -1196H777Q828 -1196 848.0 -1221.0Q868 -1246 868 -1303Q868 -1359 861.0 -1411.0Q854 -1463 840 -1517Z M2373 -512 2132 -498V-849Q2132 -925 2107.0 -961.5Q2082 -998 2027 -998Q1978 -998 1952.5 -967.0Q1927 -936 1924 -870L1919 -748H1692L1687 -871Q1684 -937 1658.5 -968.0Q1633 -999 1584 -999Q1533 -999 1508.5 -967.5Q1484 -936 1484 -871V-818Q1484 -739 1511.0 -706.0Q1538 -673 1603 -671L1663 -669V-470L1607 -468Q1541 -466 1512.5 -437.5Q1484 -409 1484 -341V-306Q1484 -243 1513.5 -215.0Q1543 -187 1605 -187Q1628 -187 1652.5 -190.0Q1677 -193 1696 -199L1678 10Q1644 19 1615.0 22.0Q1586 25 1561 25Q1399 25 1320.0 -46.5Q1241 -118 1241 -264V-308Q1241 -429 1289.0 -493.0Q1337 -557 1435 -567V-574Q1337 -584 1289.5 -648.0Q1242 -712 1242 -831V-880Q1242 -1058 1317.5 -1143.5Q1393 -1229 1547 -1229Q1660 -1229 1725.0 -1178.5Q1790 -1128 1802 -1031H1809Q1821 -1128 1885.0 -1178.5Q1949 -1229 2063 -1229Q2221 -1229 2297.0 -1136.5Q2373 -1044 2373 -852ZM2135 -517 2373 -529V-334Q2373 -153 2294.5 -64.0Q2216 25 2059 25Q1906 25 1830.5 -55.5Q1755 -136 1755 -297V-410Q1755 -550 1805.0 -620.0Q1855 -690 1959 -690Q2029 -690 2069.0 -656.5Q2109 -623 2124 -559H2163L2156 -390Q2146 -443 2121.5 -470.0Q2097 -497 2058 -497Q2022 -497 2004.0 -474.0Q1986 -451 1986 -400V-293Q1986 -235 2004.0 -208.0Q2022 -181 2061 -181Q2101 -181 2118.0 -210.0Q2135 -239 2135 -302Z M2700 488 2543 495V321Q2543 245 2488 245Q2462 245 2449.5 261.5Q2437 278 2434 309L2431 346H2282L2279 307Q2275 245 2227 245Q2176 245 2176 304V317Q2176 352 2190.0 366.0Q2204 380 2235 381L2271 383V509L2238 511Q2204 513 2189.0 525.5Q2174 538 2174 567V572Q2174 625 2236 625Q2252 625 2267.0 623.0Q2282 621 2294 619L2280 751Q2259 756 2240.5 757.5Q2222 759 2208 759Q2109 759 2062.0 718.0Q2015 677 2015 594V585Q2015 520 2042.5 485.5Q2070 451 2128 445Q2128 445 2128.0 443.0Q2128 441 2128 441Q2071 435 2043.0 400.5Q2015 366 2015 303V289Q2015 198 2062.5 151.5Q2110 105 2200 105Q2270 105 2309.5 133.5Q2349 162 2355 215H2359Q2365 162 2404.5 133.5Q2444 105 2513 105Q2606 105 2653.0 157.0Q2700 209 2700 311ZM2547 481 2700 472V553Q2700 658 2652.0 708.5Q2604 759 2507 759Q2416 759 2369.5 715.0Q2323 671 2323 582V547Q2323 468 2354.0 430.0Q2385 392 2444 392Q2484 392 2507.5 409.0Q2531 426 2538 457H2564L2558 549Q2550 527 2538.0 516.0Q2526 505 2507 505Q2472 505 2472 549V578Q2472 632 2509 632Q2530 632 2538.5 617.0Q2547 602 2547 571Z"/>
+      <path fill="currentColor" transform="translate(4840 -40) scale(0.5)" d="M337 22Q278 22 228.0 12.5Q178 3 137.5 -12.0Q97 -27 67 -43L50 -281Q98 -254 159.5 -232.5Q221 -211 292 -211Q372 -211 408.0 -245.0Q444 -279 444 -343V-369Q444 -415 427.5 -446.5Q411 -478 377.0 -506.0Q343 -534 289 -568Q210 -620 155.5 -672.0Q101 -724 73.0 -789.0Q45 -854 45 -944V-970Q45 -1126 131.0 -1213.0Q217 -1300 383 -1300Q471 -1300 537.0 -1279.0Q603 -1258 647 -1230L664 -1004Q621 -1031 566.0 -1051.5Q511 -1072 443 -1072Q394 -1072 362.5 -1058.5Q331 -1045 317.0 -1018.0Q303 -991 303 -951V-940Q303 -896 320.0 -863.5Q337 -831 375.5 -800.0Q414 -769 476 -728Q555 -678 604.5 -629.5Q654 -581 678.0 -519.5Q702 -458 702 -365V-332Q702 -162 612.0 -70.0Q522 22 337 22Z M1070 0H818L1037 -1278H1434L1654 0H1402L1247 -1098H1225ZM1433 -313H1036V-514H1433Z M1815 -1279H2167L2393 -290H2403L2387 -895V-1279H2622V0H2274L2046 -1002H2035L2052 -385V0H1815Z M2848 -1279H3200L3426 -290H3436L3420 -895V-1279H3655V0H3307L3079 -1002H3068L3085 -385V0H2848Z M4068 0H3816L4035 -1278H4432L4652 0H4400L4245 -1098H4223ZM4431 -313H4034V-514H4431Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="nav__home" href="#top" aria-label="Sanna, filter coffee window, home">
+      <svg class="nav__mark" width="141" height="46" viewBox="0 0 7186 2339" aria-hidden="true"><use href="#mark"/></svg>
+      <span class="nav__what">Filter coffee window<br>Malleswaram, Bengaluru</span>
+    </a>
+    <div class="nav__links">
+      <a href="#strength">How strong</a>
+      <a href="#menu">Menu</a>
+      <a class="keep" href="#window">Find us</a>
+      <span class="nav__open" id="openState" aria-live="polite"></span>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="wrap intro">
+    <h1><span>Filter coffee from a window</span> <span>on 8th Cross.</span></h1>
+    <p>Sanna is a standing-only coffee counter in Malleswaram, Bengaluru. Choose how you take it, get a token, and skip the queue.</p>
+  </div>
+
+  <section class="counter" id="order" aria-label="Order a coffee">
+    <div class="counter__photo" id="photo">
+      <div class="scene" data-scene="one">
+        <img class="base" src="sanna-counter.jpg" width="1280" height="720" alt="Looking down at a steel tumbler of frothy filter coffee standing in its davara on a black granite counter, in low morning sun. Illustrative, generated image." fetchpriority="high">
+      </div>
+      <div class="scene" data-scene="two" hidden>
+        <img class="base" src="sanna-bytwo.jpg" width="1280" height="720" alt="The same coffee split by-two: two steel tumblers, each half full, side by side on the granite. Illustrative, generated image." loading="eager">
+      </div>
+    </div>
+
+    <div class="wrap counter__inner">
+      <div class="slip" id="slip">
+        <form class="form" id="orderForm" novalidate>
+          <div class="slip__head">
+            <h2 class="slip__title">Order a filter coffee ahead</h2>
+            <svg class="slip__mark" width="86" height="28" viewBox="0 0 7186 2339" role="img" aria-label="Sanna"><use href="#mark"/></svg>
+          </div>
+
+          <fieldset>
+            <legend>How strong?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="strength" value="light"><span><svg aria-hidden="true"><use href="#ring" class="ring-line" style="--fill:#C9A27A"/></svg>Light</span></label>
+              <label class="choice"><input type="radio" name="strength" value="medium" checked><span><svg aria-hidden="true"><use href="#ring" style="--fill:#A8744A"/></svg>Medium</span></label>
+              <label class="choice"><input type="radio" name="strength" value="strong"><span><svg aria-hidden="true"><use href="#ring" style="--fill:#5B3720"/></svg>Strong</span></label>
+            </div>
+            <p class="hint" id="strengthHint">1 part decoction to 3 parts hot milk.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Sugar?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="sugar" value="none"><span>Without</span></label>
+              <label class="choice"><input type="radio" name="sugar" value="less" checked><span>A little</span></label>
+              <label class="choice"><input type="radio" name="sugar" value="usual"><span>The usual</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Sharing?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="split" value="one" checked><span>Just me</span></label>
+              <label class="choice"><input type="radio" name="split" value="two"><span>Split it by-two</span></label>
+            </div>
+            <p class="hint" id="splitHint">One full tumbler.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend id="collectLegend">Collect</legend>
+            <div class="choices" id="slots"></div>
+          </fieldset>
+
+          <div class="slip__extras" id="extras"></div>
+          <div class="slip__total">
+            <span>Pay at the window, cash or UPI</span>
+            <span class="slip__sum num" id="total">₹36</span>
+          </div>
+          <button class="btn btn--wide" type="submit">Get my token</button>
+        </form>
+
+        <div class="token" id="token" tabindex="-1" aria-live="polite">
+          <div class="slip__head">
+            <span class="slip__title">Your token</span>
+            <svg class="slip__mark" width="86" height="28" viewBox="0 0 7186 2339" role="img" aria-label="Sanna"><use href="#mark"/></svg>
+          </div>
+          <h2 class="token__stamp">
+            <svg viewBox="0 -1520 1640 1640" aria-hidden="true"><circle cx="820" cy="-700" r="780" fill="none" stroke="currentColor" stroke-width="44"/><circle cx="656" cy="-864" r="470" fill="var(--marigold)"/></svg>
+            <span class="sr">Token number </span><span class="token__no num" id="tokenNo">27</span>
+          </h2>
+          <p class="token__order" id="tokenOrder"></p>
+          <p class="token__when" id="tokenWhen"></p>
+          <p class="token__small">Show this number at the right-hand end of the window. Pay there, cash or UPI.</p>
+          <div class="token__actions">
+            <button class="btn btn--quiet" type="button" id="changeOrder">Change my order</button>
+          </div>
+          <p class="token__small">Sanna is a concept café, so nothing has been sent and nobody is waiting for you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap strength" id="strength" aria-labelledby="strengthTitle">
+    <div class="strength__head">
+      <h2 id="strengthTitle">How strong is strong?</h2>
+      <p>Filter coffee is two things mixed at the counter: decoction, the thick coffee that drips through a steel filter, and hot milk. Strength is just how much of each. Tap one to put it on your token.</p>
+    </div>
+    <ul class="cups">
+      <li><button class="cup" type="button" data-strength="light" aria-pressed="false">
+        <span class="cup__crop" aria-hidden="true"><i></i><i></i></span>
+        <span class="cup__name">Light <span class="cup__ratio num">1 : 4</span></span>
+        <span class="cup__say">Mostly milk. Soft and sweet-tasting, good after lunch.</span>
+        <span class="cup__state"><span class="on">On your token</span><span class="off">Choose light</span></span>
+      </button></li>
+      <li><button class="cup" type="button" data-strength="medium" aria-pressed="true">
+        <span class="cup__crop" aria-hidden="true"><i></i><i></i></span>
+        <span class="cup__name">Medium <span class="cup__ratio num">1 : 3</span></span>
+        <span class="cup__say">How most people on this street take it. Roasty, with milk you can still taste.</span>
+        <span class="cup__state"><span class="on">On your token</span><span class="off">Choose medium</span></span>
+      </button></li>
+      <li><button class="cup" type="button" data-strength="strong" aria-pressed="false">
+        <span class="cup__crop" aria-hidden="true"><i></i><i></i></span>
+        <span class="cup__name">Strong <span class="cup__ratio num">1 : 2</span></span>
+        <span class="cup__say">Dark and a little bitter from the chicory. For the first train.</span>
+        <span class="cup__state"><span class="on">On your token</span><span class="off">Choose strong</span></span>
+      </button></li>
+    </ul>
+    <div class="bytwo">
+      <h3>“By-two”</h3>
+      <p>One coffee poured into two smaller tumblers, so two people can share it. Same price. Say it at the window, or pick it on your token.</p>
+    </div>
+  </section>
+
+  <section class="wrap menu" id="menu" aria-labelledby="menuTitle">
+    <div class="menu__grid">
+      <figure class="menu__photo">
+        <img src="sanna-bites.jpg" width="1152" height="864" loading="lazy" alt="From above, on black granite: two crisp Maddur vade on a steel plate, a khara bun flecked with chilli and coriander on brown paper, and four benne biscuits. Illustrative, generated image.">
+        <figcaption>Maddur vade, khara bun, benne biscuits. Illustrative photograph.</figcaption>
+      </figure>
+      <div class="menu__list">
+        <h2 id="menuTitle">Six things, one board</h2>
+        <p class="menu__intro">That's the whole menu. The bites come warm from the Iyengar bakery two doors down.</p>
+        <ul class="board" id="board">
+          <li class="board__group" aria-hidden="true">In a tumbler</li>
+          <li class="item">
+            <svg class="item__ring" aria-hidden="true"><use href="#ring" style="--fill:#A8744A"/></svg>
+            <span class="item__name">Filter coffee <span class="kn" lang="kn">ಫಿಲ್ಟರ್ ಕಾಫಿ</span></span>
+            <span class="item__price num">₹36</span>
+            <span class="item__desc">Light, medium or strong. By-two at no extra cost.</span>
+            <span class="item__act"><a class="item__on" href="#order">On your token</a></span>
+          </li>
+          <li class="item" data-id="bella">
+            <svg class="item__ring" aria-hidden="true"><use href="#ring" style="--fill:#3A2216"/></svg>
+            <span class="item__name">Jaggery black coffee <span class="kn" lang="kn">ಬೆಲ್ಲದ ಕಾಫಿ</span></span>
+            <span class="item__price num">₹32</span>
+            <span class="item__desc">Decoction and hot water, sweetened with jaggery. No milk.</span>
+            <span class="item__act"></span>
+          </li>
+          <li class="item" data-id="badam">
+            <svg class="item__ring" aria-hidden="true"><use href="#ring" style="--fill:#E2C27A"/></svg>
+            <span class="item__name">Badam milk <span class="kn" lang="kn">ಬಾದಾಮಿ ಹಾಲು</span></span>
+            <span class="item__price num">₹48</span>
+            <span class="item__desc">Hot milk with ground almond, saffron and cardamom. For anyone who doesn't drink coffee.</span>
+            <span class="item__act"></span>
+          </li>
+          <li class="board__group" aria-hidden="true">On the side</li>
+          <li class="item" data-id="vade">
+            <span class="item__ring item__ring--none" aria-hidden="true"></span>
+            <span class="item__name">Maddur vade <span class="kn" lang="kn">ಮದ್ದೂರು ವಡೆ</span></span>
+            <span class="item__price num">₹40</span>
+            <span class="item__desc">Two crisp fritters of onion, semolina and curry leaf.</span>
+            <span class="item__act"></span>
+          </li>
+          <li class="item" data-id="bun">
+            <span class="item__ring item__ring--none" aria-hidden="true"></span>
+            <span class="item__name">Khara bun <span class="kn" lang="kn">ಖಾರ ಬನ್</span></span>
+            <span class="item__price num">₹28</span>
+            <span class="item__desc">Soft bun baked with green chilli, coriander and curry leaf.</span>
+            <span class="item__act"></span>
+          </li>
+          <li class="item" data-id="benne">
+            <span class="item__ring item__ring--none" aria-hidden="true"></span>
+            <span class="item__name">Benne biscuits <span class="kn" lang="kn">ಬೆಣ್ಣೆ ಬಿಸ್ಕತ್</span></span>
+            <span class="item__price num">₹30</span>
+            <span class="item__desc">Four butter biscuits, for dunking.</span>
+            <span class="item__act"></span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap decoction" aria-labelledby="decoctionTitle">
+    <div class="decoction__grid">
+      <figure>
+        <img src="sanna-decoction.jpg" width="1152" height="864" loading="lazy" alt="From above: a steel filter taken apart on black granite. Left, the lower cup full of near-black decoction; right, the upper chamber packed with spent grounds and its press disc. Illustrative, generated image.">
+        <figcaption>The filter, opened after a brew. Illustrative photograph.</figcaption>
+      </figure>
+      <div class="decoction__text">
+        <h2 id="decoctionTitle">A fresh filter every forty minutes, never kept warm</h2>
+        <p>Our powder is Chikmagalur peaberry roasted dark, with 15% chicory for body. It drips slowly through a two-tier steel filter. Whatever is left after forty minutes goes down the drain, because decoction turns sour when it sits on the heat.</p>
+      </div>
+    </div>
+  </section>
+
+<section class="window" id="window" aria-labelledby="windowTitle">
+  <div class="wrap">
+    <div class="window__grid">
+      <div class="window__text">
+        <h2 id="windowTitle">Find the window</h2>
+        <p><strong>41, 8th Cross, Malleswaram, Bengaluru 560003.</strong> Between Sampige Road and Margosa Road, opposite the flower sellers.</p>
+        <p>The window is 1.8 metres wide and there's nowhere to sit. Drink at the ledge outside and hand the tumbler back. The queue forms on the left; tokens go to the right-hand end.</p>
+        <dl class="hours">
+          <dt>Mornings</dt><dd class="num">6:30 to 11:30</dd>
+          <dt>Evenings</dt><dd class="num">4:00 to 8:30</dd>
+          <dt>Tuesdays</dt><dd>Shutter down</dd>
+        </dl>
+        <div class="mine" id="mine" aria-live="polite">
+          <svg viewBox="0 0 1640 1640" aria-hidden="true"><use href="#ring" style="--fill: currentColor"/></svg>
+          <p id="mineText"></p>
+        </div>
+        <p><a href="https://www.google.com/maps/search/?api=1&query=8th+Cross+Road+Malleswaram+Bengaluru">Open 8th Cross in Google Maps</a></p>
+      </div>
+      <figure class="window__map" style="margin:0">
+        <svg viewBox="0 0 640 520" role="img" aria-labelledby="mapTitle">
+          <title id="mapTitle">Sketch map: Sanna sits on the north side of 8th Cross, between Sampige Road and Margosa Road, opposite the flower sellers.</title>
+          <g fill="oklch(0.255 0.008 60)"><rect x="-40" y="-40" width="183" height="131"/><rect x="-40" y="101" width="183" height="94"/><rect x="-40" y="205" width="183" height="86"/><rect x="-40" y="309" width="183" height="94"/><rect x="-40" y="413" width="183" height="70"/><rect x="-40" y="493" width="183" height="67"/><rect x="153" y="-40" width="64" height="131"/><rect x="153" y="101" width="64" height="94"/><rect x="153" y="205" width="64" height="86"/><rect x="153" y="309" width="64" height="94"/><rect x="153" y="413" width="64" height="70"/><rect x="153" y="493" width="64" height="67"/><rect x="239" y="-40" width="162" height="131"/><rect x="239" y="101" width="162" height="94"/><rect x="239" y="205" width="162" height="86"/><rect x="239" y="309" width="162" height="94"/><rect x="239" y="413" width="162" height="70"/><rect x="239" y="493" width="162" height="67"/><rect x="423" y="-40" width="72" height="131"/><rect x="423" y="101" width="72" height="94"/><rect x="423" y="205" width="72" height="86"/><rect x="423" y="309" width="72" height="94"/><rect x="423" y="413" width="72" height="70"/><rect x="423" y="493" width="72" height="67"/><rect x="505" y="-40" width="175" height="131"/><rect x="505" y="101" width="175" height="94"/><rect x="505" y="205" width="175" height="86"/><rect x="505" y="309" width="175" height="94"/><rect x="505" y="413" width="175" height="70"/><rect x="505" y="493" width="175" height="67"/></g>
+          <path d="M261 205V291 M279 205V291 M305 205V291 M319 205V291 M333 205V291 M363 205V291 M377 205V291 M399 205V291 M253 309V403 M283 309V403 M301 309V403 M315 309V403 M329 309V403 M355 309V403 M381 309V403 M395 309V403" stroke="oklch(0.2 0.008 60)" stroke-width="2"/>
+          <g fill="oklch(0.8 0.12 75 / 0.75)"><circle cx="262" cy="314" r="2.2"/><circle cx="271" cy="314" r="2.2"/><circle cx="280" cy="314" r="2.2"/><circle cx="289" cy="314" r="2.2"/><circle cx="298" cy="314" r="2.2"/><circle cx="307" cy="314" r="2.2"/><circle cx="316" cy="314" r="2.2"/><circle cx="325" cy="314" r="2.2"/><circle cx="334" cy="314" r="2.2"/><circle cx="343" cy="314" r="2.2"/><circle cx="352" cy="314" r="2.2"/><circle cx="361" cy="314" r="2.2"/><circle cx="370" cy="314" r="2.2"/><circle cx="379" cy="314" r="2.2"/><circle cx="388" cy="314" r="2.2"/></g>
+          <rect x="313" y="279" width="10" height="12" fill="var(--marigold)"/>
+          <g fill="oklch(0.74 0.01 70)" font-family="Anek Kannada, sans-serif" font-size="15" font-weight="500">
+            <text x="20" y="304.5" fill="oklch(0.93 0.006 80)" font-size="16" font-weight="600">8th Cross</text>
+            <text x="20" y="100.5" font-size="13">6th Cross</text>
+            <text x="20" y="204.5" font-size="13">7th Cross</text>
+            <text x="20" y="412.5" font-size="13">9th Cross</text>
+            <text x="20" y="492.5" font-size="13">10th Cross</text>
+            <text transform="translate(232.5 500) rotate(-90)">Sampige Road</text>
+            <text transform="translate(416.5 500) rotate(-90)">Margosa Road</text>
+            <text x="300" y="336" font-size="14">flower sellers</text>
+          </g>
+          <g transform="translate(295 222)" style="color: var(--marigold)">
+            <svg width="46" height="46" viewBox="0 0 1640 1640"><use href="#ring" style="--fill: currentColor"/></svg>
+          </g>
+          <path d="M318 268V279" stroke="var(--marigold)" stroke-width="2"/>
+          <text x="348" y="246" fill="oklch(0.95 0.006 80)" font-family="Anek Kannada, sans-serif" font-size="18" font-weight="600">Sanna</text>
+          <text x="348" y="264" fill="oklch(0.74 0.01 70)" font-family="Anek Kannada, sans-serif" font-size="14">the window, 1.8 m</text>
+          <g stroke="oklch(0.74 0.01 70)" stroke-width="1.5" fill="none" transform="translate(604 40)"><path d="M0 14V-10M-6 -2L0 -10L6 -2"/></g>
+          <text x="597" y="70" fill="oklch(0.74 0.01 70)" font-family="Anek Kannada, sans-serif" font-size="12">N</text>
+        </svg>
+        <figcaption>Sketch, not to scale.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="window window--foot">
+  <div class="wrap foot">
+    <div class="foot__mark"><svg width="92" height="30" viewBox="0 0 7186 2339" role="img" aria-label="Sanna"><use href="#mark"/></svg></div>
+    <p class="foot__mean"><span lang="kn">ಸಣ್ಣ</span> (sanna) is Kannada for “small”.</p>
+    <p class="foot__concept">Sanna is a concept café made for a design study. The address, prices, hours, blend and token numbers are invented, the photographs are generated and illustrative, and no order is ever sent.</p>
+  </div>
+</footer>
+
+<div class="dock" id="dock" aria-hidden="true">
+  <span class="dock__sum" id="dockSum">Medium, a little sugar</span>
+  <a class="btn" href="#order" id="dockBtn" tabindex="-1">Order a coffee, <span class="num" id="dockTotal">₹36</span></a>
+</div>
+
+<div class="sr" aria-live="polite" id="announce"></div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* ---------- Order state ---------- */
+  const PRICES = { coffee: 36, bella: 32, badam: 48, vade: 40, bun: 28, benne: 30 };
+  const NAMES = { bella: ['Jaggery black coffee', 'Jaggery black coffees'], badam: ['Badam milk', 'Badam milks'], vade: ['Maddur vade (two)', 'plates of Maddur vade'], bun: ['Khara bun', 'Khara buns'], benne: ['Benne biscuits (four)', 'packets of benne biscuits'] };
+  const STRENGTH = {
+    light:  { hint: '1 part decoction to 4 parts hot milk.', filter: 'brightness(1.3) saturate(0.62) contrast(0.84)' },
+    medium: { hint: '1 part decoction to 3 parts hot milk.', filter: 'none' },
+    strong: { hint: '1 part decoction to 2 parts hot milk.', filter: 'brightness(0.47) saturate(1.35) contrast(1.22)' },
+  };
+  const SUGAR = { none: 'no sugar', less: 'a little sugar', usual: 'the usual sugar' };
+  const state = { strength: 'medium', sugar: 'less', split: 'one', slot: null, extras: { bella: 0, badam: 0, vade: 0, bun: 0, benne: 0 }, token: null, touched: false };
+
+  /* ---------- Time in Bengaluru ---------- */
+  const OPEN = [[6 * 60 + 30, 11 * 60 + 30], [16 * 60, 20 * 60 + 30]];
+  function istNow() {
+    const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+    const g = (t) => p.find((x) => x.type === t).value;
+    const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    return { day: days.indexOf(g('weekday')), min: (+g('hour') % 24) * 60 + +g('minute') };
+  }
+  const fmt = (m) => { m = ((m % 1440) + 1440) % 1440; const h = Math.floor(m / 60), mm = m % 60, h12 = ((h + 11) % 12) + 1; return `${h12}:${String(mm).padStart(2, '0')} ${h < 12 ? 'a.m.' : 'p.m.'}`; };
+  function nextOpening(day, min) {
+    for (let d = 0; d < 8; d++) {
+      const dd = (day + d) % 7; if (dd === 2) continue;
+      for (const [a, b] of OPEN) {
+        if (d === 0 && min >= b) continue;
+        if (d === 0 && min >= a) return { now: true, start: min, end: b, dayOffset: 0 };
+        return { now: false, start: a, end: b, dayOffset: d, day: dd };
+      }
+    }
+  }
+  const DAYNAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+  function buildSlots() {
+    const { day, min } = istNow();
+    const o = nextOpening(day, min);
+    const box = $('#slots');
+    const slots = [];
+    let when = '';
+    if (o.now) {
+      slots.push({ v: min + 4, label: 'In 4 minutes' });
+      let q = Math.ceil((min + 15) / 15) * 15;
+      while (slots.length < 3 && q <= o.end - 5) { slots.push({ v: q, label: fmt(q).replace(' a.m.', '').replace(' p.m.', '') }); q += 15; }
+      $('#openState').innerHTML = `<b>Open now</b><span class="nav__till">, till ${fmt(o.end)}</span>`;
+    } else {
+      when = o.dayOffset === 0 ? 'today' : o.dayOffset === 1 ? 'tomorrow' : DAYNAMES[o.day];
+      for (let i = 0; i < 3; i++) slots.push({ v: o.start + i * 15, label: fmt(o.start + i * 15).replace(' a.m.', '').replace(' p.m.', '') });
+      $('#openState').innerHTML = `<b>Closed</b><span class="nav__till">, opens ${fmt(o.start)} ${when}</span>`;
+    }
+    state.when = when; state.slots = slots;
+    $('#collectLegend').textContent = o.now ? 'Collect' : `Collect ${when}, ${o.start < 720 ? 'morning' : 'evening'}`;
+    box.innerHTML = slots.map((s, i) => `<label class="choice"><input type="radio" name="slot" value="${i}" ${i === 0 ? 'checked' : ''}><span class="num">${s.label}</span></label>`).join('');
+    state.slot = 0;
+    state.tokenSeed = o.now ? Math.max(1, Math.round((min - OPEN.find(([a, b]) => min >= a && min < b)[0]) / 2.6)) + 1 : 1;
+  }
+
+  /* ---------- Scene geometry: keep the live coffee on the photo's coffee ---------- */
+  const SCENES = {
+    one: { w: 1280, h: 720, focus: [394, 330], cups: [[389, 310, 133]] },
+    two: { w: 1280, h: 720, focus: [430, 330], cups: [[289, 333, 100], [568, 333, 100]] },
+  };
+  const photo = $('#photo');
+  function layoutScenes() {
+    const cw = photo.clientWidth, ch = photo.clientHeight;
+    const narrow = cw < 760;
+    for (const el of $$('.scene', photo)) {
+      const sc = SCENES[el.dataset.scene];
+      const s = Math.max(cw / sc.w, ch / sc.h);
+      const dw = sc.w * s, dh = sc.h * s;
+      const tx = narrow ? 0.5 : 0.31, ty = narrow ? 0.5 : 0.47;
+      let ox = cw * tx - sc.focus[0] * s; ox = Math.min(0, Math.max(cw - dw, ox));
+      let oy = ch * ty - sc.focus[1] * s; oy = Math.min(0, Math.max(ch - dh, oy));
+      el._geo = sc.cups.map(([x, y, r]) => ({ x: ox + x * s, y: oy + y * s, r: r * s }));
+      for (const img of $$('img', el)) img.style.objectPosition = `${ox}px ${oy}px`;
+      el._geo.forEach((g, i) => {
+        const now = el.querySelector(`.tint.now[data-cup="${i}"]`), next = el.querySelector(`.tint.next[data-cup="${i}"]`);
+        now.style.transition = 'none'; now.style.clipPath = `circle(${g.r}px at ${g.x}px ${g.y}px)`;
+        next.style.transition = 'none'; next.style.clipPath = `circle(0px at ${g.x}px ${g.y}px)`;
+        const rp = el.querySelector(`.ripple[data-cup="${i}"]`);
+        Object.assign(rp.style, { left: g.x + 'px', top: g.y + 'px', width: g.r * 2 + 'px', height: g.r * 2 + 'px' });
+      });
+    }
+  }
+  function buildTints() {
+    for (const el of $$('.scene', photo)) {
+      const sc = SCENES[el.dataset.scene];
+      const src = el.querySelector('.base').getAttribute('src');
+      sc.cups.forEach((_, i) => {
+        for (const cls of ['now', 'next']) {
+          const t = document.createElement('img');
+          t.src = src; t.alt = ''; t.setAttribute('aria-hidden', 'true'); t.className = `tint ${cls}`; t.dataset.cup = i;
+          t.style.filter = STRENGTH[state.strength].filter;
+          el.appendChild(t);
+        }
+        const r = document.createElement('span'); r.className = 'ripple'; r.dataset.cup = i; el.appendChild(r);
+      });
+    }
+  }
+
+  function pour(prev) {
+    const f = STRENGTH[state.strength].filter;
+    for (const el of $$('.scene', photo)) {
+      (el._geo || []).forEach((g, i) => {
+        const now = el.querySelector(`.tint.now[data-cup="${i}"]`), next = el.querySelector(`.tint.next[data-cup="${i}"]`);
+        const rp = el.querySelector(`.ripple[data-cup="${i}"]`);
+        if (reduce.matches || prev === state.strength) { now.style.filter = f; return; }
+        next.style.filter = f;
+        next.style.transition = 'none';
+        next.style.clipPath = `circle(0px at ${g.x}px ${g.y}px)`;
+        next.getBoundingClientRect();
+        next.style.transition = '';
+        next.style.clipPath = `circle(${g.r}px at ${g.x}px ${g.y}px)`;
+        rp.classList.remove('go'); void rp.offsetWidth; rp.classList.add('go');
+        clearTimeout(next._t);
+        next._t = setTimeout(() => { now.style.filter = f; next.style.transition = 'none'; next.style.clipPath = `circle(0px at ${g.x}px ${g.y}px)`; }, 800);
+      });
+    }
+  }
+
+  /* ---------- Render ---------- */
+  const total = () => PRICES.coffee + Object.entries(state.extras).reduce((s, [k, n]) => s + n * PRICES[k], 0);
+  const rupees = (n) => '₹' + n.toLocaleString('en-IN');
+  function coffeeLine() {
+    const parts = [state.strength[0].toUpperCase() + state.strength.slice(1), SUGAR[state.sugar]];
+    if (state.split === 'two') parts.push('by-two');
+    return parts.join(', ');
+  }
+  function extrasList() {
+    return Object.entries(state.extras).filter(([, n]) => n > 0).map(([k, n]) => ({ k, n, name: n > 1 ? NAMES[k][1] : NAMES[k][0], price: n * PRICES[k] }));
+  }
+  function render() {
+    $('#strengthHint').textContent = STRENGTH[state.strength].hint;
+    $('#splitHint').textContent = state.split === 'two' ? 'Two half tumblers, to share. Same ₹36.' : 'One full tumbler.';
+    const ex = extrasList();
+    $('#extras').innerHTML = ex.length ? `<ul>${ex.map((e) => `<li><span>${e.n > 1 ? e.n + ' ' : ''}${e.name}</span><span class="num">${rupees(e.price)}</span></li>`).join('')}</ul>` : '';
+    $('#total').textContent = rupees(total());
+    $('#dockTotal').textContent = rupees(total());
+    $('#dockSum').textContent = state.token ? `Token ${state.token}, collect ${slotText()}` : coffeeLine() + (ex.length ? ` + ${ex.reduce((s, e) => s + e.n, 0)} more` : '');
+    $('#dockBtn').firstChild.textContent = state.token ? 'See my token ' : 'Order a coffee, ';
+    $$('.cup').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.strength === state.strength)));
+    $$('input[name="strength"]').forEach((i) => (i.checked = i.value === state.strength));
+    for (const li of $$('.item[data-id]')) {
+      const id = li.dataset.id, n = state.extras[id], act = li.querySelector('.item__act');
+      const name = NAMES[id][0];
+      const html = n > 0
+        ? `<button class="add add--round" type="button" data-dec="${id}" aria-label="Remove one ${name}">−</button><span class="qty num" aria-label="${n} on your token">${n}</span><button class="add add--round" type="button" data-inc="${id}" aria-label="Add another ${name}">+</button>`
+        : `<button class="add" type="button" data-inc="${id}">Add to token</button>`;
+      if (act.dataset.n !== String(n)) {
+        const hadFocus = act.contains(document.activeElement) ? document.activeElement.dataset.inc ? 'inc' : 'dec' : null;
+        act.innerHTML = html; act.dataset.n = String(n);
+        if (hadFocus) (act.querySelector(`[data-${hadFocus}]`) || act.querySelector('button')).focus();
+      }
+    }
+    // scenes
+    const want = state.split === 'two' ? 'two' : 'one';
+    $$('.scene', photo).forEach((el) => (el.hidden = el.dataset.scene !== want));
+    updateDock();
+  }
+  const slotText = () => { const s = state.slots[state.slot]; return s.label.startsWith('In') ? 'in about 4 minutes' : `at ${fmt(s.v)}${state.when ? ' ' + state.when : ''}`; };
+
+  function setStrength(v, from) {
+    const prev = state.strength; state.strength = v; state.touched = true;
+    render(); pour(prev);
+    if (from === 'cups') announce(`${v[0].toUpperCase() + v.slice(1)} is on your token.`);
+  }
+  const announce = (t) => { const a = $('#announce'); a.textContent = ''; setTimeout(() => (a.textContent = t), 30); };
+
+  /* ---------- Events ---------- */
+  const form = $('#orderForm');
+  form.addEventListener('change', (e) => {
+    const { name, value } = e.target;
+    if (name === 'strength') return setStrength(value);
+    if (name === 'sugar') state.sugar = value;
+    if (name === 'split') state.split = value;
+    if (name === 'slot') state.slot = +value;
+    state.touched = true; render();
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    state.token = state.tokenSeed + Math.floor(Math.random() * 3);
+    const slip = $('#slip');
+    $('#tokenNo').textContent = state.token;
+    const ex = extrasList();
+    $('#tokenOrder').innerHTML = `Filter coffee: ${coffeeLine().toLowerCase()}.` + (ex.length ? `<br>Plus ${ex.map((x) => (x.n > 1 ? x.n + ' ' : '') + x.name.replace(/^[A-Z](?=[a-z])/, (c) => (x.k === 'vade' ? c : c.toLowerCase()))).join(', ').replace(/, ([^,]*)$/, ' and $1')}.` : '') + `<br>Total <span class="num">${rupees(total())}</span>.`;
+    $('#tokenWhen').textContent = `Collect ${slotText()}`;
+    slip.classList.add('is-printed');
+    slip.classList.remove('just-printed'); void slip.offsetWidth;
+    if (!reduce.matches) slip.classList.add('just-printed');
+    $('#token').focus({ preventScroll: true });
+    $('#mine').classList.add('on');
+    $('#mineText').innerHTML = `Your token is <strong class="num">${state.token}</strong>. Collect ${slotText()}.`;
+    render();
+  });
+  $('#changeOrder').addEventListener('click', () => {
+    $('#slip').classList.remove('is-printed', 'just-printed');
+    state.token = null; $('#mine').classList.remove('on');
+    render();
+    form.querySelector('input[name="strength"]:checked').focus();
+  });
+  $$('.cup').forEach((b) => b.addEventListener('click', () => setStrength(b.dataset.strength, 'cups')));
+  $('#board').addEventListener('click', (e) => {
+    const inc = e.target.closest('[data-inc]'), dec = e.target.closest('[data-dec]');
+    if (!inc && !dec) return;
+    const id = (inc || dec).dataset[inc ? 'inc' : 'dec'];
+    state.extras[id] = Math.max(0, Math.min(9, state.extras[id] + (inc ? 1 : -1)));
+    state.touched = true;
+    if (state.token) { $('#slip').classList.remove('is-printed'); state.token = null; $('#mine').classList.remove('on'); }
+    render();
+    announce(`${NAMES[id][0]}: ${state.extras[id]} on your token. Total ${rupees(total())}.`);
+  });
+
+  /* ---------- Dock: only when the slip is off-screen ---------- */
+  let slipVisible = true;
+  const mobile = matchMedia('(max-width: 820px)');
+  function updateDock() {
+    const dock = $('#dock');
+    const show = !slipVisible && (mobile.matches || state.touched || state.token);
+    dock.classList.toggle('show', !!show);
+    dock.setAttribute('aria-hidden', String(!show));
+    $('#dockBtn').tabIndex = show ? 0 : -1;
+  }
+  new IntersectionObserver(([en]) => { slipVisible = en.isIntersecting; updateDock(); }, { rootMargin: '0px 0px 96px 0px' }).observe($('#slip'));
+  $('#dockBtn').addEventListener('click', (e) => {
+    e.preventDefault();
+    $('#order').scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: mobile.matches ? 'start' : 'center' });
+    setTimeout(() => (state.token ? $('#token') : form.querySelector('input[name="strength"]:checked')).focus({ preventScroll: true }), reduce.matches ? 0 : 450);
+  });
+
+  buildSlots();
+  buildTints();
+  layoutScenes();
+  render();
+  for (const img of $$('.scene .base')) if (!img.complete) img.addEventListener('load', layoutScenes, { once: true });
+  new ResizeObserver(layoutScenes).observe(photo);
+  mobile.addEventListener('change', updateDock);
+})();
+</script>
+</body>
+</html>

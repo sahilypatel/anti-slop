@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sydney Zoo, Western Sydney: tickets and family day planning (unofficial concept)</title>
+<meta name="description" content="An unofficial concept redesign for Sydney Zoo in Bungarribee, Western Sydney. Plan a family day out and buy tickets.">
+<meta property="og:title" content="Sydney Zoo: the zoo at kid height (unofficial concept)">
+<meta property="og:image" content="giraffe.jpg">
+<meta name="theme-color" content="#F4C21A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F4C21A'/%3E%3Cg fill='%231F1C18'%3E%3Cpath transform='translate(20.5 44) scale(0.64)' d='M33.70 0L1.40 0L1.40-12.10L17.80-53.20L17.80-53.50L1.40-53.50L1.40-66L33.40-66L33.40-53.90L16.90-12.90L16.90-12.50L33.70-12.50'/%3E%3Crect x='11' y='50' width='42' height='3.5'/%3E%3Crect x='11' y='44' width='3.5' height='9.5'/%3E%3Crect x='49.5' y='44' width='3.5' height='9.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="giraffe.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* colour, named after sources on the Cumberland Plain */
+  --noon:     #FFFFFF;   /* base: white glare of a Western Sydney noon */
+  --ironbark: #1F1C18;   /* ink: ironbark trunk */
+  --bark:     #5B554C;   /* secondary text: grey box bark */
+  --wattle:   #F4C21A;   /* the one accent: golden wattle in flower */
+  --wattle-press: #E2B000;
+  --straw:    #EFEBE1;   /* dry summer grass, quiet surface */
+  --gum:      #6F7D67;   /* eucalyptus leaf, map only */
+  --rule:     rgb(31 28 24 / 0.14);
+
+  --font: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --step--1: 0.875rem;
+  --step-0:  clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1:  clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+  --step-2:  clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  --step-3:  clamp(2.5rem, 1.8rem + 2.6vw, 4.25rem);
+  --step-hero: clamp(3.3rem, 1.9rem + 5.6vw, 7.5rem);
+
+  --margin: clamp(20px, 4.4vw, 64px);
+  --gutter: clamp(16px, 2.2vw, 32px);
+  --section: clamp(80px, 6vw + 48px, 152px);
+  --max: 1360px;
+
+  --pill: 999px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 160ms;
+
+  /* the kid line */
+  --line: 2px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--noon); color: var(--ironbark); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; scroll-behavior: smooth; }
+body { margin: 0; font: 400 var(--step-0)/1.5 var(--font); font-optical-sizing: auto; font-kerning: normal; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { margin: 0; text-wrap: balance; font-optical-sizing: auto; }
+p { margin: 0; max-width: 62ch; text-wrap: pretty; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+::selection { background: var(--wattle); color: var(--ironbark); }
+:focus-visible { outline: 3px solid var(--ironbark); outline-offset: 3px; box-shadow: 0 0 0 6px var(--wattle); border-radius: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+.wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--margin); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* placeholders: never pass as fact */
+.tbc { font-weight: 400; font-stretch: 100%; white-space: nowrap; text-decoration: underline dotted 1.5px; text-underline-offset: 0.22em; text-decoration-color: rgb(31 28 24 / 0.55); }
+.price-tbc { display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border: 1.5px dashed rgb(31 28 24 / 0.5); border-radius: var(--pill); font: 450 0.9375rem/1 var(--font); font-stretch: 100%; letter-spacing: 0; white-space: nowrap; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: var(--pill); font: 650 1.0625rem/1 var(--font); font-stretch: 92%; text-decoration: none; letter-spacing: -0.005em; transition: background-color var(--t-fast) ease, transform var(--t-fast) ease; cursor: pointer; border: 0; }
+.btn:active { transform: translateY(1px); }
+.btn-wattle { background: var(--wattle); color: var(--ironbark); }
+.btn-wattle:hover { background: var(--wattle-press); text-decoration: none; }
+.btn-ink { background: var(--ironbark); color: var(--noon); }
+.btn-ink:hover { background: #3a342d; text-decoration: none; }
+.btn-ghost { min-height: 44px; padding: 0 18px; box-shadow: inset 0 0 0 1.5px var(--ironbark); color: var(--ironbark); background: transparent; font-size: 0.9375rem; }
+.btn-ghost:hover { background: var(--ironbark); color: var(--noon); text-decoration: none; }
+
+/* wordmark */
+.wm { display: block; height: 42px; width: auto; fill: currentColor; overflow: visible; }
+
+/* ---------- nav ---------- */
+.nav { position: absolute; inset: 0 0 auto 0; z-index: 5; }
+.nav .wrap { display: flex; align-items: center; gap: 28px; min-height: 84px; }
+.nav-brand { display: flex; align-items: baseline; gap: 14px; text-decoration: none; }
+.nav-brand small { font-size: 0.9375rem; font-weight: 500; white-space: nowrap; }
+.nav { color: var(--noon); }
+.nav .btn-ghost { box-shadow: inset 0 0 0 1.5px var(--noon); color: var(--noon); }
+.nav .btn-ghost:hover { background: var(--noon); color: var(--ironbark); }
+.nav-links { display: flex; gap: 28px; margin-left: auto; list-style: none; padding: 0; margin-block: 0; }
+.nav-links a { text-decoration: none; font-size: 0.9375rem; font-weight: 550; padding-block: 12px; }
+.nav-links a:hover { text-decoration: underline; }
+
+/* ---------- hero ---------- */
+.hero { position: relative; height: clamp(640px, 100svh, 1000px); overflow: hidden; background: #2b2a1c; color: var(--noon); display: flex; flex-direction: column; justify-content: flex-end; }
+.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
+.hero::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 180px; z-index: 2; pointer-events: none; background: linear-gradient(rgb(20 18 10 / 0.5), rgb(20 18 10 / 0)); }
+.hero-copy { position: relative; z-index: 3; width: 100%; padding-bottom: calc(min(100svh, 1000px) * 0.13); }
+.hero h1 { font-size: clamp(3.1rem, min(7.4vw, 11vh), 7rem); font-weight: 760; font-stretch: 78%; line-height: 0.92; letter-spacing: -0.016em; word-spacing: 0.04em; }
+.hero .lede { margin-top: 24px; font-size: var(--step-1); line-height: 1.35; font-weight: 500; max-width: 38ch; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 26px; }
+.hero-actions a.text { font-weight: 600; font-size: 1.0625rem; padding-block: 12px; }
+
+.kidline { position: absolute; left: 0; right: 0; height: 0; border-top: var(--line) solid var(--ironbark); z-index: 2; }
+.kidline::after { content: ""; position: absolute; left: var(--margin); top: -9px; height: 16px; border-left: var(--line) solid var(--ironbark); }
+.tag { position: absolute; left: calc(var(--margin) + 10px); top: 8px; background: var(--noon); color: var(--ironbark); padding: 7px 12px 8px; font-size: 0.9375rem; line-height: 1.25; font-weight: 500; max-width: 34ch; }
+.tag b { font-weight: 700; }
+/* hero: the line runs at camera height into the giraffe's eye, and stops short of its face */
+.hero .kidline { right: auto; border-color: var(--noon); }
+.hero .kidline::after { left: auto; right: 0; border-color: var(--noon); }
+.hero .kidline .tag { top: auto; bottom: 12px; left: max(var(--margin), calc((100vw - var(--max)) / 2 + var(--margin))); background: transparent; color: var(--noon); padding: 0; max-width: 30ch; font-size: 0.9375rem; }
+.credit { position: absolute; right: var(--margin); bottom: 14px; z-index: 2; margin: 0; font-size: 0.8125rem; color: var(--noon); opacity: 0.85; }
+
+/* ---------- lineup ---------- */
+.lineup { padding-block: var(--section) 72px; }
+.lineup-stage { position: relative; --m: 128px; }
+.lineup-head { position: absolute; left: 0; top: 0; z-index: 3; width: 33rem; padding: 0 32px 20px 0; background: var(--noon); }
+.lineup h2 { font-size: var(--step-3); font-weight: 740; font-stretch: 80%; line-height: 0.98; letter-spacing: -0.012em; word-spacing: 0.03em; }
+.lineup-head p { margin-top: 18px; color: var(--bark); }
+.ctrl { margin-top: 24px; display: grid; gap: 10px; max-width: 26rem; }
+.ctrl label { font-weight: 650; font-size: 1.0625rem; display: flex; justify-content: space-between; }
+.ctrl output { font-variant-numeric: tabular-nums; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer; margin: 0; }
+input[type=range]::-webkit-slider-runnable-track { height: 2px; background: var(--ironbark); }
+input[type=range]::-moz-range-track { height: 2px; background: var(--ironbark); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -12px; border-radius: 50%; background: var(--wattle); box-shadow: inset 0 0 0 2px var(--ironbark); }
+input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--wattle); border: 2px solid var(--ironbark); }
+.verdict { margin-top: 6px; font-size: 1.0625rem; font-weight: 500; min-height: 3em; }
+
+.chart-scroll { position: relative; }
+.chart { position: relative; height: calc(var(--m) * 5.15 + 64px); padding-bottom: 64px; }
+.ground { position: absolute; left: 0; right: 0; bottom: 64px; border-top: 1px solid var(--ironbark); }
+.metre { position: absolute; left: 0; right: 0; border-top: 1px solid var(--rule); }
+.metre span { position: absolute; right: 0; top: -0.75em; background: var(--noon); padding-left: 10px; font-size: var(--step--1); color: var(--bark); font-variant-numeric: tabular-nums; }
+.animals { position: absolute; left: 0; right: 64px; bottom: 0; display: flex; align-items: flex-end; justify-content: flex-end; gap: calc(var(--m) * 0.42); }
+.animal { margin: 0; display: flex; flex-direction: column; align-items: center; }
+.animal img { height: calc(var(--m) * var(--h)); width: auto; mix-blend-mode: multiply; margin-bottom: -1px; }
+.animal figcaption { height: 64px; padding-top: 12px; text-align: center; font-size: 0.9375rem; line-height: 1.25; font-weight: 650; white-space: nowrap; }
+.animal figcaption span { display: block; font-weight: 400; color: var(--bark); font-variant-numeric: tabular-nums; }
+.chart .kidline { bottom: calc(64px + var(--m) * var(--kid, 1.1)); z-index: 4; transition: bottom 60ms linear; }
+.chart .kidline::after { left: 0; }
+.chart .kidline .tag { left: 10px; top: auto; bottom: 8px; background: var(--ironbark); color: var(--noon); cursor: ns-resize; touch-action: none; user-select: none; }
+.lineup-note { margin-top: 28px; display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter); }
+.lineup-note p { grid-column: 1 / span 6; font-size: var(--step--1); color: var(--bark); }
+
+.lineup.go .animal { animation: settle 640ms var(--ease-out) both; animation-delay: calc(var(--i) * 55ms); }
+.lineup.go .chart .kidline { animation: draw 700ms var(--ease-out) 320ms both; }
+.lineup .animal, .lineup .chart .kidline { opacity: 0; }
+.lineup.go .animal, .lineup.go .chart .kidline, .lineup.static .animal, .lineup.static .chart .kidline { opacity: 1; }
+.lineup.done .animal, .lineup.done .chart .kidline { animation: none; opacity: 1; }
+@keyframes settle { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes draw { from { opacity: 1; clip-path: inset(-40px 100% -40px 0); } to { opacity: 1; clip-path: inset(-40px 0 -40px 0); } }
+
+/* ---------- tickets ---------- */
+.tickets { background: var(--wattle); padding-block: var(--section); }
+.tickets .wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter); align-items: start; }
+.tickets-copy { grid-column: 1 / span 5; position: sticky; top: 40px; }
+.tickets h2 { font-size: clamp(4rem, 2rem + 8vw, 9.5rem); font-weight: 760; font-stretch: 78%; line-height: 0.86; letter-spacing: -0.02em; margin-left: -0.04em; }
+.tickets-copy p { margin-top: 26px; font-size: var(--step-1); line-height: 1.4; max-width: 28ch; }
+.tickets-copy .btn { margin-top: 32px; }
+.tickets-copy small { display: block; margin-top: 16px; font-size: 0.9375rem; max-width: 34ch; }
+
+.frame { grid-column: 7 / span 6; }
+.doorframe { position: relative; height: calc(var(--fm) * 1.95); --fm: 230px; border-left: 3px solid var(--ironbark); margin-top: 8px; }
+.mark { position: absolute; left: -3px; right: 0; bottom: calc(var(--fm) * var(--at)); display: grid; grid-template-columns: 72px 1fr auto; align-items: end; column-gap: 18px; }
+.mark::before { content: ""; height: 0; border-top: 3px solid var(--ironbark); align-self: end; margin-bottom: 0; }
+.mark .who { font-size: var(--step-2); font-weight: 700; font-stretch: 85%; line-height: 1; letter-spacing: -0.01em; transform: translateY(0.18em); }
+.mark .who small { display: block; font-size: 0.9375rem; font-weight: 450; font-stretch: 100%; letter-spacing: 0; margin-top: 6px; }
+.mark .price { font-variant-numeric: tabular-nums; align-self: end; }
+.doorframe .floor { position: absolute; left: -3px; right: 0; bottom: 0; border-top: 1px solid var(--ironbark); }
+.doorframe .floor span { position: absolute; left: 12px; top: 8px; font-size: var(--step--1); }
+.others { margin-top: 64px; display: grid; gap: 0; }
+.others div { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-block: 16px; border-top: 1px solid rgb(31 28 24 / 0.25); }
+.others div:last-child { border-bottom: 1px solid rgb(31 28 24 / 0.25); }
+.others dt { font-weight: 650; font-size: var(--step-1); }
+.others dt small { display: block; font-weight: 400; font-size: 0.9375rem; }
+.others dd { margin: 0; font-weight: 650; font-size: var(--step-1); }
+
+/* ---------- from down here ---------- */
+.down { padding-block: 0 var(--section); }
+.down .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter); row-gap: 28px; }
+.down h2 { font-size: var(--step-3); font-weight: 740; font-stretch: 80%; line-height: 0.98; letter-spacing: -0.012em; word-spacing: 0.03em; }
+.shot { margin: 0; }
+.shot img { width: 100%; height: 100%; object-fit: cover; }
+.shot figcaption { margin-top: 14px; font-size: 1rem; line-height: 1.4; }
+.shot figcaption b { font-weight: 700; font-stretch: 85%; font-size: var(--step-1); display: block; letter-spacing: -0.005em; }
+.shot figcaption span { color: var(--bark); }
+.pano { position: relative; margin: 0 0 var(--gutter); }
+.pano > img { width: 100%; aspect-ratio: 16 / 9; max-height: 100svh; object-fit: cover; object-position: 50% 100%; }
+.pano-copy { position: absolute; inset: 0 0 auto 0; padding-top: clamp(48px, 6vw, 96px); color: var(--noon); }
+.pano-copy p { margin-top: 18px; max-width: 40ch; font-size: var(--step-1); line-height: 1.4; font-weight: 500; }
+.pano figcaption { position: absolute; left: 0; right: 0; bottom: 20px; }
+.pano figcaption span { display: inline-block; background: var(--noon); padding: 8px 12px 9px; font-size: 0.9375rem; }
+.s-roo { grid-column: 1 / span 7; }
+.s-roo .ph { aspect-ratio: 3 / 4; }
+.down-side { grid-column: 9 / span 4; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding-top: 48px; }
+.down-lede { font-size: var(--step-1); line-height: 1.4; font-weight: 500; }
+.s-meer .ph { aspect-ratio: 3 / 4; }
+.down-note { font-size: var(--step--1); color: var(--bark); }
+.ph { position: relative; overflow: hidden; background: var(--straw); }
+
+/* ---------- plan ---------- */
+.plan { padding-block: 0 var(--section); }
+.plan .top { display: flex; justify-content: space-between; align-items: end; gap: 32px; padding-top: 48px; border-top: 1px solid var(--ironbark); }
+.plan h2 { font-size: var(--step-3); font-weight: 740; font-stretch: 80%; line-height: 0.98; letter-spacing: -0.012em; word-spacing: 0.03em; }
+.plan .top p { color: var(--bark); max-width: 44ch; font-size: var(--step--1); }
+.plan .cols { margin-top: 56px; display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter); }
+.facts { grid-column: 1 / span 7; display: grid; grid-template-columns: 1fr 1fr; gap: 44px var(--gutter); align-content: start; }
+.facts h3 { font-size: var(--step-1); font-weight: 700; font-stretch: 88%; letter-spacing: -0.005em; line-height: 1.15; }
+.facts p { margin-top: 10px; }
+.facts .hot { grid-column: 1 / -1; background: var(--straw); padding: 28px 30px 30px; }
+.facts .hot h3 { font-size: var(--step-2); font-stretch: 82%; letter-spacing: -0.012em; }
+.map { grid-column: 9 / span 4; margin: 0; }
+.map svg { width: 100%; height: auto; display: block; background: var(--straw); }
+.map figcaption { margin-top: 14px; font-size: 1rem; }
+.map figcaption address { font-style: normal; font-weight: 650; font-size: var(--step-1); line-height: 1.3; margin-bottom: 6px; }
+.map figcaption span { color: var(--bark); font-size: var(--step--1); display: block; margin-top: 6px; }
+.closing { margin-top: 88px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; }
+.closing p { font-size: var(--step-2); font-weight: 700; font-stretch: 85%; letter-spacing: -0.01em; line-height: 1.1; }
+
+/* ---------- footer ---------- */
+.foot { background: var(--ironbark); color: #ECE8DF; padding-block: 72px 40px; }
+.foot .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter); }
+.foot .wm { height: 40px; color: var(--wattle); }
+.foot .ack { grid-column: 1 / span 6; font-size: var(--step-1); line-height: 1.4; max-width: 36ch; }
+.foot .ack p + p { margin-top: 20px; }
+.foot .disclaim { grid-column: 8 / span 5; font-size: 0.9375rem; line-height: 1.5; color: #CFC9BD; }
+.foot .disclaim p + p { margin-top: 12px; }
+.foot .disclaim strong { color: #ECE8DF; font-weight: 650; }
+.foot nav { grid-column: 1 / -1; margin-top: 56px; padding-top: 22px; border-top: 1px solid rgb(236 232 223 / 0.18); display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 0.9375rem; align-items: center; }
+.foot nav .wm { height: 28px; margin-right: auto; }
+.foot a:focus-visible { outline-color: var(--wattle); box-shadow: none; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+  .nav-links { display: none; }
+  .nav .btn-ghost { margin-left: auto; }
+  .hero-photo { object-position: 22% 50%; }
+  .hero .lede { max-width: 30ch; }
+  .lineup-stage { --m: 96px; }
+}
+@media (max-width: 860px) {
+  .tickets-copy, .frame { grid-column: 1 / -1; position: static; }
+  .frame { margin-top: 48px; }
+  .down .grid > * { grid-column: 1 / -1 !important; grid-row: auto !important; }
+  .s-meer { max-width: 70%; }
+  .facts, .map { grid-column: 1 / -1; }
+  .map { margin-top: 24px; }
+  .foot .ack, .foot .disclaim { grid-column: 1 / -1; }
+  .foot .disclaim { margin-top: 32px; }
+}
+@media (max-width: 700px) {
+  .nav .wrap { min-height: 64px; gap: 12px; }
+  .wm { height: 32px; }
+  .nav-brand small { display: none; }
+  .nav .btn-ghost { min-height: 44px; padding: 0 16px; }
+  .nav { color: var(--ironbark); }
+  .nav .btn-ghost { box-shadow: inset 0 0 0 1.5px var(--ironbark); color: var(--ironbark); }
+  .hero { display: block; height: auto; background: var(--noon); color: var(--ironbark); overflow: visible; }
+  .hero::before { display: none; }
+  .hero-copy { padding-top: 92px; padding-bottom: 28px; }
+  .hero h1 { font-size: clamp(3rem, 13.4vw, 4rem); }
+  .hero .lede { margin-top: 16px; font-size: 1.1875rem; }
+  .hero-actions { margin-top: 22px; }
+  .hero-media { position: relative; aspect-ratio: 1 / 1; overflow: hidden; }
+  .hero-photo { object-position: 78% 50%; }
+  .hero .kidline .tag { font-size: 0.9375rem; left: 16px; }
+  .hero .tag .long { display: none; }
+  .hero .credit { bottom: 10px; right: 12px; font-size: 0.75rem; }
+  .hero-note { display: block !important; }
+  .lineup-head { position: static; width: auto; padding: 0; }
+  .chart-scroll { overflow-x: auto; margin-inline: calc(var(--margin) * -1); padding-inline: var(--margin); margin-top: 36px; scrollbar-width: thin; }
+  .lineup-stage { --m: 62px; }
+  .chart { width: 660px; }
+  .animals { justify-content: flex-start; right: 56px; }
+  .lineup-note p { grid-column: 1 / -1; }
+  .scroll-hint { display: block !important; }
+  .doorframe { --fm: 190px; }
+  .mark { grid-template-columns: 34px 1fr auto; column-gap: 12px; }
+  .others div { flex-direction: column; gap: 4px; }
+  .facts { grid-template-columns: 1fr; gap: 32px; }
+  .facts .hot { padding: 22px; }
+  .chart .kidline .tag { left: auto; right: 64px; }
+  .plan .top { flex-direction: column; align-items: start; }
+  .s-meer { max-width: none; }
+  .pano { display: flex; flex-direction: column; padding-top: 72px; }
+  .pano-copy { position: static; order: -1; padding-block: 0 24px; width: 100%; }
+  .down-lede, .down-side .s-meer, .down-note { grid-column: 1 / -1; }
+  .pano > img { aspect-ratio: 4 / 3; object-position: 78% 50%; }
+  .pano-copy { color: var(--ironbark); }
+  .pano figcaption { position: static; margin-top: 12px; }
+  .pano figcaption span { padding: 0; }
+  .down-side { display: contents; }
+  .down-lede { order: -1; }
+  .foot nav .wm { width: 100%; margin-bottom: 8px; }
+}
+@media (min-width: 701px) {
+  .hero-media { position: absolute; inset: 0; }
+}
+.scroll-hint { display: none; margin-top: 14px; font-size: var(--step--1); color: var(--bark); }
+.hero-note { display: none; margin: 12px var(--margin) 0; font-size: 0.9375rem; color: var(--bark); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+  .lineup .animal, .lineup .chart .kidline { opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="wordmark" viewBox="-1 -70 380 100" overflow="visible">
+      <rect x="0" y="23" width="376" height="3.2"/><rect x="0" y="13" width="3.2" height="13.2"/><rect x="372.8" y="13" width="3.2" height="13.2"/>
+      <path d="M20.80 1.20Q15.10 1.20 11-0.50Q6.90-2.200 4.50-5.45Q2.10-8.70 1.55-13.25Q1-17.80 2.50-23.50L16.70-25.40Q16.10-21.60 16.20-18.05Q16.30-14.50 17.40-12.25Q18.50-10 21-10Q22.20-10 23.05-10.60Q23.90-11.20 24.35-12.40Q24.80-13.60 24.80-15.50Q24.80-19.20 23.25-21.85Q21.70-24.50 19.30-26.50Q16.90-28.50 14.40-30.20Q12.200-31.80 9.90-33.65Q7.60-35.50 5.70-37.85Q3.80-40.20 2.65-43.20Q1.50-46.20 1.50-50.10Q1.50-55.20 3.70-59.05Q5.90-62.90 10.15-65.05Q14.40-67.20 20.40-67.20Q27.20-67.20 31.55-64.50Q35.90-61.80 37.75-56.75Q39.60-51.70 38.80-44.70L24.90-42.90Q25.20-45.30 25.15-47.55Q25.10-49.80 24.60-51.60Q24.10-53.40 23.05-54.45Q22-55.50 20.40-55.50Q19.30-55.50 18.45-54.90Q17.60-54.30 17.15-53.25Q16.70-52.20 16.70-50.70Q16.70-48.20 17.90-46.35Q19.10-44.50 21.05-43.05Q23-41.60 25.10-40.20Q28-38.30 30.70-36.15Q33.40-34 35.55-31.30Q37.70-28.60 38.95-25.10Q40.20-21.60 40.20-17Q40.20-11.80 38.25-7.65Q36.30-3.50 32.05-1.15Q27.80 1.20 20.80 1.20M57.10 14.30Q53.80 14.30 50.75 13.65Q47.70 13 45.15 11.85Q42.60 10.70 40.70 9.30L45-4.30Q47.10-1.60 49.85-0.25Q52.60 1.10 56 1.10Q59.70 1.10 62.05-0.65Q64.40-2.40 65.65-6.05Q66.90-9.70 67.20-15.50L67.60-22L66.10-22Q66.30-15 64.75-10.80Q63.20-6.60 60.45-4.80Q57.70-3 54.30-3Q50.40-3 47.90-5.25Q45.40-7.50 44.20-12.10Q43-16.70 43-23.90L43-52.80L58.40-52.80L58.40-27.40Q58.40-21.80 59-19.30Q59.60-16.80 61.40-16.80Q62.60-16.80 63.30-17.80Q64-18.80 64.30-20.65Q64.60-22.50 64.70-25.10Q64.80-27.70 64.80-31L64.80-52.80L80.10-52.80L80.10-17Q80.10-15 79.90-11.25Q79.70-7.50 78.65-3.15Q77.60 1.20 75.15 5.20Q72.70 9.20 68.35 11.75Q64 14.30 57.10 14.30M97.40 1.20Q92.80 1.20 89.65-2.10Q86.50-5.40 84.90-11.60Q83.30-17.80 83.30-26.30Q83.30-35.80 85.10-41.90Q86.90-48 89.85-50.90Q92.80-53.80 96.40-53.80Q99.60-53.80 101.75-51.70Q103.90-49.60 105.25-45.65Q106.60-41.70 107.30-36.10L108.30-36.10Q107.70-39.50 107.25-42.70Q106.80-45.90 106.50-48.75Q106.20-51.60 106.20-54L106.20-68L121.60-68L121.60 0L108.40 0L108.40-15.10L107.60-15.10Q107.10-8.90 105.75-5.30Q104.40-1.70 102.30-0.25Q100.20 1.20 97.40 1.20M102.20-10.40Q103.20-10.40 103.95-11.50Q104.70-12.60 105.20-14.45Q105.70-16.30 105.95-18.60Q106.20-20.90 106.20-23.30L106.20-25.40Q106.20-28 106-30.30Q105.80-32.60 105.45-34.50Q105.10-36.40 104.60-37.75Q104.10-39.10 103.50-39.80Q102.90-40.50 102.10-40.50Q101.10-40.50 100.40-38.95Q99.70-37.40 99.35-34.05Q99-30.70 99-25.40Q99-20.70 99.30-17.30Q99.60-13.90 100.30-12.15Q101-10.40 102.20-10.40M140.80 0L125.40 0L125.40-52.80L138.60-52.80L138.60-34.30L139.40-34.30Q139.40-41.60 140.80-45.90Q142.20-50.20 144.80-52.10Q147.40-54 151-54Q157.20-54 160-48.95Q162.80-43.90 162.80-33L162.80 0L147.30 0L147.30-28.80Q147.30-34.40 146.75-36.90Q146.20-39.40 144.40-39.40Q142.60-39.40 141.85-37.30Q141.10-35.20 140.95-31.80Q140.80-28.40 140.80-24.40L140.80 0M185.60 1.20Q179.80 1.20 176-0.70Q172.20-2.60 170-6.10Q167.80-9.60 166.90-14.50Q166-19.40 166-25.30Q166-30.90 166.85-36Q167.70-41.10 169.80-45.20Q171.90-49.30 175.60-51.65Q179.30-54 185.10-54Q190.40-54 194-52Q197.60-50 199.65-46.20Q201.70-42.40 202.30-37.05Q202.90-31.70 202-25.10L181.40-24.30Q181.60-17.30 182.40-14.10Q183.40-10.20 185.60-10.20Q186.80-10.20 187.45-11.15Q188.10-12.10 188.35-13.65Q188.60-15.20 188.60-17.15Q188.60-19.10 188.40-21.10L202.50-19.80Q203.20-16.30 202.85-12.60Q202.50-8.90 200.70-5.75Q198.90-2.60 195.25-0.70Q191.60 1.20 185.60 1.20M181.50-31.50L188-31.80Q188-33.90 188-35.60Q187.90-38.90 187.20-40.45Q186.50-42 185.10-42Q183.60-42 182.80-40.25Q182-38.50 181.70-35.30Q181.50-33.60 181.50-31.50M220.20 14.30Q216.90 14.30 213.85 13.65Q210.80 13 208.25 11.85Q205.70 10.70 203.80 9.30L208.10-4.30Q210.20-1.60 212.95-0.25Q215.70 1.10 219.10 1.10Q222.80 1.10 225.15-0.65Q227.50-2.40 228.75-6.05Q230-9.70 230.30-15.50L230.70-22L229.20-22Q229.40-15 227.85-10.80Q226.30-6.60 223.55-4.80Q220.80-3 217.40-3Q213.50-3 211-5.25Q208.50-7.50 207.30-12.10Q206.10-16.70 206.10-23.90L206.10-52.80L221.50-52.80L221.50-27.40Q221.50-21.80 222.10-19.30Q222.70-16.80 224.50-16.80Q225.70-16.80 226.40-17.80Q227.10-18.80 227.40-20.65Q227.70-22.50 227.80-25.10Q227.90-27.70 227.90-31L227.90-52.80L243.20-52.80L243.20-17Q243.20-15 243-11.25Q242.80-7.50 241.75-3.15Q240.70 1.20 238.25 5.20Q235.80 9.20 231.45 11.750Q227.10 14.30 220.20 14.30M293.90 0L261.60 0L261.60-12.10L278-53.20L278-53.50L261.60-53.50L261.60-66L293.60-66L293.60-53.90L277.10-12.90L277.10-12.50L293.90-12.50L293.90 0M315.30 1.20Q308.60 1.20 304.50-2Q300.40-5.20 298.55-11.30Q296.70-17.40 296.70-26.20Q296.70-36 298.80-42.15Q300.90-48.30 305.10-51.15Q309.30-54 315.50-54Q322.30-54 326.45-51.15Q330.60-48.30 332.50-42.30Q334.40-36.30 334.40-26.60Q334.40-16.90 332.30-10.75Q330.20-4.60 326-1.70Q321.80 1.20 315.30 1.20M315.50-9.90Q316.80-9.90 317.50-11.40Q318.20-12.90 318.50-16.30Q318.80-19.70 318.80-25.40Q318.80-31.90 318.50-35.70Q318.20-39.50 317.50-41.15Q316.80-42.80 315.50-42.80Q314.20-42.80 313.50-41.15Q312.80-39.50 312.55-35.65Q312.30-31.80 312.30-25.20Q312.30-16.70 312.95-13.30Q313.60-9.90 315.50-9.90M355.80 1.20Q349.10 1.20 345-2Q340.90-5.20 339.05-11.30Q337.20-17.40 337.20-26.20Q337.20-36 339.30-42.15Q341.40-48.30 345.60-51.15Q349.80-54 356-54Q362.80-54 366.95-51.15Q371.10-48.30 373-42.30Q374.90-36.30 374.90-26.60Q374.90-16.90 372.80-10.75Q370.70-4.60 366.50-1.70Q362.30 1.20 355.80 1.20M356-9.90Q357.30-9.90 358-11.40Q358.70-12.90 359-16.30Q359.30-19.70 359.30-25.40Q359.30-31.90 359-35.70Q358.70-39.50 358-41.15Q357.30-42.800 356-42.80Q354.70-42.80 354-41.15Q353.30-39.50 353.05-35.65Q352.80-31.80 352.80-25.20Q352.80-16.70 353.45-13.30Q354.10-9.90 356-9.90"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="nav-brand" href="#top" aria-label="Sydney Zoo (concept identity), home">
+      <svg class="wm" viewBox="-1 -70 380 100" aria-hidden="true"><use href="#wordmark"/></svg>
+      <small>Western Sydney</small>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#how-tall">How tall?</a></li>
+      <li><a href="#animals">Animals</a></li>
+      <li><a href="#plan">Plan your day</a></li>
+    </ul>
+    <a class="btn btn-ghost" href="#tickets">Tickets</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-copy">
+      <h1 id="hero-title">The zoo at<br> kid height.</h1>
+      <p class="lede">Sydney Zoo is in Bungarribee, Western Sydney. Plan a family day out and buy your tickets before you go.</p>
+      <div class="hero-actions">
+        <a class="btn btn-wattle" href="#tickets">Buy tickets</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img class="hero-photo" src="giraffe.jpg" width="1920" height="1080" alt="A giraffe bending its long neck down over a timber rail until its head is level with a child’s eyes, lit by low golden sun." fetchpriority="high">
+      <div class="kidline" id="hero-line" style="top:36.5%; width:48%">
+        <p class="tag"><b>1 metre</b><span class="long">: a five-year-old’s eye level. Here, the giraffe came down to meet it.</span></p>
+      </div>
+      <p class="credit">Illustrative image, generated for this concept</p>
+    </div>
+    <p class="hero-note">The white line is 1 metre up: a five-year-old’s eye level. Here, the giraffe came down to meet it.</p>
+  </section>
+
+  <section class="lineup" id="how-tall" aria-labelledby="lineup-title">
+    <div class="wrap">
+      <div class="lineup-stage">
+        <div class="lineup-head">
+          <h2 id="lineup-title">Who’s taller than your kid?</h2>
+          <p>Slide to your child’s height. The animals stand at true size against each other, and against them.</p>
+          <div class="ctrl">
+            <label for="kid">Your kid’s height <output id="kid-out" for="kid" class="num">110 cm</output></label>
+            <input id="kid" type="range" min="60" max="180" step="1" value="110" aria-describedby="verdict">
+            <p class="verdict" id="verdict" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="chart-scroll" tabindex="0" aria-label="Height chart: meerkat, koala, lioness, red kangaroo and giraffe, drawn to scale">
+          <div class="chart" id="chart">
+            <div class="metre" style="bottom:calc(64px + var(--m) * 1)"><span>1 m</span></div>
+            <div class="metre" style="bottom:calc(64px + var(--m) * 2)"><span>2 m</span></div>
+            <div class="metre" style="bottom:calc(64px + var(--m) * 3)"><span>3 m</span></div>
+            <div class="metre" style="bottom:calc(64px + var(--m) * 4)"><span>4 m</span></div>
+            <div class="metre" style="bottom:calc(64px + var(--m) * 5)"><span>5 m</span></div>
+            <div class="ground"></div>
+            <div class="animals">
+              <figure class="animal" style="--h:0.3;--i:0"><img src="cut-meerkat.jpg" width="590" height="904" alt="Meerkat standing on its hind legs" loading="lazy"><figcaption>Meerkat<span>about 0.3 m</span></figcaption></figure>
+              <figure class="animal" style="--h:0.55;--i:1"><img src="cut-koala.jpg" width="655" height="735" alt="Koala sitting upright" loading="lazy"><figcaption>Koala<span>0.55 m, sitting</span></figcaption></figure>
+              <figure class="animal" style="--h:1.1;--i:2"><img src="cut-lioness.jpg" width="970" height="656" alt="Lioness standing side-on" loading="lazy"><figcaption>Lioness<span>about 1.1 m</span></figcaption></figure>
+              <figure class="animal" style="--h:1.6;--i:3"><img src="cut-kangaroo.jpg" width="613" height="953" alt="Red kangaroo standing upright" loading="lazy"><figcaption>Red kangaroo<span>about 1.6 m</span></figcaption></figure>
+              <figure class="animal" style="--h:4.8;--i:4"><img src="cut-giraffe.jpg" width="596" height="769" alt="Giraffe standing side-on, head raised" loading="lazy"><figcaption>Giraffe<span>about 4.8 m</span></figcaption></figure>
+            </div>
+            <div class="kidline" id="kid-line">
+              <span class="tag" id="kid-tag" aria-hidden="true">Your kid, 110 cm</span>
+            </div>
+          </div>
+        </div>
+        <p class="scroll-hint">Swipe back for the smaller animals.</p>
+      </div>
+      <div class="lineup-note">
+        <p>Heights are rough figures for a typical adult animal, to the top of the head (the koala sitting, the kangaroo standing up tall). These five are chosen for illustration: they are not Sydney Zoo’s animal list, so check what’s on before you promise anyone a koala. Images are generated illustrations.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tickets" id="tickets" aria-labelledby="tickets-title">
+    <div class="wrap">
+      <div class="tickets-copy">
+        <h2 id="tickets-title">Tickets</h2>
+        <p>Priced by who’s coming, from the tallest to the littlest. Book online before you leave home.</p>
+        <a class="btn btn-ink" href="https://www.sydneyzoo.com" rel="noopener">Buy tickets at sydneyzoo.com</a>
+        <small>Concept only: prices and age bands are still to come. Real prices are on Sydney Zoo’s own site.</small>
+      </div>
+      <div class="frame">
+        <div class="doorframe" role="list" aria-label="Ticket types">
+          <div class="mark" role="listitem" style="--at:1.6"><p class="who">Grown-ups<small>Age band <span class="tbc">to come</span></small></p><p class="price"><span class="price-tbc">Price to come</span></p></div>
+          <div class="mark" role="listitem" style="--at:1.0"><p class="who">Kids<small>Age band <span class="tbc">to come</span></small></p><p class="price"><span class="price-tbc">Price to come</span></p></div>
+          <div class="mark" role="listitem" style="--at:0.62"><p class="who">Little ones<small>Age band <span class="tbc">to come</span></small></p><p class="price"><span class="price-tbc">Price to come</span></p></div>
+          <div class="floor"><span>Marks at rough eye height, like pencil lines on a kitchen door frame</span></div>
+        </div>
+        <dl class="others">
+          <div><dt>Family<small>Two grown-ups and two kids</small></dt><dd><span class="price-tbc">Price to come</span></dd></div>
+          <div><dt>Concession<small>Who qualifies: <span class="tbc">to come</span></small></dt><dd><span class="price-tbc">Price to come</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="down" id="animals" aria-labelledby="down-title">
+    <figure class="pano">
+      <img src="lioness-wide.jpg" width="1920" height="1080" alt="A lioness lying in long golden grass, head turned to the left, rim-lit by low afternoon sun, seen from about a child’s eye height." loading="lazy">
+      <div class="wrap pano-copy">
+        <h2 id="down-title">From down here</h2>
+      </div>
+      <figcaption class="wrap"><span><b>Nearly eye to eye.</b> Lying in the grass, a lioness’s eyes sit about where a five-year-old’s do.</span></figcaption>
+    </figure>
+    <div class="wrap grid">
+      <figure class="shot s-roo">
+        <div class="ph"><img src="kangaroo.jpg" width="1152" height="1536" alt="A grey kangaroo sitting back on its haunches in leaf litter under pale-barked gums, paw raised mid-groom, lit from behind by low sun." loading="lazy"></div>
+        <figcaption><b>Mid-groom.</b><span>Sitting back on its tail, a grey kangaroo is about a five-year-old’s height. Standing up, it isn’t.</span></figcaption>
+      </figure>
+      <div class="down-side">
+        <p class="down-lede">Every picture on this page is framed from about one metre up, where a five-year-old sees things. Some animals you look up to. Some look you in the eye. A few you crouch for.</p>
+        <figure class="shot s-meer">
+          <div class="ph"><img src="meerkat.jpg" width="1152" height="1536" alt="Through a low viewing window, a meerkat stands up on a sand mound keeping watch while another digs below." loading="lazy"></div>
+          <figcaption><b>On sentry.</b><span>A meerkat on lookout is shorter than a school bag. Best seen from down low, at the glass.</span></figcaption>
+        </figure>
+        <p class="down-note">These are generated illustrations made for this concept, not photographs of Sydney Zoo’s animals.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="plan" id="plan" aria-labelledby="plan-title">
+    <div class="wrap">
+      <div class="top">
+        <h2 id="plan-title">Plan your day</h2>
+        <p>Anything <span class="tbc">dotted like this</span> is still to come: a detail this concept doesn’t know. Check sydneyzoo.com before you leave.</p>
+      </div>
+      <div class="cols">
+        <div class="facts">
+          <div>
+            <h3>Opening hours</h3>
+            <p>Days and hours: <span class="tbc">to come</span>. Last entry: <span class="tbc">to come</span>.</p>
+          </div>
+          <div>
+            <h3>Prams and wheelchairs</h3>
+            <p>Pram hire, wheelchair access and parent rooms: <span class="tbc">details to come</span>.</p>
+          </div>
+          <div class="hot">
+            <h3>It’s hotter out here than at the beach</h3>
+            <p>Summer days in Western Sydney often run several degrees warmer than the coast. Bring hats, sunscreen and a refillable bottle, and see the open paddocks in the morning.</p>
+          </div>
+          <div>
+            <h3>Food and drink</h3>
+            <p>Cafés, picnic spots, and whether you can bring your own lunch: <span class="tbc">details to come</span>.</p>
+          </div>
+          <div id="getting-here">
+            <h3>Getting here</h3>
+            <p>By car from the city, head west towards Blacktown. Parking: <span class="tbc">to come</span>. Nearest station and bus: <span class="tbc">to come</span>.</p>
+          </div>
+        </div>
+        <figure class="map">
+          <svg viewBox="0 0 400 300" role="img" aria-labelledby="map-t">
+            <title id="map-t">Schematic map: Sydney Zoo at Bungarribee, about 35 kilometres west of the Sydney CBD, past Parramatta.</title>
+            <rect x="0" y="0" width="400" height="300" fill="#EFEBE1"/>
+            <path d="M96 24 C 92 80, 110 120, 100 170 S 96 230, 104 290" fill="none" stroke="#6F7D67" stroke-width="34" opacity="0.3"/>
+            <path d="M44 150 L 168 152 C 220 154, 250 168, 300 172 L 352 176" fill="none" stroke="#1F1C18" stroke-width="3"/>
+            <path d="M352 176 L 384 168" fill="none" stroke="#1F1C18" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/>
+            <circle cx="352" cy="176" r="6" fill="#1F1C18"/>
+            <text x="352" y="204" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="15" font-weight="600" fill="#1F1C18">Sydney CBD</text>
+            <circle cx="236" cy="163" r="4.5" fill="#FFFFFF" stroke="#1F1C18" stroke-width="2.5"/>
+            <text x="236" y="190" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" fill="#1F1C18">Parramatta</text>
+            <circle cx="120" cy="104" r="4.5" fill="#FFFFFF" stroke="#1F1C18" stroke-width="2.5"/>
+            <text x="120" y="88" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" fill="#1F1C18">Blacktown</text>
+            <rect x="92" y="134" width="20" height="20" fill="#F4C21A" stroke="#1F1C18" stroke-width="2.5"/>
+            <text x="102" y="182" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="15" font-weight="700" fill="#1F1C18">Sydney Zoo</text>
+            <text x="126" y="230" font-family="Bricolage Grotesque, sans-serif" font-size="13" fill="#4A5444">Western Sydney Parklands</text>
+            <path d="M112 252 L 352 252" stroke="#1F1C18" stroke-width="1.5"/>
+            <path d="M112 246 L112 258 M352 246 L352 258" stroke="#1F1C18" stroke-width="1.5"/>
+            <text x="232" y="276" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="600" fill="#1F1C18">about 35 km</text>
+          </svg>
+          <figcaption>
+            <address>Great Western Highway<br>Bungarribee NSW 2767</address>
+            In the Western Sydney Parklands, about 35 km west of the Sydney CBD.
+            <span>Schematic, not to scale.</span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="closing">
+        <p>Book before you get in the car.</p>
+        <a class="btn btn-wattle" href="#tickets">Buy tickets</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap grid">
+    <div class="ack">
+      <p>Sydney Zoo is on Darug Country. This concept acknowledges the Darug people, the Traditional Custodians of the land, and pays respect to Elders past and present.</p>
+    </div>
+    <div class="disclaim">
+      <p><strong>This is an unofficial concept redesign.</strong> It is not made, endorsed or approved by Sydney Zoo. The wordmark is a concept identity, not Sydney Zoo’s logo.</p>
+      <p>All animal images are generated illustrations. Prices, opening hours, age bands, facilities, transport and the animal list are placeholders. For real tickets and times, visit <a href="https://www.sydneyzoo.com" rel="noopener">sydneyzoo.com</a>.</p>
+    </div>
+    <nav aria-label="Footer">
+      <svg class="wm" viewBox="-1 -70 380 100" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Sydney Zoo concept wordmark"><use href="#wordmark"/></svg>
+      <a href="#how-tall">How tall?</a>
+      <a href="#tickets">Tickets</a>
+      <a href="#animals">From down here</a>
+      <a href="#plan">Plan your day</a>
+      <a href="#getting-here">Getting here</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // Hero: the camera was at 1 m, so the line sits at the giraffe's eye (image space) and stops short of its face.
+  const img = document.querySelector('.hero-photo');
+  const line = document.getElementById('hero-line');
+  const EYE_Y = 0.365, FACE_X = 0.495;
+  function placeLine() {
+    const box = img.getBoundingClientRect();
+    const [px, py] = getComputedStyle(img).objectPosition.split(' ').map((v) => parseFloat(v) / 100);
+    const scale = Math.max(box.width / 16, box.height / 9);
+    const w = 16 * scale, h = 9 * scale;
+    line.style.top = ((box.height - h) * py + h * EYE_Y) + 'px';
+    line.style.width = Math.max(0, (box.width - w) * px + w * FACE_X) + 'px';
+  }
+  addEventListener('resize', placeLine);
+  img.complete ? placeLine() : img.addEventListener('load', placeLine);
+  placeLine();
+
+  // Lineup: kid height slider + drag
+  const range = document.getElementById('kid');
+  const out = document.getElementById('kid-out');
+  const tag = document.getElementById('kid-tag');
+  const chart = document.getElementById('chart');
+  const verdict = document.getElementById('verdict');
+  const animals = [['a meerkat', 30], ['a koala', 55], ['a lioness', 110], ['a red kangaroo', 160], ['a giraffe', 480]];
+  const list = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  function update(cm) {
+    cm = Math.round(Math.min(180, Math.max(60, cm)));
+    range.value = cm;
+    chart.style.setProperty('--kid', cm / 100);
+    out.textContent = cm + '\u00a0cm';
+    tag.textContent = 'Your kid, ' + cm + '\u00a0cm';
+    const taller = animals.filter(([, h]) => cm > h + 3).map(([n]) => n);
+    const same = animals.filter(([, h]) => Math.abs(cm - h) <= 3).map(([n]) => n);
+    const shorter = animals.filter(([, h]) => cm < h - 3).map(([n]) => n);
+    const parts = [];
+    if (taller.length) parts.push('taller than ' + list(taller));
+    if (same.length) parts.push('about as tall as ' + list(same));
+    if (shorter.length) parts.push('shorter than ' + list(shorter));
+    const joined = parts.length === 1 ? parts[0] : parts.slice(0, -1).join(', ') + ', but ' + parts[parts.length - 1];
+    verdict.textContent = 'At ' + cm + '\u00a0cm, they’re ' + joined + '.';
+  }
+  range.addEventListener('input', () => update(+range.value));
+  let dragging = false;
+  const fromPointer = (e) => {
+    const r = chart.getBoundingClientRect();
+    const m = parseFloat(getComputedStyle(chart).getPropertyValue('--m')) || 128;
+    update((r.bottom - 64 - e.clientY) / m * 100);
+  };
+  tag.addEventListener('pointerdown', (e) => { dragging = true; tag.setPointerCapture(e.pointerId); });
+  tag.addEventListener('pointermove', (e) => { if (dragging) fromPointer(e); });
+  tag.addEventListener('pointerup', () => { dragging = false; });
+  update(110);
+  const sc = document.querySelector('.chart-scroll');
+  if (sc.scrollWidth > sc.clientWidth) sc.scrollLeft = sc.scrollWidth;
+
+  // The one orchestrated moment: animals settle onto the ground line.
+  const sec = document.querySelector('.lineup');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { sec.classList.add('static'); return; }
+  const io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { sec.classList.add('go'); io.disconnect(); setTimeout(() => sec.classList.add('done'), 1200); } }); }, { threshold: 0.35 });
+  io.observe(sec.querySelector('.chart'));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarn: carbon fiber glasses with one gold line</title>
+<meta name="description" content="Designer glasses cut from carbon fiber, with one thin layer of gold aramid inside. Four frames, made to your prescription.">
+<meta property="og:title" content="Tarn: carbon fiber glasses">
+<meta property="og:description" content="Black carbon, one gold line. Designer glasses cut from carbon fiber.">
+<meta property="og:image" content="hero-fell.jpg">
+<meta name="theme-color" content="#E6E8EB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141619'/%3E%3Crect y='10' width='32' height='3' fill='%23E3B023'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="hero-fell.jpg" media="(min-width: 861px)">
+<style>
+:root {
+  /* colour, named after where it was sampled */
+  --tooling: #E6E8EB;      /* bead-blasted aluminium plate */
+  --tooling-shade: #D7DADE;
+  --carbon: #141619;       /* raw carbon */
+  --resin: #4A4F55;        /* secondary text, 7:1 on tooling */
+  --plate: #C5CAD0;        /* hairlines */
+  --aramid: #E3B023;       /* the gold ply */
+  --sheen: #9BA3AB;
+
+  --wide: 125%;
+  --cond: 75%;
+  --f: "Mona Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --t-ins: 0.75rem;                                  /* 12 inscription */
+  --t-small: 0.875rem;                               /* 14 */
+  --t-body: 1.0625rem;                               /* 17 */
+  --t-lede: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem); /* 19-22 */
+  --t-h3: clamp(1.5rem, 1.2rem + 1vw, 2rem);         /* 24-32 */
+  --t-h2: clamp(1.875rem, 1.2rem + 2.2vw, 3rem);     /* 30-48 */
+  --t-h1: clamp(2.375rem, 1.2rem + 3.9vw, 4.75rem);  /* 38-76 */
+
+  --margin: clamp(24px, 4.4vw, 64px);
+  --gutter: clamp(16px, 2.2vw, 32px);
+  --section: clamp(88px, 6vw + 48px, 160px);
+  --max: 1376px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--tooling); color: var(--carbon); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; scroll-behavior: smooth; }
+body { margin: 0; font: 400 var(--t-body)/1.55 var(--f); font-stretch: 100%; font-kerning: normal; overflow-x: hidden; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { margin: 0; font-weight: 380; font-stretch: var(--wide); text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+a:hover { text-decoration-color: var(--aramid); }
+::selection { background: var(--aramid); color: var(--carbon); }
+:focus-visible { outline: 2px solid var(--carbon); outline-offset: 3px; box-shadow: 0 0 0 5px var(--aramid); border-radius: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wrap { max-width: calc(var(--max) + 2 * var(--margin)); margin: 0 auto; padding: 0 var(--margin); }
+
+/* inscription voice: the laser print inside a temple */
+.ins { font-stretch: var(--cond); font-weight: 540; font-size: var(--t-ins); letter-spacing: 0.07em; text-transform: uppercase; line-height: 1.2; }
+.size { white-space: nowrap; }
+.bx { display: inline-block; width: 0.6em; height: 0.6em; border: 1px solid currentColor; margin: 0 0.14em; vertical-align: -0.02em; }
+
+/* button */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 30px; border-radius: 999px; border: 0; background: var(--carbon); color: var(--tooling); font: 500 var(--t-body)/1 var(--f); font-stretch: 112%; text-decoration: none; cursor: pointer; transition: background-color 160ms var(--ease-out); }
+.btn:hover { background: #2B2F34; }
+.btn:active { background: #000; }
+.btn:disabled { background: var(--sheen); cursor: default; }
+.btn--line { background: transparent; color: var(--carbon); box-shadow: inset 0 0 0 1px var(--carbon); }
+.btn--line:hover { background: var(--carbon); color: var(--tooling); }
+
+/* wordmark */
+.mark { display: block; height: auto; overflow: visible; }
+
+/* ---------- nav ---------- */
+.nav { position: absolute; inset: 0 0 auto 0; z-index: 5; }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+.lockup { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+.lockup .mark { width: 92px; }
+.lockup span { font-size: var(--t-small); color: var(--resin); font-stretch: 100%; padding-left: 14px; border-left: 1px solid var(--plate); line-height: 1.1; }
+.nav ul { display: flex; gap: clamp(20px, 2.6vw, 40px); list-style: none; margin: 0; padding: 0; font-size: var(--t-small); }
+.nav ul a { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.lockup { min-height: 44px; }
+.nav ul a:hover { text-decoration: underline; text-decoration-color: var(--aramid); text-decoration-thickness: 2px; }
+
+/* ---------- hero ---------- */
+.hero { position: relative; height: min(100svh, 980px); min-height: 680px; overflow: hidden; background: #CDD0D5; }
+.hero picture, .hero__img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero__img { object-fit: cover; object-position: 62% 55%; }
+.hero__copy { position: relative; z-index: 2; padding-top: clamp(150px, 19vh, 210px); }
+.hero h1 { font-size: var(--t-h1); line-height: 0.98; letter-spacing: -0.032em; font-weight: 360; display: inline-block; }
+.hero h1 .l { display: block; }
+.lede { font-size: var(--t-lede); line-height: 1.38; max-width: 31ch; margin-top: 30px; }
+.hero .btn { margin-top: 34px; }
+.hero__caption { position: absolute; z-index: 2; right: var(--margin); bottom: 36px; text-align: right; color: var(--carbon); }
+.hero__caption b { font-weight: 500; font-stretch: 112%; font-size: var(--t-body); display: block; margin-bottom: 4px; }
+.hero__caption .ins { color: var(--resin); font-size: 0.8125rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 .l, .lede, .hero .btn { animation: rise 640ms var(--ease-out) both; }
+  .hero h1 .l:nth-of-type(2) { animation-delay: 60ms; }
+  .lede { animation-delay: 120ms; }
+  .hero .btn { animation-delay: 170ms; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+}
+
+/* ---------- edge macro ---------- */
+.edge { background: var(--carbon); }
+.edge figure { margin: 0; }
+.edge img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; max-height: 92vh; }
+.edge__text { background: var(--tooling); padding: clamp(48px, 5vw, 80px) 0 var(--section); }
+.edge__grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); align-items: start; }
+.edge__grid h2 { grid-column: 1 / span 5; font-size: var(--t-h2); line-height: 1.04; letter-spacing: -0.022em; }
+.edge__body { grid-column: 7 / span 5; display: grid; gap: 18px; }
+.edge__body p:first-child { font-size: var(--t-lede); line-height: 1.42; }
+.edge__body p { max-width: 52ch; }
+.edge__body .note { color: var(--resin); font-size: var(--t-small); }
+
+/* ---------- frames index ---------- */
+.frames { padding-bottom: var(--section); }
+.frames__grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); align-items: start; border-top: 1px solid var(--plate); padding-top: 64px; }
+.frames__side { grid-column: 9 / span 4; }
+.frames__head h2 { font-size: var(--t-h2); line-height: 1; letter-spacing: -0.022em; }
+.frames__head p { max-width: 40ch; color: var(--resin); margin: 18px 0 40px; }
+.viewer { grid-column: 1 / span 7; position: sticky; top: 32px; margin: 0; }
+.viewer__stage { position: relative; aspect-ratio: 4 / 3; background: #C9CCD2; overflow: hidden; }
+.viewer__stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 280ms var(--ease-move); }
+.viewer__stage img.is-on { opacity: 1; }
+.viewer figcaption { display: flex; justify-content: space-between; margin-top: 14px; color: var(--resin); }
+.list { list-style: none; margin: 0; padding: 0; }
+.row { border-bottom: 1px solid var(--plate); }
+.row:first-child { border-top: 1px solid var(--carbon); }
+.row__btn { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; width: 100%; padding: 26px 0 24px; cursor: pointer; position: relative; }
+.row__btn::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--aramid); transform: scaleX(0); transform-origin: left; transition: transform 300ms var(--ease-out); }
+.row__btn[aria-pressed="true"]::after { transform: scaleX(1); }
+.row__btn:focus-visible { outline: 2px solid var(--carbon); outline-offset: 4px; }
+.row__name { font-size: var(--t-h3); font-stretch: var(--wide); font-weight: 400; letter-spacing: -0.02em; line-height: 1; transition: color 160ms; }
+.row__btn:not([aria-pressed="true"]) .row__name { color: var(--resin); }
+.row__btn:hover .row__name { color: var(--carbon); }
+.row__shape { align-self: end; color: var(--resin); font-size: var(--t-small); }
+.row__line { grid-column: 1 / -1; font-size: var(--t-small); color: var(--resin); max-width: 40ch; }
+.row__meta { grid-column: 1 / -1; display: flex; gap: 18px; color: var(--carbon); margin-top: 4px; }
+.row__img, .row__add { display: none; }
+.buy { margin-top: 32px; display: grid; gap: 14px; justify-items: start; }
+.buy p { color: var(--resin); font-size: var(--t-small); max-width: 40ch; }
+
+/* ---------- weave swatch ---------- */
+.weave { padding-bottom: var(--section); }
+.swatch { position: relative; height: clamp(560px, 50vw, 740px); background: #0D0E10; touch-action: pan-y; cursor: crosshair; overflow: hidden; }
+.swatch canvas, .swatch img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+.swatch img { display: none; }
+.swatch.no-gl img { display: block; }
+.swatch::after { content: ""; position: absolute; inset: 0; pointer-events: none; background:
+  linear-gradient(0deg, rgba(10, 11, 13, 0.7) 0, rgba(10, 11, 13, 0) 90px),
+  linear-gradient(160deg, rgba(10, 11, 13, 0.88) 0%, rgba(10, 11, 13, 0.62) 32%, rgba(10, 11, 13, 0) 56%); }
+.weave__copy { position: relative; z-index: 2; padding-top: clamp(56px, 6vw, 96px); pointer-events: none; color: #E6E8EB; }
+.weave__copy h2 { font-size: var(--t-h2); line-height: 1.04; letter-spacing: -0.022em; max-width: 14ch; }
+.weave__copy p { margin-top: 20px; max-width: 40ch; color: #C3C9CF; }
+.swatch__hint { position: absolute; z-index: 2; left: var(--margin); bottom: 22px; color: #C7CCD2; pointer-events: none; }
+.section-strip { height: 44px; background:
+  linear-gradient(to bottom, transparent 27.3%, var(--aramid) 27.3%, var(--aramid) 36.4%, transparent 36.4%),
+  repeating-linear-gradient(to bottom, #1A1C20 0 3.6px, #22252A 3.6px 4px);
+}
+.strip-cap { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; color: var(--resin); }
+
+/* ---------- fit ---------- */
+.fit { padding: var(--section) 0; background: var(--tooling-shade); }
+.fit h2 { font-size: var(--t-h2); line-height: 1.04; letter-spacing: -0.022em; max-width: 18ch; }
+.fit__lede { font-size: var(--t-lede); margin-top: 20px; max-width: 46ch; }
+.drawings { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); margin-top: 64px; align-items: start; }
+.drawing--temple svg { margin-top: clamp(40px, 5vw, 80px); }
+.drawing { margin: 0; }
+.drawing--front { grid-column: 1 / span 5; }
+.drawing--temple { grid-column: 7 / span 6; }
+.drawing svg { width: 100%; height: auto; display: block; overflow: visible; }
+.drawing text { font-family: var(--f); font-stretch: 100%; }
+.drawing figcaption { margin-top: 28px; border-top: 1px solid var(--plate); }
+.notes { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 14px; }
+.notes li { display: grid; grid-template-columns: 3.4rem 1fr; gap: 12px; max-width: 46ch; }
+.notes b { font-weight: 500; font-stretch: var(--wide); font-size: var(--t-body); }
+.notes span { color: var(--resin); }
+.notes strong { color: var(--carbon); font-weight: 600; }
+.fit__kit { margin-top: 56px; display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; }
+.fit__kit p { max-width: 52ch; }
+
+/* ---------- order ---------- */
+.order { padding: var(--section) 0; }
+.order__grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); align-items: end; }
+.order figure { grid-column: 1 / span 6; margin: 0; }
+.order figure img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.order figcaption { margin-top: 12px; color: var(--resin); }
+.order__text { grid-column: 8 / span 5; padding-bottom: 8px; }
+.order__text h2 { font-size: var(--t-h2); line-height: 1.04; letter-spacing: -0.022em; }
+.order__text p { margin-top: 20px; max-width: 46ch; }
+.order__text .prices { font-size: var(--t-lede); line-height: 1.45; }
+.order__text .btn { margin-top: 36px; }
+
+/* ---------- footer ---------- */
+.foot { border-top: 1px solid var(--plate); padding: 56px 0 40px; font-size: var(--t-small); color: var(--resin); }
+.foot__grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: 32px; }
+.foot .mark { width: 120px; grid-column: 1 / span 3; }
+.foot address { font-style: normal; grid-column: 4 / span 3; }
+.foot ul { list-style: none; margin: -12px 0 0; padding: 0; grid-column: 7 / span 2; display: grid; }
+.foot ul a { display: inline-flex; align-items: center; min-height: 44px; }
+.foot .concept { grid-column: 9 / span 4; }
+
+/* ---------- mobile ---------- */
+@media (max-width: 860px) {
+  .nav { position: static; }
+  .nav .wrap { height: 64px; }
+  .nav ul li:not(.bag-li) { display: none; }
+  .lockup .mark { width: 76px; }
+  .lockup span { font-size: 0.8125rem; padding-left: 12px; }
+  .hero { height: auto; min-height: 0; background: var(--tooling); }
+  .hero picture { position: relative; display: block; height: auto; }
+  .hero__img { position: relative; height: auto; aspect-ratio: 5 / 4; object-position: 50% 52%; }
+  .hero__copy { padding-top: 20px; padding-bottom: 26px; }
+  .hero h1 { font-stretch: 112%; letter-spacing: -0.03em; }
+  .lede { margin-top: 18px; font-size: 1.125rem; }
+  .hero .btn { margin-top: 22px; width: 100%; }
+  .hero__caption { position: static; text-align: left; padding: 14px var(--margin) 0; display: flex; justify-content: space-between; align-items: baseline; }
+  .hero__caption b { margin: 0; }
+  .edge img { aspect-ratio: 4 / 3; object-position: 30% 50%; }
+  .edge__grid h2, .edge__body { grid-column: 1 / -1; }
+  .edge__body { margin-top: 22px; }
+  .frames__grid { padding-top: 40px; }
+  .frames__head p { margin: 14px 0 28px; }
+  .viewer, .buy { display: none; }
+  .frames__side { grid-column: 1 / -1; }
+  .row:first-child { border-top: 0; }
+  .row { padding-bottom: 36px; border-bottom: 0; }
+  .row__img { display: block; grid-column: 1 / -1; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 16px; }
+  .row__btn { padding: 0; cursor: default; }
+  .row__btn::after { display: none; }
+  .row__btn .row__name { color: var(--carbon) !important; }
+  .row__add { display: inline-flex; margin-top: 18px; width: 100%; }
+  .swatch { height: 640px; }
+  .swatch::after { background:
+    linear-gradient(0deg, rgba(10, 11, 13, 0.75) 0, rgba(10, 11, 13, 0) 90px),
+    linear-gradient(180deg, rgba(10, 11, 13, 0.93) 0%, rgba(10, 11, 13, 0.9) 47%, rgba(10, 11, 13, 0) 68%); }
+  .weave__copy { padding-top: 48px; }
+  .strip-cap { flex-direction: column; gap: 4px; }
+  .drawings { margin-top: 40px; row-gap: 40px; }
+  .drawing--front, .drawing--temple { grid-column: 1 / -1; }
+  .order figure, .order__text { grid-column: 1 / -1; }
+  .order__text { margin-top: 36px; }
+  .order__text .btn { width: 100%; }
+  .foot .mark, .foot address, .foot ul, .foot .concept { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="tarn-clip"><rect x="0" y="0" width="460" height="100"/></clipPath>
+    <g id="tarn-letters" fill="none" stroke-width="16" stroke-miterlimit="10">
+      <path d="M0 8H104M52 8V100"/>
+      <path d="M124 112L179 -12L234 112M141 70H217"/>
+      <path d="M262 0V100M254 8H311A27 27 0 0 1 311 62H262M299 62L345 106"/>
+      <path d="M376 110V0L452 100V-10"/>
+    </g>
+    <mask id="tarn-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="460" height="100">
+      <use href="#tarn-letters" stroke="#fff"/>
+    </mask>
+    <g id="tarn">
+      <g clip-path="url(#tarn-clip)">
+        <use href="#tarn-letters" stroke="#141619"/>
+        <rect x="0" y="29" width="460" height="6" fill="#E3B023" mask="url(#tarn-mask)"/>
+      </g>
+    </g>
+  </defs>
+</svg>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="lockup" href="#top" aria-label="Tarn, carbon fiber eyewear, home">
+      <svg class="mark" viewBox="0 0 460 100" aria-hidden="true"><use href="#tarn"/></svg>
+      <span>Carbon fiber<br>eyewear</span>
+    </a>
+    <ul>
+      <li><a href="#frames">Frames</a></li>
+      <li><a href="#material">Material</a></li>
+      <li><a href="#fit">Fit</a></li>
+      <li class="bag-li"><a href="#frames" class="bag">Bag (<span id="bag-count">0</span>)</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="hero">
+    <div class="wrap hero__copy">
+      <h1><span class="l">Black carbon,</span><span class="l">one gold line.</span></h1>
+      <p class="lede">Designer glasses cut from carbon fiber, with one thin layer of gold fiber inside. You only see it at the edge.</p>
+      <a class="btn" href="#frames">Choose a frame</a>
+    </div>
+    <picture>
+      <source media="(max-width: 860px)" srcset="hero-fell-close.jpg">
+      <img class="hero__img" src="hero-fell.jpg" width="1280" height="720" alt="Round Tarn glasses in black woven carbon fiber lying open on a pale grey metal plate, a thin gold line visible along the edge of the rims." fetchpriority="high">
+    </picture>
+    <p class="hero__caption"><b>Fell, round frame, £420</b><span class="ins"><span class="sr">Lens 47 mm, bridge 21 mm, temple 145 mm.</span><span aria-hidden="true">47<i class="bx"></i>21 145</span></span></p>
+  </header>
+
+  <section class="edge" id="material" aria-labelledby="edge-h">
+    <figure>
+      <img src="edge-macro.jpg" width="1280" height="720" loading="lazy" alt="Extreme close-up of a Tarn frame's cut edge: black carbon layers with one bright gold layer running through them, the woven carbon face above.">
+    </figure>
+    <div class="edge__text">
+      <div class="wrap edge__grid">
+        <h2 id="edge-h">The gold is a layer of aramid, pressed inside the carbon</h2>
+        <div class="edge__body">
+          <p>Each front is pressed from eleven sheets of carbon fiber cloth, cured under heat, then milled out of the solid plate. The fourth sheet from the front is aramid, the golden fiber woven into bulletproof vests.</p>
+          <p>Carbon is stiff and light but brittle. Aramid bends without breaking. One sheet of it inside makes the front much harder to snap, and the cut edge is the only place it shows. Tilt them by a window and it flashes.</p>
+          <p class="note">Front 4&nbsp;mm thick. Hinges and temples in grade&nbsp;5 titanium.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="frames" id="frames" aria-labelledby="frames-h">
+    <div class="wrap">
+      <div class="frames__grid">
+        <figure class="viewer" aria-live="polite">
+          <div class="viewer__stage">
+            <img src="frame-fell.jpg" width="1152" height="864" alt="Fell: round frame with a flat bridge and slim titanium temples, front view" class="is-on" data-frame="fell">
+            <img src="frame-scree.jpg" width="1152" height="864" alt="Scree: thin rectangular carbon front on fine wire temples with adjustable nose pads, front view" loading="lazy" data-frame="scree">
+            <img src="frame-ghyll.jpg" width="1152" height="864" alt="Ghyll: thick soft-square carbon front with a saddle bridge and wide tapered temples, front view" loading="lazy" data-frame="ghyll">
+            <img src="frame-pike.jpg" width="1152" height="864" alt="Pike: D-shaped frame with a keyhole bridge and two rivets at each hinge, front view" loading="lazy" data-frame="pike">
+          </div>
+          <figcaption><span id="viewer-name">Fell, front</span><span>Same plate, same light, four builds</span></figcaption>
+        </figure>
+
+        <div class="frames__side">
+        <div class="frames__head">
+          <h2 id="frames-h">Choose a frame</h2>
+          <p>Four shapes, one material. Every frame is £420, made to order in our Kendal workshop and posted in about three weeks.</p>
+        </div>
+        <ul class="list">
+          <li class="row">
+            <button class="row__btn" type="button" aria-pressed="true" data-frame="fell" data-name="Fell">
+              <img class="row__img" src="frame-fell.jpg" width="1152" height="864" loading="lazy" alt="Fell: round frame with a flat bridge and slim titanium temples, front view">
+              <span class="row__name">Fell</span><span class="row__shape">Round</span>
+              <span class="row__line">The round one, on slim titanium temples. Suits narrow and long faces.</span>
+              <span class="row__meta ins"><span class="sr">Lens 47, bridge 21, temple 145 mm.</span><span aria-hidden="true">47<i class="bx"></i>21 145</span><span>14 g</span><span>£420</span></span>
+            </button>
+            <button class="btn btn--line row__add" type="button" data-add="Fell">Add Fell to bag</button>
+          </li>
+          <li class="row">
+            <button class="row__btn" type="button" aria-pressed="false" data-frame="scree" data-name="Scree">
+              <img class="row__img" src="frame-scree.jpg" width="1152" height="864" loading="lazy" alt="Scree: thin rectangular carbon front on fine wire temples with adjustable nose pads, front view">
+              <span class="row__name">Scree</span><span class="row__shape">Slim rectangle</span>
+              <span class="row__line">A thin front on wire temples, with nose pads. Sits low under a heavy brow.</span>
+              <span class="row__meta ins"><span class="sr">Lens 53, bridge 17, temple 145 mm.</span><span aria-hidden="true">53<i class="bx"></i>17 145</span><span>15 g</span><span>£420</span></span>
+            </button>
+            <button class="btn btn--line row__add" type="button" data-add="Scree">Add Scree to bag</button>
+          </li>
+          <li class="row">
+            <button class="row__btn" type="button" aria-pressed="false" data-frame="ghyll" data-name="Ghyll">
+              <img class="row__img" src="frame-ghyll.jpg" width="1152" height="864" loading="lazy" alt="Ghyll: thick soft-square carbon front with a saddle bridge and wide tapered temples, front view">
+              <span class="row__name">Ghyll</span><span class="row__shape">Soft square</span>
+              <span class="row__line">The thickest front, with a saddle bridge and wide temples. For wider faces.</span>
+              <span class="row__meta ins"><span class="sr">Lens 50, bridge 20, temple 148 mm.</span><span aria-hidden="true">50<i class="bx"></i>20 148</span><span>16 g</span><span>£420</span></span>
+            </button>
+            <button class="btn btn--line row__add" type="button" data-add="Ghyll">Add Ghyll to bag</button>
+          </li>
+          <li class="row">
+            <button class="row__btn" type="button" aria-pressed="false" data-frame="pike" data-name="Pike">
+              <img class="row__img" src="frame-pike.jpg" width="1152" height="864" loading="lazy" alt="Pike: D-shaped frame with a keyhole bridge and two rivets at each hinge, front view">
+              <span class="row__name">Pike</span><span class="row__shape">D-shape</span>
+              <span class="row__line">Flat top, deep bottom, keyhole bridge. Room for varifocal lenses.</span>
+              <span class="row__meta ins"><span class="sr">Lens 48, bridge 21, temple 145 mm.</span><span aria-hidden="true">48<i class="bx"></i>21 145</span><span>14 g</span><span>£420</span></span>
+            </button>
+            <button class="btn btn--line row__add" type="button" data-add="Pike">Add Pike to bag</button>
+          </li>
+        </ul>
+        <div class="buy">
+          <button class="btn" type="button" id="add-main">Add Fell to bag</button>
+          <p>Lenses are chosen at checkout. Returns within 30 days, lenses included.</p>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="weave" aria-labelledby="weave-h">
+    <div class="swatch" id="swatch">
+      <canvas id="weave" aria-label="Interactive rendering of plain-weave carbon fiber. Moving the pointer moves the light." role="img"></canvas>
+      <img src="edge-macro.jpg" alt="" width="1280" height="720">
+      <div class="wrap weave__copy">
+        <h2 id="weave-h">Move the light across it</h2>
+        <p>Each square is one bundle of 3,000 carbon filaments, each about a tenth the width of a hair. Half the bundles run across and half run down, so as the light moves they trade places. Your frames look different by a window than under a lamp.</p>
+      </div>
+      <p class="swatch__hint ins" id="swatch-hint">Move the pointer or drag to move the light</p>
+    </div>
+    <div class="section-strip" role="img" aria-label="Section through a Tarn front: eleven black carbon layers with the fourth layer in gold aramid."></div>
+    <div class="wrap strip-cap ins">
+      <span>Above: plain-weave carbon, rendered live in your browser</span>
+      <span>Below: the edge of a front, drawn large. Eleven sheets; the fourth is aramid</span>
+    </div>
+  </section>
+
+  <section class="fit" id="fit" aria-labelledby="fit-h">
+    <div class="wrap">
+      <h2 id="fit-h">Your size is already printed inside your glasses</h2>
+      <p class="fit__lede">Look inside the left arm of a pair that fits you. You’ll find three numbers, something like <span class="size">47<i class="bx"></i>21&nbsp;145</span>.</p>
+
+      <div class="drawings">
+        <figure class="drawing drawing--front">
+          <svg viewBox="-74 -50 148 86" fill="none" stroke="#141619" aria-hidden="true">
+            <g stroke-width="0.55">
+              <path d="M-9.2 -13 A28 28 0 1 0 -6.45 -5 Q0 -9.5 6.45 -5 A28 28 0 1 0 9.2 -13 Z"/>
+              <circle cx="-34" cy="0" r="23.5"/>
+              <circle cx="34" cy="0" r="23.5"/>
+              <path d="M-62 -9 H-67 V-3 H-62.6 M62 -9 H67 V-3 H62.6"/>
+            </g>
+            <g stroke-width="0.3">
+              <path d="M-57.5 -26 V-44 M-10.5 -26 V-44 M10.5 -26 V-44" stroke-dasharray="1 1.2"/>
+              <path d="M-57.5 -39 H-10.5 M-57.5 -41 V-37 M-10.5 -41 V-37 M10.5 -41 V-37 M-10.5 -39 H10.5"/>
+            </g>
+            <g stroke="none" fill="#141619" font-size="5.2" font-weight="500" text-anchor="middle">
+              <text x="-34" y="-41.5">47</text>
+              <text x="0" y="-41.5">21</text>
+            </g>
+          </svg>
+          <figcaption>
+            <ul class="notes">
+              <li><b>47</b><span><strong>Lens width.</strong> One lens, edge to edge, in millimetres. Within 2&nbsp;mm of yours will feel the same.</span></li>
+              <li><b>21</b><span><strong>Bridge.</strong> The gap between the lenses, where the frame sits on your nose.</span></li>
+            </ul>
+          </figcaption>
+        </figure>
+        <figure class="drawing drawing--temple">
+          <svg viewBox="-8 -24 162 60" fill="none" stroke="#141619" aria-hidden="true">
+            <path d="M0 0 H116 C124 0 129 3 133 10 C136.5 16 140 20.5 146 21.5" stroke-width="0.9"/>
+            <path d="M-4.5 -2.5 H0 V2.5 H-4.5 Z" stroke-width="0.55"/>
+            <g stroke-width="0.3">
+              <path d="M0 -6 V-16 M146 -6 V-16" stroke-dasharray="1 1.2"/>
+              <path d="M0 -12 H146 M0 -14 V-10 M146 -14 V-10"/>
+              <path d="M104 5.5 H146" stroke-dasharray="1 1.2"/>
+            </g>
+            <g stroke="none" fill="#141619" font-size="5.2" font-weight="500" text-anchor="middle">
+              <text x="73" y="-14.5">145</text>
+            </g>
+            <text x="104" y="12" stroke="none" fill="#4A4F55" font-size="3.6">Titanium tip</text>
+          </svg>
+          <figcaption>
+            <ul class="notes">
+              <li><b>145</b><span><strong>Temple.</strong> The arm, hinge to tip. Carbon can’t be heated and bent like acetate, so our arms end in titanium that any optician can bend to fit.</span></li>
+            </ul>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="fit__kit">
+        <a class="btn btn--line" href="#fit-kit" id="fit-kit">Ask for a fitting set</a>
+        <p>No pair to check? We post four paper fronts printed at true size, free, so you can hold each shape up to a mirror.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="order" aria-labelledby="order-h">
+    <div class="wrap order__grid">
+      <figure>
+        <img src="fitting-bench.jpg" width="864" height="1152" loading="lazy" alt="Hands at a pale grey workbench tightening the hinge screw of a round Fell frame; the gold line shows along the cut edge of both rims. Illustrative, generated image.">
+        <figcaption class="ins">Fell, final fitting at the bench. Illustrative image, generated.</figcaption>
+      </figure>
+      <div class="order__text">
+        <h2 id="order-h">Made to your prescription</h2>
+        <p>Add your prescription at checkout, or send it later from your optician. We fit the lenses in Kendal and post the finished pair.</p>
+        <p class="prices">Single vision from £95. Varifocal from £245. Sun lenses from £80, in grey or green.</p>
+        <a class="btn" href="#frames">Choose a frame</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <svg class="mark" viewBox="0 0 460 100" role="img" aria-label="Tarn"><use href="#tarn"/></svg>
+    <address>Tarn Optical<br>Workshop and fittings by appointment<br>Kendal, Cumbria</address>
+    <ul>
+      <li><a href="#fit">Sizes</a></li>
+      <li><a href="#frames">Returns</a></li>
+      <li><a href="#material">Care</a></li>
+    </ul>
+    <p class="concept">Tarn is a design concept. The brand, frames, weights, prices, workshop and fitting set are invented, and every photograph is a generated image.</p>
+  </div>
+</footer>
+
+<script>
+// frame index
+(() => {
+  const rows = [...document.querySelectorAll('.row__btn')];
+  const imgs = [...document.querySelectorAll('.viewer__stage img')];
+  const name = document.getElementById('viewer-name');
+  const add = document.getElementById('add-main');
+  const bag = document.getElementById('bag-count');
+  let chosen = rows[0];
+  const show = (btn) => {
+    imgs.forEach(i => i.classList.toggle('is-on', i.dataset.frame === btn.dataset.frame));
+    name.textContent = btn.dataset.name + ', front';
+  };
+  rows.forEach(btn => {
+    btn.addEventListener('mouseenter', () => show(btn));
+    btn.addEventListener('mouseleave', () => show(chosen));
+    btn.addEventListener('click', () => {
+      chosen = btn;
+      rows.forEach(r => r.setAttribute('aria-pressed', r === btn ? 'true' : 'false'));
+      show(btn);
+      add.textContent = 'Add ' + btn.dataset.name + ' to bag';
+    });
+  });
+  const added = (el, label) => {
+    bag.textContent = +bag.textContent + 1;
+    el.textContent = label + ' added. Lenses next.';
+    el.disabled = true;
+    setTimeout(() => { el.disabled = false; el.textContent = 'Add ' + label + ' to bag'; }, 2200);
+  };
+  add.addEventListener('click', () => added(add, chosen.dataset.name));
+  document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => added(b, b.dataset.add)));
+  document.getElementById('fit-kit').addEventListener('click', e => { e.preventDefault(); e.currentTarget.textContent = 'Fitting set requested (concept)'; });
+})();
+
+// carbon weave swatch: plain weave, Kajiya-Kay fibre highlights, one low light
+(() => {
+  const wrap = document.getElementById('swatch');
+  const cv = document.getElementById('weave');
+  const gl = cv.getContext('webgl', { antialias: false, alpha: false });
+  if (!gl) { wrap.classList.add('no-gl'); return; }
+
+  const vs = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
+  const fs = `
+  precision highp float;
+  uniform vec2 uRes; uniform vec3 uLight; uniform float uTow; uniform float uTime;
+  float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  void main(){
+    vec2 px = gl_FragCoord.xy;
+    float asp = uRes.x / uRes.y;
+    vec2 uv = px / uTow + vec2(0.5, 0.25);
+    vec2 cell = floor(uv); vec2 f = fract(uv);
+    float warp = mod(cell.x + cell.y, 2.0);
+    float a = warp > 0.5 ? f.x : f.y;
+    float b = warp > 0.5 ? f.y : f.x;
+    // tow wanders a little so the grid isn't machine-perfect
+    b += 0.025 * sin(a * 3.1 + hash(cell) * 6.28);
+    float g = 0.035;
+    float bb = clamp((b - 0.5) / (0.5 - g), -1.0, 1.0);
+    float across = bb;
+    float q = max(1.0 - bb * bb, 0.0);
+    float hA = pow(q, 0.22);
+    float dhA = -0.44 * bb * pow(max(q, 0.02), -0.78);
+    float aa = a * 2.0 - 1.0;
+    float hL = 0.78 + 0.22 * cos(aa * 2.3);
+    float dhL = -0.22 * 2.3 * sin(aa * 2.3) * 2.0;
+    float h = hA * hL;
+    float k = 0.075;
+    float dAlong = hA * dhL * k;
+    float dAcross = clamp(hL * dhA / (0.5 - g), -4.0, 4.0) * k;
+    vec2 grad = warp > 0.5 ? vec2(dAlong, dAcross) : vec2(dAcross, dAlong);
+    vec3 N = normalize(vec3(-grad, 1.0));
+    vec3 T = warp > 0.5 ? normalize(vec3(1.0, 0.0, grad.x)) : normalize(vec3(0.0, 1.0, grad.y));
+
+    vec3 P = vec3(px / uRes.y, 0.0);
+    vec3 V = normalize(vec3(asp * 0.5, 0.5, 2.2) - P);
+    vec3 Lv = uLight - P; float d = length(Lv); vec3 L = Lv / d;
+    vec3 H = normalize(L + V);
+    float att = 2.3 / (1.0 + d * d * 9.0);
+
+    float th = dot(T, H);
+    float s = sqrt(max(1.0 - th * th, 0.0));
+    float fl = across * clamp(uTow * 0.4, 6.0, 46.0) + 100.0;
+    float fibre = 0.88 + 0.24 * mix(hash(vec2(floor(fl), cell.x * 7.0 + cell.y * 13.0)), hash(vec2(floor(fl) + 1.0, cell.x * 7.0 + cell.y * 13.0)), smoothstep(0.2, 0.8, fract(fl)));
+    float tow = 0.95 + 0.1 * hash(cell);
+    float vis = smoothstep(-0.1, 0.35, dot(N, L));
+    float iso = pow(max(dot(N, H), 0.0), 26.0);
+    float spec = (pow(s, 60.0) * 0.05 + pow(s, 8.0) * 0.003 + iso * 0.07) * fibre * tow * vis;
+    float diff = 0.012 * max(dot(N, L), 0.0);
+    float ao = mix(0.55, 1.0, smoothstep(0.05, 0.75, h));
+
+    vec3 Nc = normalize(vec3(-grad * 0.12, 1.0));
+    float nh = max(dot(Nc, H), 0.0);
+    float coat = pow(nh, 90.0) * 0.1 + pow(nh, 3000.0) * 1.2;
+    float env = 0.012;
+
+    vec3 lightCol = vec3(1.0, 0.985, 0.96);
+    vec3 col = lightCol * ((diff + spec) * ao + coat) * att + vec3(env * (0.4 + 0.6 * ao));
+    col = 1.0 - exp(-col * 1.35);
+    col = pow(col, vec3(1.0 / 2.2));
+    col *= vec3(0.955, 0.98, 1.015);
+    vec2 sq = px / uRes;
+    col *= 1.0 - 0.32 * pow(length((sq - 0.5) * vec2(1.0, 1.25)), 2.2);
+    col += (hash(px + fract(uTime) * 91.0) - 0.5) * 0.03;
+    gl_FragColor = vec4(col, 1.0);
+  }`;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(o)); return null; } return o; };
+  const v = sh(gl.VERTEX_SHADER, vs), f = sh(gl.FRAGMENT_SHADER, fs);
+  if (!v || !f) { wrap.classList.add('no-gl'); return; }
+  const pr = gl.createProgram(); gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr); gl.useProgram(pr);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = n => gl.getUniformLocation(pr, n);
+  const uRes = U('uRes'), uLight = U('uLight'), uTow = U('uTow'), uTime = U('uTime');
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, Hh = 0, dpr = 1;
+  const target = { x: 0.98, y: 0.42 }, cur = { x: 0.98, y: 0.42 };
+  let lastMove = -1e9, visible = false, raf = 0;
+
+  const resize = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = Math.round(cv.clientWidth * dpr); Hh = Math.round(cv.clientHeight * dpr);
+    cv.width = W; cv.height = Hh; gl.viewport(0, 0, W, Hh);
+  };
+  const draw = (t) => {
+    const asp = W / Hh;
+    if (!reduce && t - lastMove > 2500) {
+      const a = t * 0.00022;
+      target.x = 0.64 + Math.cos(a) * 0.34; target.y = 0.42 + Math.sin(a * 1.3) * 0.3;
+    }
+    cur.x += (target.x - cur.x) * 0.08; cur.y += (target.y - cur.y) * 0.08;
+    const tow = Math.max(11, Math.min(18, cv.clientWidth / 80)) * dpr;
+    gl.uniform2f(uRes, W, Hh);
+    gl.uniform3f(uLight, cur.x * asp, cur.y, 0.34);
+    gl.uniform1f(uTow, tow);
+    gl.uniform1f(uTime, t * 0.001);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+  const loop = (t) => { draw(t); if (visible && !reduce) raf = requestAnimationFrame(loop); };
+  const setFromEvent = (e) => {
+    const r = cv.getBoundingClientRect();
+    target.x = (e.clientX - r.left) / r.width;
+    target.y = 1 - (e.clientY - r.top) / r.height;
+    lastMove = performance.now();
+    if (reduce) { cur.x = target.x; cur.y = target.y; draw(lastMove); }
+  };
+  wrap.addEventListener('pointermove', setFromEvent);
+  wrap.addEventListener('pointerdown', setFromEvent);
+  new ResizeObserver(() => { resize(); draw(performance.now()); }).observe(cv);
+  new IntersectionObserver(([en]) => {
+    visible = en.isIntersecting;
+    cancelAnimationFrame(raf);
+    if (visible && !reduce) raf = requestAnimationFrame(loop);
+  }).observe(wrap);
+  if (matchMedia('(pointer: coarse)').matches) document.getElementById('swatch-hint').textContent = 'Drag sideways to move the light';
+  resize(); draw(0);
+})();
+</script>
+</body>
+</html>

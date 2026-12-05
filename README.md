@@ -157,6 +157,19 @@ All brands, people, prices, and facts in the examples are invented for the demo 
 
 ---
 
+## More examples
+
+Four more one-line prompts, built the same way: the file, the screenshot loop, the stranger test, and one round of design-director notes. No baselines for these; they're here to show range. Each folder in [`demos/`](demos/) has the page, the Design Plan, and screenshots.
+
+![Four more sites built with ANTI-SLOP.md](demos/demos.jpg)
+
+| Prompt | What the agent made |
+|---|---|
+| "make a website for a modern cycling 3rd space coffee shop" | **Musette.** "A cycling café at the bottom of Swain's Lane." The hero photo is cut to the shape of the hill, and that line returns as the café's quiet hours, each group ride's elevation profile, and the walk from the station. |
+| "make a website for the sydney zoo" | **The zoo at kid height.** An unofficial concept: every animal is framed from a five-year-old's eye level, the giraffe in the hero comes down to meet the one-metre line, and a slider lines your child up against a meerkat, a koala, and a giraffe. Unverified facts are marked "to come." |
+| "make a website for designer glasses made of carbon fiber" | **Tarn.** "Black carbon, one gold line." A single layer of gold fiber inside the carbon shows only at the cut edge; move a light across a live carbon weave; your size is already printed inside your current glasses. |
+| "make me a interactive mini cafe website" | **Sanna.** A standing-only filter-coffee window in Bengaluru. The order is the interaction: choose strength, sugar, and "by-two," watch the coffee change, and get a numbered token to skip the queue. |
+
 ## The receipts
 
 Everything is in [`research/`](research/): the per-site measurements, the section data, contact sheets of all 519 heroes and of each section type, full-page views of exemplars, and the scripts to re-run the whole study (about 15 minutes on a laptop).
