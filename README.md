@@ -68,7 +68,7 @@ Some things the data says that AI tools get wrong:
 
 And the finding that ties it together: **the more design-celebrated a site is, the more restrained it is.**
 
-**It's a process, not a mood board.** The agent interrogates the brief, mines the subject's native material, and looks at 3–5 exceptional sites before it chooses. It then picks **one** signature move and carries it through the whole page, chooses the one moment someone would screenshot, draws an identity, and writes a Design Plan listing **the defaults it rejected**. Only then does it build, screenshot, run a **five-second stranger test**, put its page **side by side with real reference sites**, and critique against a 68-point **Slop Index**. A page can pass that index and still fail, because nothing on it is worth screenshotting.
+**It's a process, not a mood board.** The agent must interrogate the brief, mine the subject's native material (its artifacts, materials, typography, structures, language), pick one signature move and carry it through the whole page, choose the one moment someone would screenshot, draw an identity, and write a Design Plan listing **the defaults it rejected**. Only then does it build, screenshot, run a **five-second stranger test**, put its page **side by side with real reference sites**, and critique against a 68-point **Slop Index**.
 
 **Clarity comes first.** Distinctive is worthless if visitors can't tell what it is. The first screen must name the category in plain words, in large type; creative headlines are allowed only when the line under them explains; jargon stays below the fold.
 
@@ -87,17 +87,14 @@ Build: <your page, in one line>
 
 Read ANTI-SLOP.md in full and follow its process exactly. Open ANTI-SLOP-REFERENCE.md
 for my industry.
-1. Look at 3–5 exceptional sites in my industry and write the principle you borrow
-   from each. Then choose one signature move. Do not design three versions.
-2. Write the Design Plan (§17) before any code. If my brief is vague, propose specifics
+1. Write the Design Plan (§17) before any code. If my brief is vague, propose specifics
    and mark them (assumed).
-3. Build it. Never invent logos, reviews, ratings, or stats.
-4. Screenshot it (node tools/shot.mjs index.html shot), look at desktop and mobile,
+2. Build it. Never invent logos, reviews, ratings, or stats.
+3. Screenshot it (node tools/shot.mjs index.html shot), look at desktop and mobile,
    and run §16: the stranger test first, then node tools/slop-check.mjs index.html,
    then node tools/side-by-side.mjs against three real references. Fix what fails.
-   Repeat at least twice. A Slop Index of 0 is not enough if nothing is worth
-   screenshotting.
-5. Finish with the Critique block and the Slop Index.
+   Repeat at least twice.
+4. Finish with the Critique block and the Slop Index.
 ```
 
 The screenshot loop is where most of the quality comes from; don't skip it. For a second opinion, hand the screenshots to a fresh agent with [`tools/stranger-test.md`](tools/stranger-test.md) or [`tools/director-review.md`](tools/director-review.md).
@@ -105,9 +102,7 @@ The screenshot loop is where most of the quality comes from; don't skip it. For 
 The short version, if your agent can't run scripts:
 
 ```
-Read ANTI-SLOP.md and follow its process exactly. Look at 3–5 real sites, then choose one
-signature move. Output the Design Plan before writing code. A page nobody would
-screenshot is not done.
+Read ANTI-SLOP.md and follow its process exactly. Output the Design Plan before writing code.
 ```
 
 **Cursor.** Copy both `.md` files to your repo root and `integrations/cursor/anti-slop.mdc` to `.cursor/rules/`.
@@ -122,7 +117,7 @@ cp integrations/skill/SKILL.md ANTI-SLOP.md ANTI-SLOP-REFERENCE.md tools/directo
 **AGENTS.md / CLAUDE.md.** Add one line:
 
 ```
-Before any UI or visual design work, read ANTI-SLOP.md and follow its process. Never ship with a Slop Index above 0 in the hero or above 3 overall, or with nothing on the page worth screenshotting.
+Before any UI or visual design work, read ANTI-SLOP.md and follow its process. Never ship with a Slop Index above 0 in the hero or above 3 overall.
 ```
 
 **Check any page** (yours, your agent's, or a competitor's):
@@ -148,13 +143,13 @@ node tools/side-by-side.mjs path/to/index.html https://linear.app https://www.le
 |---|---|
 | **The one law** | *Slop is a default. Specificity is the opposite of slop. Beauty is what makes specificity land.* |
 | **Benchmarks** | The numbers from 519 sites that matter most. |
-| **The process** | Look at real sites, choose one signature move, then critique. A dull page can still fail. |
+| **The process** | Eight mandatory steps from brief to critique. |
 | **10 signature moves** | Product as hero, type as image, the photograph, the object system, the live demo, the document, the index, real data, the manifesto, the color field. |
 | **Through-line and identity** | The idea must shape at least three sections, not just the hero. A drawn wordmark, one owned graphic device, and one image rule. |
 | **Make it desirable** | The moment of desire, sense vs. information by category, the screenshot test. |
 | **Type, color, layout, shape, imagery, motion, copy** | Concrete rules with numbers, a craft bar for 3D and generated images, a banned-phrase list, and "never fabricate proof." |
 | **The Slop Index** | 68 tells, including second-order ones. The hero must score 0. |
-| **Critique protocol** | 14 tests: the five-second stranger test, swap, screenshot, thumbnail, squint, default, native material, skeleton, read aloud, real content, 390 px, accessibility, side by side with real references, accessory. A Slop Index of 0 does not pass a page nobody would screenshot. |
+| **Critique protocol** | 14 tests: the five-second stranger test, swap, screenshot, thumbnail, squint, default, native material, skeleton, read aloud, real content, 390 px, accessibility, side by side with real references, accessory. |
 | **Output contract** | The Design Plan and Critique blocks the agent must produce. |
 
 **`ANTI-SLOP-REFERENCE.md`** (looked up as needed): full benchmark tables, each signature move in depth, **24 industry playbooks**, free typefaces with character (and the overused ones), **180+ reference sites** by category, starter CSS tokens, and the methodology.

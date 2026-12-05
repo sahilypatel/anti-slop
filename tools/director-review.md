@@ -18,7 +18,6 @@ For the attached page:
 5. Template check: does anything here look like every other AI-made page (the accent word,
    tracked-caps eyebrows, headline + paragraph + button + grey fact line, a giant footer
    wordmark, spec tables everywhere, hands holding the product)? Name it.
-6. Is there anything a stranger would screenshot? If the page is only correct, say so.
 ```
 
 Hand the notes back to the agent that built the page, re-screenshot, and run the stranger test again.

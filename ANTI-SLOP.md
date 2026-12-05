@@ -12,15 +12,15 @@ This file is the **core**: read all of it, every time. [ANTI-SLOP-REFERENCE.md](
 ### Start here: the ten rules that matter most
 
 1. **Clear first.** In five seconds a stranger knows what it is, who it's for, and what to click. Name the category in plain words, in large type (§11.0).
-2. **Design from the subject, after looking.** Mine its real artifacts, materials, words, and structures, then look at 3–5 exceptional sites in its industry and take principles from them before you choose (§2). If a choice would fit a competitor too, it's a default.
-3. **One signature move,** carried through at least three sections, not just the hero (§3). Choose it once. Do not hold a bake-off and keep the safest photograph.
+2. **Design from the subject.** Mine its real artifacts, materials, words, and structures. If a choice would fit a competitor too, it's a default (§2).
+3. **One signature move,** carried through at least three sections, not just the hero (§3).
 4. **One moment of desire:** something a stranger would screenshot (§4).
 5. **Never fabricate proof.** No invented logos, reviews, ratings, or stats (§11.4).
 6. **Refuse the AI defaults:** the accent word in the headline, tracked-caps eyebrows, purple gradients, glassmorphism, rounded card grids, stat strips, "→" everywhere, overused faces (§15).
 7. **Be restrained.** Display weight ~400, one accent color, few gradients, no emoji. The best sites are the quietest (§1).
 8. **Light one thing.** One focal point per screen; a dense product hero highlights one moment (§4, §7).
 9. **Craft the imagery.** Art-directed, consistent, no AI tells, no fake 3D (§9).
-10. **Look, then fix.** Screenshot desktop and mobile, run the stranger test, compare side by side with real references, and fix at least twice (§16). A Slop Index of 0 does not save a page nobody would screenshot.
+10. **Look, then fix.** Screenshot desktop and mobile, run the stranger test, compare side by side with real references, and fix at least twice (§16).
 
 And don't let this file become your template: choose which of its moves you *won't* use on each project (§15, second-order slop).
 
@@ -67,7 +67,7 @@ Central tendencies across 519 sites (full tables in Reference R1). Deviate on pu
 
 ## 2. The process (mandatory)
 
-Do not write code until steps 1–7 are written down. Look before you choose. Then choose once.
+Do not write code until steps 1–6 are written down.
 
 1. **Interrogate the brief.** One line each. If the brief doesn't say, propose a specific answer and mark it *(assumed)*. Never design for an unnamed, generic company.
    - What is it, concretely? (A noun a ten-year-old would understand.)
@@ -77,13 +77,12 @@ Do not write code until steps 1–7 are written down. Look before you choose. Th
    - Voice: three adjectives and one anti-adjective.
    - **Desire: what should the visitor *feel* in the first three seconds?** (Hunger, calm, envy, trust, curiosity, awe.)
 2. **Mine the native material.** List at least eight concrete nouns from the subject's real world: its **artifacts** (spec sheets, menus, tickets, charts), **materials**, **native typography** (signage, packaging, manuals), **native color** (sampled from reality, not Dribbble), **native structures** (timetables, bonds, scores, recipes), **native motion**, and **native language** (the words insiders use).
-3. **Look at 3–5 exceptional websites** before you choose. Two or more from this industry (Reference R7) and one gallery-level site. Open them. Use `node tools/shot.mjs <url> refs/<name>` when you can, and look at the pictures. If a capture fails, replace the site. Names copied from the list do not count. For each site, write what is excellent, the principle you will borrow, and what would be wrong here. Borrow a principle. Do not borrow the layout. Do not produce three concepts and pick the safest one.
-4. **Choose one signature move** (§3) that the native material makes inevitable, and write it as one sentence. If you have two signature moves, you have zero. Then write how it **carries through at least three sections** (§3.1).
-5. **Choose the moment of desire** (§4): the one image, object, or typographic moment people would screenshot. A correct page that nobody would screenshot is not done.
-6. **Make the identity** (§3.2): a drawn wordmark, one owned graphic device, and one rule every image follows.
-7. **Write the token system** (type, color, space, shape, motion), then run the **default check**: for each decision ask, *"Would I choose this for a competitor too?"* If yes, replace it. **List at least three obvious choices you rejected** and what replaced them.
-8. **Build with real content**: real names, odd specific numbers (2,347, not 2,000), the longest likely strings. Honest placeholders only (§11.4).
-9. **Critique** (§16) with real screenshots at 1440 × 900 and 390 × 844: the stranger test first, then side by side with real references. Fix what fails. Then remove one accessory. A Slop Index of 0 does not excuse a dull page.
+3. **Choose one signature move** (§3) that the native material makes inevitable, and write it as one sentence. If you have two signature moves, you have zero. Then write how it **carries through at least three sections** (§3.1).
+4. **Choose the moment of desire** (§4): the one image, object, or typographic moment people would screenshot.
+5. **Make the identity** (§3.2): a drawn wordmark, one owned graphic device, and one rule every image follows.
+6. **Write the token system** (type, color, space, shape, motion), then run the **default check**: for each decision ask, *"Would I choose this for a competitor too?"* If yes, replace it. **List at least three obvious choices you rejected** and what replaced them.
+7. **Build with real content**: real names, odd specific numbers (2,347, not 2,000), the longest likely strings. Honest placeholders only (§11.4).
+8. **Critique** (§16) with real screenshots at 1440 × 900 and 390 × 844: the stranger test first, then side by side with real references. Fix what fails. Then remove one accessory.
 
 ---
 
@@ -422,7 +421,7 @@ Score **+1 per tell**. The hero must score **0**. The page must score **≤ 3**,
 
 ## 16. Critique protocol
 
-Screenshot at 1440 × 900 and 390 × 844, look, and fix. A screenshot is worth a thousand tokens of self-assessment. If the repo's `tools/slop-check.mjs` is available, run it on the page (`node tools/slop-check.mjs page.html`); it catches the mechanical tells, and you check the rest. It does not measure beauty. A page can score 0 and still fail, because nothing on it is worth screenshotting (§4). For a second opinion, hand the screenshots to a fresh agent with `tools/stranger-test.md` or `tools/director-review.md`.
+Screenshot at 1440 × 900 and 390 × 844, look, and fix. A screenshot is worth a thousand tokens of self-assessment. If the repo's `tools/slop-check.mjs` is available, run it on the page (`node tools/slop-check.mjs page.html`); it catches the mechanical tells, and you check the rest.
 
 1. **Stranger test (run first):** show only the first screen, for five seconds, to someone with no context, or to a fresh agent given just the screenshot and no files. They must say what it is, who it's for, and what they'd click, and rate clarity 1–5. Below 4, fix the headline, support line, or image (§11.0) before anything else. Quote what confused them in the critique.
 2. **Swap test:** put a competitor's logo on it. If it still works, specify more.
@@ -457,7 +456,7 @@ Signature move:     <one sentence>
 Through-line:       <how the idea shapes ≥ 3 sections, one line each>
 Identity:           <wordmark approach; the owned device and where it appears; the image rule>
 Hero composition:   <one of §7, and why>
-References:         <3–5 sites you actually opened; the principle borrowed from each; what you refused to copy>
+References:         <2–3 from Reference R7 + the principle borrowed from each>
 Type:               <families and roles; display size/weight/tracking/leading; body>
 Color:              <4–6 named colors with hex/oklch and roles; background + reason>
 Layout:             <grid, alignment, density; ASCII wireframe of the hero>
@@ -476,7 +475,7 @@ Defaults rejected:  <≥ 3 obvious choices and what replaced each>
 ```
 CRITIQUE
 Slop Index:          <score, with each tell and its justification>
-Screenshot moment:   <what a stranger would screenshot; "nothing" means the page is not done>
+Screenshot moment:   <what a stranger would screenshot>
 Stranger test:       <what a stranger said it is, who it's for, what they'd click; clarity 1–5>
 Tests failed/fixed:  <from §16>
 Reference gaps:      <the 3 gaps found side by side, which references, and what changed>
