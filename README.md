@@ -68,7 +68,7 @@ Some things the data says that AI tools get wrong:
 
 And the finding that ties it together: **the more design-celebrated a site is, the more restrained it is.**
 
-**It's a process, not a mood board.** The agent must interrogate the brief, mine the subject's native material (its artifacts, materials, typography, structures, language), pick one signature move and carry it through the whole page, choose the one moment someone would screenshot, draw an identity, and write a Design Plan listing **the defaults it rejected**. Only then does it build, screenshot, run a **five-second stranger test**, put its page **side by side with real reference sites**, and critique against a 68-point **Slop Index**.
+**It's a process, not a mood board.** The agent interrogates the brief and mines the subject's native material. Before it picks a direction it screenshots 3–5 exceptional sites and writes down what makes them good. It then explores **three genuinely different directions**, scores them for desirability as well as fit, and only then locks one signature move, one moment someone would screenshot, an identity, and a Design Plan. It builds, screenshots desktop and mobile, and hands the screenshots to a **fresh design director** who has not seen the plan. That director scores beauty separately from the 68-point **Slop Index**. A page with no slop tells can still fail for being dull.
 
 **Clarity comes first.** Distinctive is worthless if visitors can't tell what it is. The first screen must name the category in plain words, in large type; creative headlines are allowed only when the line under them explains; jargon stays below the fold.
 
@@ -80,10 +80,36 @@ And the finding that ties it together: **the more design-celebrated a site is, t
 
 ## Quick start
 
-**Any agent.** Put `ANTI-SLOP.md` and `ANTI-SLOP-REFERENCE.md` in your repo root and say:
+**Any agent.** Put `ANTI-SLOP.md`, `ANTI-SLOP-REFERENCE.md`, and the `tools/` folder in your repo, then paste:
 
 ```
-Read ANTI-SLOP.md and follow its process exactly. Output the Design Plan before writing code.
+Build: <your page, in one line>
+
+Read ANTI-SLOP.md in full and follow its process exactly. Open ANTI-SLOP-REFERENCE.md
+for my industry.
+1. Before any direction: screenshot 3–5 exceptional sites, extract principles, and
+   write three genuinely different directions. Pick the strongest and say why the
+   other two lost.
+2. Write the Design Plan (§17) for that direction before any code. If my brief is
+   vague, propose specifics and mark them (assumed).
+3. Generate or source the images from the art-direction brief, then build.
+   Never invent logos, reviews, ratings, or stats.
+4. Screenshot desktop and mobile (node tools/shot.mjs index.html shot). Hand only
+   the screenshots to a fresh agent with tools/director-review.md. Do not show it
+   the plan. Score visual quality separately from the Slop Index.
+5. Fix what the director names. Re-screenshot, run tools/stranger-test.md, and
+   repeat until the hero's Slop Index is 0 and desirability is at least 4.
+```
+
+The screenshot loop and the independent review are where most of the quality comes from. The director sees screenshots only, using [`tools/director-review.md`](tools/director-review.md). The five-second test uses [`tools/stranger-test.md`](tools/stranger-test.md).
+
+The short version, if your agent can't run scripts:
+
+```
+Read ANTI-SLOP.md and follow its process exactly. Study 3–5 real sites and write three
+directions before the Design Plan. Output the Design Plan before writing code. After
+building, get an independent screenshot critique and score desirability separately
+from the Slop Index.
 ```
 
 **Cursor.** Copy both `.md` files to your repo root and `integrations/cursor/anti-slop.mdc` to `.cursor/rules/`.
@@ -92,13 +118,13 @@ Read ANTI-SLOP.md and follow its process exactly. Output the Design Plan before 
 
 ```bash
 mkdir -p ~/.claude/skills/anti-slop
-cp integrations/skill/SKILL.md ANTI-SLOP.md ANTI-SLOP-REFERENCE.md ~/.claude/skills/anti-slop/
+cp integrations/skill/SKILL.md ANTI-SLOP.md ANTI-SLOP-REFERENCE.md tools/director-review.md tools/stranger-test.md ~/.claude/skills/anti-slop/
 ```
 
 **AGENTS.md / CLAUDE.md.** Add one line:
 
 ```
-Before any UI or visual design work, read ANTI-SLOP.md and follow its process. Never ship with a Slop Index above 0 in the hero or above 3 overall.
+Before any UI or visual design work, read ANTI-SLOP.md and follow its process. Never ship with a Slop Index above 0 in the hero or above 3 overall, or with a desirability score under 4.
 ```
 
 **Check any page** (yours, your agent's, or a competitor's):
@@ -124,18 +150,22 @@ node tools/side-by-side.mjs path/to/index.html https://linear.app https://www.le
 |---|---|
 | **The one law** | *Slop is a default. Specificity is the opposite of slop. Beauty is what makes specificity land.* |
 | **Benchmarks** | The numbers from 519 sites that matter most. |
-| **The process** | Eight mandatory steps from brief to critique. |
+| **The process** | Thirteen mandatory steps: study real sites, try three directions, then an independent director scores beauty separately from slop. |
 | **10 signature moves** | Product as hero, type as image, the photograph, the object system, the live demo, the document, the index, real data, the manifesto, the color field. |
 | **Through-line and identity** | The idea must shape at least three sections, not just the hero. A drawn wordmark, one owned graphic device, and one image rule. |
 | **Make it desirable** | The moment of desire, sense vs. information by category, the screenshot test. |
 | **Type, color, layout, shape, imagery, motion, copy** | Concrete rules with numbers, a craft bar for 3D and generated images, a banned-phrase list, and "never fabricate proof." |
 | **The Slop Index** | 68 tells, including second-order ones. The hero must score 0. |
-| **Critique protocol** | 14 tests: the five-second stranger test, swap, screenshot, thumbnail, squint, default, native material, skeleton, read aloud, real content, 390 px, accessibility, side by side with real references, accessory. |
-| **Output contract** | The Design Plan and Critique blocks the agent must produce. |
+| **Critique protocol** | An independent director who sees only screenshots, six quality scores separate from the Slop Index, then 14 tests: stranger, swap, screenshot, thumbnail, squint, default, native material, skeleton, read aloud, real content, 390 px, accessibility, side by side, accessory. |
+| **Output contract** | The references, the three directions, the Design Plan, and the Critique block. |
 
 **`ANTI-SLOP-REFERENCE.md`** (looked up as needed): full benchmark tables, each signature move in depth, **24 industry playbooks**, free typefaces with character (and the overused ones), **180+ reference sites** by category, starter CSS tokens, and the methodology.
 
 **`tools/slop-check.mjs`**: loads a page in a headless browser and counts the mechanically detectable tells.
+
+**`tools/shot.mjs`**: desktop and mobile screenshots, first screen and full page.
+
+**`tools/stranger-test.md`** and **`tools/director-review.md`**: prompts for a fresh reviewer.
 
 **`tools/side-by-side.mjs`**: screenshots your page next to reference sites, hero and full page, so the agent (or you) can see where it's weaker.
 

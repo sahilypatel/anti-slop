@@ -9,6 +9,21 @@ This file is the **core**: read all of it, every time. [ANTI-SLOP-REFERENCE.md](
 
 **Precedence.** The brief's explicit words always win. This file governs every axis the brief leaves open, which is usually most of them.
 
+### Start here: the ten rules that matter most
+
+1. **Clear first.** In five seconds a stranger knows what it is, who it's for, and what to click. Name the category in plain words, in large type (§11.0).
+2. **Design from the subject, after looking.** Mine its real artifacts, materials, words, and structures, then screenshot 3–5 exceptional sites in its industry and take principles from them before you invent anything (§2). If a choice would fit a competitor too, it's a default.
+3. **One signature move,** chosen after three genuinely different directions, then carried through at least three sections (§2, §3).
+4. **One moment of desire:** something a stranger would screenshot (§4).
+5. **Never fabricate proof.** No invented logos, reviews, ratings, or stats (§11.4).
+6. **Refuse the AI defaults:** the accent word in the headline, tracked-caps eyebrows, purple gradients, glassmorphism, rounded card grids, stat strips, "→" everywhere, overused faces (§15).
+7. **Be restrained.** Display weight ~400, one accent color, few gradients, no emoji. The best sites are the quietest (§1).
+8. **Light one thing.** One focal point per screen; a dense product hero highlights one moment (§4, §7).
+9. **Craft the imagery.** Art-directed, consistent, no AI tells, no fake 3D (§9).
+10. **Look, then fix.** Screenshot desktop and mobile, get an independent design-director critique, score beauty separately from the Slop Index, and fix until desirability is at least 4 (§16).
+
+And don't let this file become your template: choose which of its moves you *won't* use on each project (§15, second-order slop).
+
 ---
 
 ## 0. The one law
@@ -52,7 +67,7 @@ Central tendencies across 519 sites (full tables in Reference R1). Deviate on pu
 
 ## 2. The process (mandatory)
 
-Do not write code until steps 1–6 are written down.
+Do not choose a direction until steps 3–5 are written down. Do not write code until steps 1–7 are written down. The first idea is a hypothesis, not the design.
 
 1. **Interrogate the brief.** One line each. If the brief doesn't say, propose a specific answer and mark it *(assumed)*. Never design for an unnamed, generic company.
    - What is it, concretely? (A noun a ten-year-old would understand.)
@@ -62,18 +77,23 @@ Do not write code until steps 1–6 are written down.
    - Voice: three adjectives and one anti-adjective.
    - **Desire: what should the visitor *feel* in the first three seconds?** (Hunger, calm, envy, trust, curiosity, awe.)
 2. **Mine the native material.** List at least eight concrete nouns from the subject's real world: its **artifacts** (spec sheets, menus, tickets, charts), **materials**, **native typography** (signage, packaging, manuals), **native color** (sampled from reality, not Dribbble), **native structures** (timetables, bonds, scores, recipes), **native motion**, and **native language** (the words insiders use).
-3. **Choose one signature move** (§3) that the native material makes inevitable, and write it as one sentence. If you have two signature moves, you have zero. Then write how it **carries through at least three sections** (§3.1).
-4. **Choose the moment of desire** (§4): the one image, object, or typographic moment people would screenshot.
-5. **Make the identity** (§3.2): a drawn wordmark, one owned graphic device, and one rule every image follows.
-6. **Write the token system** (type, color, space, shape, motion), then run the **default check**: for each decision ask, *"Would I choose this for a competitor too?"* If yes, replace it. **List at least three obvious choices you rejected** and what replaced them.
-7. **Build with real content**: real names, odd specific numbers (2,347, not 2,000), the longest likely strings. Honest placeholders only (§11.4).
-8. **Critique** (§16) with real screenshots at 1440 × 900 and 390 × 844: the stranger test first, then side by side with real references. Fix what fails. Then remove one accessory.
+3. **Visit and screenshot 3–5 exceptional websites** before any direction. Two or more from this industry (Reference R7) and one gallery-level site. Use `node tools/shot.mjs <url> refs/<name>` when you can, and look at the pictures. If a capture fails, replace the site. Names copied from the reference list do not count.
+4. **Extract principles.** For each site you actually saw: what is excellent, the principle you will borrow, and what would be wrong for this subject. Borrow a principle (how much of the screen the object gets, what they leave empty, what they refuse). Do not borrow their palette or their layout.
+5. **Explore three distinct directions.** Three different signature moves (§3), not three palettes of one layout. "Headline left, object right" repeated in three colors is one direction. For each, write the move, the moment of desire, type, color sampled from the subject, the hero composition, and how the idea carries through three sections. Score each 1–5 on **clarity**, **desirability** (a stranger would screenshot it), **originality**, **fit**, and **risk of becoming generic anti-slop** (spec tables, repeated aphorisms, costume textures, the tasteful off-white house style).
+6. **Select the strongest direction** and write why the other two lost. Prefer the one the audience would want to look at. The cleverest concept loses if it is cold. Then lock **one** signature move as a single sentence. If the winner still contains two moves, you have zero. Write how it **carries through at least three sections** (§3.1).
+7. **Write the design plan** (§17): the moment of desire (§4), the identity (§3.2), the token system, and at least three defaults you rejected. Include an art-direction brief for every image you will generate or source (§9).
+8. **Source or generate the visual assets** before layout has to compensate for them. One light, one grade, one image rule across the set. Generate several and keep the best. Product shots must match the subject as described.
+9. **Build with real content**: real names, odd specific numbers (2,347, not 2,000), the longest likely strings. Honest placeholders only (§11.4).
+10. **Screenshot** desktop and mobile at 1440 × 900 and 390 × 844, first screen and full page (`node tools/shot.mjs page.html shot`).
+11. **Independent design-director critique.** A fresh agent gets the screenshots and [`tools/director-review.md`](tools/director-review.md) only. Not the brief, not the plan, not your reasoning. You do not grade your own page and call it the review.
+12. **Score visual quality separately from the Slop Index.** Art direction, originality, typography, imagery, composition, desirability, each 1–5, with one sentence of evidence. The director's scores are the ones that count. A Slop Index of 0 can still be a boring page. **Desirability under 4 means the page is not done.**
+13. **Fix and repeat.** Apply the director's notes, re-screenshot, run the stranger test on the first screen with a fresh agent ([`tools/stranger-test.md`](tools/stranger-test.md)), re-score the six marks, and remove one accessory. Stop only when the hero's Slop Index is 0, the page is ≤ 3, and desirability is ≥ 4.
 
 ---
 
 ## 3. Signature moves
 
-The ten moves that recur across the best sites. Pick one; it decides the hero and shapes the page. (Examples and failure modes for each: Reference R2.)
+The ten moves that recur across the best sites. Ship one. Choose it in §2 after three different directions, not as the first idea that comes to mind. It decides the hero and shapes the page. (Examples and failure modes for each: Reference R2.)
 
 | Move | What it is | Refs |
 |---|---|---|
@@ -406,7 +426,9 @@ Score **+1 per tell**. The hero must score **0**. The page must score **≤ 3**,
 
 ## 16. Critique protocol
 
-Screenshot at 1440 × 900 and 390 × 844, look, and fix. A screenshot is worth a thousand tokens of self-assessment. If the repo's `tools/slop-check.mjs` is available, run it on the page (`node tools/slop-check.mjs page.html`); it catches the mechanical tells, and you check the rest.
+Screenshot at 1440 × 900 and 390 × 844, look, and fix. A screenshot is worth a thousand tokens of self-assessment. If the repo's `tools/slop-check.mjs` is available, run it on the page (`node tools/slop-check.mjs page.html`); it catches the mechanical tells, and you check the rest. It does not score beauty.
+
+**The review is independent.** Hand the desktop first screen, the mobile first screen, and the desktop full page to a fresh agent with `tools/director-review.md`. Attach nothing else. That agent scores the page and the six quality marks in §2 step 12. Fix what they name, then re-screenshot and run the stranger test with another fresh agent (`tools/stranger-test.md`). A desirability score under 4 fails the page even when every box below is clear.
 
 1. **Stranger test (run first):** show only the first screen, for five seconds, to someone with no context, or to a fresh agent given just the screenshot and no files. They must say what it is, who it's for, and what they'd click, and rate clarity 1–5. Below 4, fix the headline, support line, or image (§11.0) before anything else. Quote what confused them in the critique.
 2. **Swap test:** put a competitor's logo on it. If it still works, specify more.
@@ -414,7 +436,7 @@ Screenshot at 1440 × 900 and 390 × 844, look, and fix. A screenshot is worth a
 4. **Thumbnail test:** at 300 px wide, the hero is recognizable, has one focal point, and isn't template-like.
 5. **Squint test:** blur the page; one element dominates each viewport.
 6. **Default test:** imagine the obvious version, then list three ways yours differs.
-7. **Native-material test:** point to three decisions that came from Step 2, used as structure rather than costume.
+7. **Native-material test:** point to three decisions that came from the native-material list (§2), used as structure rather than costume.
 8. **Skeleton test:** write each section's structure in three words. If more than half match, or the hero shares the body's structure, recompose.
 9. **Read-aloud test:** every headline and button sounds like a smart insider. No banned phrases.
 10. **Real-content test:** the longest name, 3 items vs. 9, a missing image, and +30% text length all survive.
@@ -427,9 +449,19 @@ Screenshot at 1440 × 900 and 390 × 844, look, and fix. A screenshot is worth a
 
 ## 17. Output contract
 
-**Before code:**
+**Before any direction**, write the reference notes and the three directions. **Before code**, write the Design Plan for the winner only.
 
 ```
+REFERENCES SEEN
+<3–5 sites actually screenshotted>
+For each: what is excellent / principle borrowed / what would be wrong here
+
+DIRECTIONS
+<three directions, three different signature moves>
+For each: move, moment of desire, type, color, hero composition, through-line
+Scores (1–5): clarity, desirability, originality, fit, anti-slop risk
+Winner:       <which, and why the other two lost>
+
 DESIGN PLAN
 Subject:            <what it is; assumptions marked (assumed)>
 Audience & job:     <who, in what moment; the single verb>
@@ -437,17 +469,17 @@ Proof available:    <real proof, or "none, so no proof section">
 Voice:              <3 adjectives + 1 anti-adjective>
 Desire:             <what the visitor should feel in 3 seconds; the moment of desire>
 Native material:    <≥ 8 nouns from the subject's world>
-Signature move:     <one sentence>
+Signature move:     <one sentence, the winner from DIRECTIONS>
 Through-line:       <how the idea shapes ≥ 3 sections, one line each>
 Identity:           <wordmark approach; the owned device and where it appears; the image rule>
 Hero composition:   <one of §7, and why>
-References:         <2–3 from Reference R7 + the principle borrowed from each>
+References:         <the sites you screenshotted; the principle borrowed from each>
 Type:               <families and roles; display size/weight/tracking/leading; body>
 Color:              <4–6 named colors with hex/oklch and roles; background + reason>
 Layout:             <grid, alignment, density; ASCII wireframe of the hero>
 Sections:           <each section's skeleton in 3 words; show variety>
 Shape & depth:      <radius family; borders vs. shadows>
-Imagery:            <what's shown and at what level of §9; art-direction brief if generating>
+Imagery:            <what's shown and at what level of §9; the art-direction brief>
 Motion:             <the one orchestrated moment; feedback timing>
 Copy:               <headline, support line, primary CTA; which words name the category in plain language>
 Defaults rejected:  <≥ 3 obvious choices and what replaced each>
@@ -460,8 +492,10 @@ Defaults rejected:  <≥ 3 obvious choices and what replaced each>
 ```
 CRITIQUE
 Slop Index:          <score, with each tell and its justification>
+Quality (director):  <art direction, originality, typography, imagery, composition, desirability, each 1–5>
 Screenshot moment:   <what a stranger would screenshot>
-Stranger test:       <what a stranger said it is, who it's for, what they'd click; clarity 1–5>
+Stranger test:       <a fresh viewer's words: what it is, who it's for, what they'd click; clarity 1–5>
+Director:            <the three changes they asked for, and what you did>
 Tests failed/fixed:  <from §16>
 Reference gaps:      <the 3 gaps found side by side, which references, and what changed>
 Removed accessory:   <what you cut>
