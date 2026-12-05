@@ -66,7 +66,7 @@ GRID = ["saas", "brick", "dental", "lighter"]
 def grid():
     W, pad, gap = 1200, 40, 24
     names = GRID
-    if len(names) in (4, 5):
+    if len(names) == 5:
         # First example featured full width, the rest in a row beneath it.
         full = W * 2 + gap
         n = len(names) - 1
